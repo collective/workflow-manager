@@ -97,7 +97,7 @@ const ActionsToolbar = ({ workflowId }: { workflowId: string }) => {
 
   return (
     <>
-      <Flex justifyContent="start" alignItems="center" gap="size-100">
+      <Flex justifyContent="start" alignItems="center" gap="size-100" UNSAFE_className="actions-toolbar">
         <ButtonGroup>
           <Button variant="accent" onPress={() => setCreateStateOpen(true)}>
             <Icon name={add} size="20px" />
