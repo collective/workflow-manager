@@ -35,6 +35,7 @@ const WorkflowView: React.FC<WorkflowViewProps> = ({
 }) => {
   const isClient = useClient();
   const dispatch = useDispatch();
+  
   const [payloadToSave, setPayloadToSave] = useState<{
     payload: any;
     kind: 'workflow' | 'state' | 'transition';
@@ -145,42 +146,29 @@ const WorkflowView: React.FC<WorkflowViewProps> = ({
 
   return (
     <View width="100%" padding="size-400" margin="0">
+    
       <View
         padding="size-200"
         borderColor="gray-300"
         borderWidth="thin"
         borderRadius="medium"
       >
-        <Flex
-          direction="row"
-          justifyContent="space-between"
-          alignItems="center"
-          wrap
-          gap="size-200"
-        >
-          <WorkflowHeader workflow={workflow} />
-          <Flex direction="row" alignItems="center" gap="size-150">
-            <Link
-              to="/controlpanel/workflowmanager"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
-            >
-              <Icon name={back} size="24px" />
-              Back
-            </Link>
-            <Button
-              variant="primary"
-              aria-label="Save changes"
-              onPress={handleSave}
-              isDisabled={!payloadToSave || isSaving}
-            >
-              <Icon name={save} size="24px" />
-              Save changes
-            </Button>
-          </Flex>
-        </Flex>
+        <WorkflowHeader workflow={workflow} />
       </View>
       <View padding="size-300" marginBottom="size-300">
-        <ActionsToolbar workflowId={workflow.id} />
+      // Save button placed next to editing actions so users
+      // can persist changes without relying only on the toolbar.
+        <Flex direction="row" alignItems="center" gap="size-200" wrap>
+          <ActionsToolbar workflowId={workflow.id} />
+          <Button
+            variant="primary"
+            aria-label="Save changes"
+            onPress={handleSave}
+            isDisabled={!payloadToSave || isSaving}
+          >
+            Save changes
+          </Button>
+        </Flex>
       </View>
 
       <View borderRadius="medium">
