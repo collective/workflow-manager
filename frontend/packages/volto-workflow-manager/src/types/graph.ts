@@ -1,25 +1,10 @@
-export interface WorkflowState {
-  id: string;
-  title: string;
-  description?: string;
-  transitions: string[];
-}
+import type {
+  Workflow,
+  WorkflowState,
+  WorkflowTransition,
+} from './workflow';
 
-export interface WorkflowTransition {
-  id: string;
-  title: string;
-  description?: string;
-  new_state_id: string;
-}
-
-export interface Workflow {
-  id: string;
-  title: string;
-  description: string;
-  initial_state: string;
-  states: WorkflowState[];
-  transitions: WorkflowTransition[];
-}
+export type { Workflow, WorkflowState, WorkflowTransition };
 
 export interface NodeData {
   [key: string]: unknown;

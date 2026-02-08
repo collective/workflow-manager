@@ -75,6 +75,7 @@ const WorkflowView: React.FC<WorkflowViewProps> = ({
   useEffect(() => {
     if (prevIsSaving.current && !isSaving) {
       toast.success(<Toast success title="Success" content="Changes saved." />);
+      setPayloadToSave(null);
       dispatch(getWorkflow(workflowId));
     }
     prevIsSaving.current = isSaving;
@@ -150,7 +151,33 @@ const WorkflowView: React.FC<WorkflowViewProps> = ({
         borderWidth="thin"
         borderRadius="medium"
       >
-        <WorkflowHeader workflow={workflow} />
+        <Flex
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          wrap
+          gap="size-200"
+        >
+          <WorkflowHeader workflow={workflow} />
+          <Flex direction="row" alignItems="center" gap="size-150">
+            <Link
+              to="/controlpanel/workflowmanager"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+            >
+              <Icon name={back} size="24px" />
+              Back
+            </Link>
+            <Button
+              variant="primary"
+              aria-label="Save changes"
+              onPress={handleSave}
+              isDisabled={!payloadToSave || isSaving}
+            >
+              <Icon name={save} size="24px" />
+              Save changes
+            </Button>
+          </Flex>
+        </Flex>
       </View>
       <View padding="size-300" marginBottom="size-300">
         <ActionsToolbar workflowId={workflow.id} />
