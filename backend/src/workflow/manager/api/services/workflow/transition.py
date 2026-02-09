@@ -13,10 +13,61 @@ from zope.publisher.interfaces import IPublishTraverse
 import re
 
 
+def _extract_expression_text(expr, strip_string_prefix=False):
+    """Extract string value from an Expression object or return as-is if already a string.
+    
+    Args:
+        expr: Expression object or string
+        strip_string_prefix: If True, strip 'string:' prefix from the result
+    """
+    if isinstance(expr, Expression):
+        # Expression objects in DCWorkflow can be converted to string
+        # Try multiple ways to extract the text value
+        if hasattr(expr, 'text'):
+            result = expr.text
+        elif hasattr(expr, 'expr'):
+            result = expr.expr
+        else:
+            # Fallback to string conversion
+            result = str(expr)
+    else:
+        result = expr if expr else ''
+    
+    # Ensure result is a string
+    if not isinstance(result, str):
+        result = str(result) if result else ''
+    
+    # Strip 'string:' prefix if requested (for permissions, roles, groups)
+    if strip_string_prefix and result.startswith('string:'):
+        result = result[7:]  # len('string:') == 7
+    
+    return result
+
+
 def serialize_transition(transition):
     if not transition:
         return None
     guard = transition.getGuard()
+    
+    # Extract string values from Expression objects in permissions, roles, groups
+    # These are stored as Expression('string:value'), so we strip the 'string:' prefix
+    permissions = getattr(guard, 'permissions', ())
+    if permissions:
+        permissions = tuple(_extract_expression_text(p, strip_string_prefix=True) for p in permissions)
+    
+    roles = getattr(guard, 'roles', ())
+    if roles:
+        roles = tuple(_extract_expression_text(r, strip_string_prefix=True) for r in roles)
+    
+    groups = getattr(guard, 'groups', ())
+    if groups:
+        groups = tuple(_extract_expression_text(g, strip_string_prefix=True) for g in groups)
+    
+    # Extract string value from Expression object in expr
+    # Keep the full expression string (don't strip prefix, as it might be a TALES expression)
+    expr = getattr(guard, 'expr', '')
+    expr_text = _extract_expression_text(expr, strip_string_prefix=False)
+    
     return {
         'id': transition.id,
         'title': getattr(transition, 'title', ''),
@@ -24,10 +75,10 @@ def serialize_transition(transition):
         'new_state_id': getattr(transition, 'new_state_id', ''),
         'trigger_type': getattr(transition, 'trigger_type', TRIGGER_USER_ACTION),
         'guard': {
-            'permissions': getattr(guard, 'permissions', ()),
-            'roles': getattr(guard, 'roles', ()),
-            'groups': getattr(guard, 'groups', ()),
-            'expr': getattr(guard, 'expr', ''),
+            'permissions': list(permissions) if permissions else [],
+            'roles': list(roles) if roles else [],
+            'groups': list(groups) if groups else [],
+            'expr': expr_text,
         }
     }
 
