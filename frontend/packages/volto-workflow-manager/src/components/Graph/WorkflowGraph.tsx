@@ -1,5 +1,4 @@
 import { useCallback, useState, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
 import { selectWorkflowItem } from '../../actions';
 import {
   ReactFlow,
@@ -19,6 +18,11 @@ import {
   type DefaultEdgeOptions,
   type Connection,
 } from '@xyflow/react';
+import { updateTransition } from '../../actions/transition';
+import { getWorkflow } from '../../actions/workflow';
+import { toast } from 'react-toastify';
+import Toast from '@plone/volto/components/manage/Toast/Toast';
+import { useAppDispatch } from '../../types';
 import CustomEdge from './Edges/CustomEdge';
 import CustomNode from './Nodes/CustomNode';
 import type { Workflow, EdgeData, NodeData } from '../../types/graph';
@@ -39,7 +43,7 @@ interface WorkflowGraphProps {
 }
 
 const WorkflowGraphInner: React.FC<WorkflowGraphProps> = ({ workflow }) => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
   const [isCreateTransitionOpen, setCreateTransitionOpen] = useState(false);
@@ -116,9 +120,94 @@ const WorkflowGraphInner: React.FC<WorkflowGraphProps> = ({ workflow }) => {
 
   const onReconnect: OnReconnect = useCallback(
     (oldEdge, newConnection) => {
+      const previousEdges = edges;
+
+      // Optimistically update the edge position in the local graph
       setEdges((els) => reconnectEdge(oldEdge, newConnection, els));
+
+      const transitionId = oldEdge.data?.transitionId as string | undefined;
+      const workflowId = workflow?.id;
+
+      const originalSourceId = oldEdge.source;
+      const originalTargetId = oldEdge.target;
+
+      const newSourceId = newConnection.source ?? originalSourceId;
+      const newTargetId = newConnection.target ?? originalTargetId;
+
+      // If we don't have the necessary IDs, just keep the optimistic update
+      if (!transitionId || !workflowId || !newSourceId || !newTargetId) {
+        return;
+      }
+
+      const sourceChanged = newSourceId !== originalSourceId;
+      const targetChanged = newTargetId !== originalTargetId;
+
+      // Nothing relevant changed, no need to persist
+      if (!sourceChanged && !targetChanged) {
+        return;
+      }
+
+      (async () => {
+        try {
+          const payload: {
+            new_state_id?: string;
+            states_with_this_transition?: string[];
+          } = {};
+
+          if (targetChanged) {
+            payload.new_state_id = newTargetId;
+          }
+
+          if (sourceChanged) {
+            const currentSourceStateIds =
+              workflow.states
+                ?.filter(
+                  (state) => (state.transitions || []).includes(transitionId),
+                )
+                .map((state) => state.id) || [];
+
+            const updatedSourceStateIds = Array.from(
+              new Set(
+                currentSourceStateIds
+                  .filter((id) => id !== originalSourceId)
+                  .concat(newSourceId),
+              ),
+            );
+
+            payload.states_with_this_transition = updatedSourceStateIds;
+          }
+
+          const result: any = await dispatch(
+            updateTransition(workflowId, transitionId, payload),
+          );
+
+          if (result && result.error) {
+            setEdges(previousEdges);
+            toast.error(
+              <Toast
+                error
+                title="Failed to update connection"
+                content="The workflow transition could not be updated. The connection has been reverted."
+              />,
+            );
+            return;
+          }
+
+          // Ensure the client-side workflow matches the backend after the change
+          await dispatch(getWorkflow(workflowId));
+        } catch (_error) {
+          setEdges(previousEdges);
+          toast.error(
+            <Toast
+              error
+              title="Failed to update connection"
+              content="An unexpected error occurred while updating the workflow. The connection has been reverted."
+            />,
+          );
+        }
+      })();
     },
-    [setEdges],
+    [dispatch, edges, setEdges, workflow],
   );
 
   const onNodeClick = useCallback(
