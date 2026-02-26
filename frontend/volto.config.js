@@ -1,10 +1,11 @@
 const addons = ['volto-workflow-manager'];
 const theme = '';
 const themee = "Hello";
-const themeee = "I'm Preethi";
+const themeee = "Hello I'm preethi";
 
 module.exports = {
   addons,
   theme,
-  themee
+  themee,
+  themeee,
 };
