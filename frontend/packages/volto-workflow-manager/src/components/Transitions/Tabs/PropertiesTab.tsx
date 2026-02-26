@@ -33,15 +33,15 @@ const PropertiesTab: React.FC<PropertiesTabProps> = ({
   );
 
   if (isDisabled) {
-    return <Text>Select a transition to edit its properties.</Text>;
+    return <Text>Select the transition to edit properties.</Text>;
   }
 
   return (
     <View>
-      <Flex justifyContent="end" margin="size-100">
+      <Flex justifyContent="end" margin="size-90">
         <DialogTrigger>
           <Button variant="negative" isDisabled={isDisabled}>
-            <Icon name={deleteIcon} size="20px" />
+            <Icon name={deleteIcon} size="25px" />
           </Button>
           <AlertDialog
             title="Delete State"
@@ -51,7 +51,7 @@ const PropertiesTab: React.FC<PropertiesTabProps> = ({
             onPrimaryAction={() => handleDeleteTransition(selectedTransitionId)}
           >
             Are you sure you want to delete '{data.title}' transition? This
-            action cannot be undone.
+            Action cannot be Undone.
           </AlertDialog>
         </DialogTrigger>
       </Flex>
