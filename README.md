@@ -4,6 +4,13 @@ Volto Workflow Manager is a visual workflow editor for Plone.
 It lets you create, manage, and edit workflows inside the Volto UI using a simple graph-based interface.
 
 ---
+## Pre-requisites 
+
+Before starting,make sure you have:
+-Node.js
+-npm
+-Docker Desktop 
+(required for backend setup)
 
 ## Installation
 
