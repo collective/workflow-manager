@@ -5,6 +5,14 @@ It lets you create, manage, and edit workflows inside the Volto UI using a simpl
 
 ---
 
+## Pre-requisites
+Before starting,make sure you have:
+
+-Node.js
+-npm
+-Docker desktop(required for document-setup)
+
+
 ## Installation
 
 This package is a Volto add-on. To install it in your Volto project:
