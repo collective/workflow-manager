@@ -16,7 +16,7 @@ COPY packages/collective-workflowmanager packages/collective-workflowmanager
 RUN <<EOT
     set -e
     bin/pip install mxdev uv
-    sed -i 's/-e .\[test\]/./g' src/mx.ini
+    sed -i 's/-e \.\[[a-z,]*\]/./g' src/mx.ini
     cd /app/src
     # remove potentially existing virtualenv from local build
     rm -rf .venv

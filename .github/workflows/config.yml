@@ -95,9 +95,10 @@ jobs:
               - 'devops/**'
             docs:
               - 'docs/**'
-              - '.readthedocs.yml'
+              # The documentation tools are the docs extra of the demo project.
+              - 'backend/pyproject.toml'
+              - 'backend/mx.ini'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/rtd-pr-preview.yml'
 
       - name: Test vars
         run: |

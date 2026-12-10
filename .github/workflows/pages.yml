@@ -10,6 +10,8 @@ on:
       - main
     paths:
       - "docs/**"
+      - "backend/pyproject.toml"
+      - "backend/mx.ini"
       - "packages/volto-workflow-manager/**"
       - "packages/collective-workflowmanager/src/collective/workflowmanager/__init__.py"
       - "volto/**"

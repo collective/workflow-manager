@@ -2,13 +2,14 @@
 
 Documentation for Workflow Manager, a visual workflow editor for Plone.
 
-This project provides a Sphinx-based documentation environment for your Plone project, powered by the [Plone Sphinx Theme](https://github.com/plone/plone-sphinx-theme).
-It's generated using the `documentation_starter` template from [Cookieplone](https://github.com/plone/cookieplone).
+The documentation is a Sphinx project, written in MyST Markdown, with the [Plone Sphinx Theme](https://github.com/plone/plone-sphinx-theme).
+Its sources are in `docs/docs`.
 
 
 ## Prerequisites
 
--   [uv](https://docs.astral.sh/uv/) is the recommended tool for managing Python versions and project dependencies.
+-   [uv](https://docs.astral.sh/uv/) manages Python and the dependencies.
+-   [Make](https://www.gnu.org/software/make/) runs the commands below.
 
 To install uv, use the following command, or visit the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/) for alternative methods.
 
@@ -17,7 +18,23 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 
+## Installation
+
+The documentation has no environment of its own.
+It uses the Python virtual environment of the repository, `.venv` at the repository root.
+The backend installs it, with the `docs` extra of the demo project, within the Plone constraints.
+
+If you already ran `make install` at the repository root, the documentation tools are installed.
+Otherwise, run the following command in the `docs` folder.
+
+```shell
+make install
+```
+
+
 ## Build documentation
+
+Run the following commands in the `docs` folder.
 
 To build the HTML documentation, issue the following command.
 
@@ -38,14 +55,13 @@ make linkcheckbroken
 ```
 
 To check spelling, grammar, and style in your documentation, issue the following command.
-You should pay attention to errors and warnings, and suggestions may get noisy.
+Continuous integration fails on errors and warnings.
 
 ```shell
-make vale
+make vale VALEOPTS="--minAlertLevel='warning'"
 ```
 
-To delete the `docs` build directory and Python virtual environment, and reinitialize Python virtual environment, issue the following command.
-This is useful to force reinstall dependencies and purge cached files in Sphinx builds.
+To delete the build directory and install the documentation tools again, issue the following command.
 
 ```shell
 make init
@@ -60,34 +76,31 @@ make help
 
 ## Customize the documentation
 
-This section provides how-to guidance to customize your documentation.
-
-The file `docs/conf.py` controls the configuration of your documentation.
+The file `docs/conf.py` controls the configuration of the documentation.
 It has extensive comments for each part, often with links to the authoritative documentation for extensions and configuration.
+It reads the version from the source of `collective.workflowmanager`.
 
 The following sections describe customization not addressed in `docs/conf.py`.
 
 
 ### Manage dependencies
 
-You can configure which dependencies or requirements you want to use in your documentation using uv.
-Requirements are stored in the `dev` dependency group in the `pyproject.toml` file.
+The dependencies of the documentation are the `docs` extra of the demo project, in `backend/pyproject.toml`.
+`backend/mx.ini` installs that extra with the `test` one.
 
-To add a requirement, use the following command.
-
-```shell
-uv add --dev my-requirement
-```
-
-To remove a requirement, use the following command.
+To add a requirement, add it to the `docs` extra, then reinstall.
 
 ```shell
-uv remove --dev my-requirement
+make install
 ```
 
-See also uv's documentation [Development dependencies](https://docs.astral.sh/uv/concepts/projects/dependencies/#development-dependencies).
+To remove a requirement, remove it from the `docs` extra, then recreate the virtual environment.
 
-After installing a dependency, you might need to add it to your documentation's configuration file, `conf.py`, under the `extensions` key.
+```shell
+make -C ../backend clean install
+```
+
+After installing a dependency, you might need to add it to the configuration file, `conf.py`, under the `extensions` key.
 
 
 ### Replace static files
@@ -102,6 +115,7 @@ If you rename `logo.svg`, you must update `conf.py`, under the `html_logo`, `ogp
 
 The `GitHub Pages` workflow, `.github/workflows/pages.yml`, publishes this documentation to https://collective.github.io/workflow-manager/ on every push to `main` that changes it.
 It publishes the Storybook of the Volto add-on under `/storybook/`, at https://collective.github.io/workflow-manager/storybook/.
+
 
 ## Credits and acknowledgements 🙏
 

@@ -21,11 +21,10 @@ updates:
   #
   # - The Python add-on (packages/collective-workflowmanager) and the demo
   #   project (backend/) declare ranges, resolved against the Plone
-  #   constraints at install time; there is no lockfile to update.
+  #   constraints at install time; there is no lockfile to update. The
+  #   documentation tools (docs/) are the docs extra of the demo project.
   # - The Volto app (volto/) is a pnpm workspace that includes the Volto
   #   checkout in volto/core/, which `make install` fetches and git ignores.
   #   Without it, pnpm cannot resolve the `workspace:*` dependencies on
   #   Volto's packages, and every npm update job fails. Volto itself is
   #   pinned in volto/mrs.developer.json and upgraded by hand.
-  # - The documentation (docs/) commits no uv.lock: its builds take the
-  #   newest matching versions.

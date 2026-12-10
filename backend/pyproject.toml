@@ -45,6 +45,31 @@ test = [
     "pytest-cov",
     "pytest-plone>=1.1.0",
 ]
+# The documentation in docs/ builds from the repository virtual environment:
+# `make install` installs this extra with the test one (see mx.ini).
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    # Required by sphinxcontrib.httpexample until it moves to importlib.
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
+]
 
 [project.urls]
 Homepage = "https://github.com/collective/workflow-manager"

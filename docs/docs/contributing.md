@@ -122,6 +122,7 @@ make lint
 ## Documentation
 
 This documentation is written in {term}`MyST`, and structured following [Diátaxis](https://diataxis.fr/).
+`make install` installs its tools in the repository virtual environment, with the `docs` extra of the demo project.
 Preview it while you edit.
 
 ```shell
