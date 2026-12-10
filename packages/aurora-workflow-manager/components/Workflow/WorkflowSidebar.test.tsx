@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { workflowFixture } from '../fixtures';
 import WorkflowSidebar from './WorkflowSidebar';
@@ -75,21 +75,47 @@ describe('WorkflowSidebar', () => {
     expect(onDataChange).toHaveBeenCalledWith({ id: 'submit' }, 'transition');
   });
 
-  it('collapses to its toggle, and keeps the tabs with their drafts', () => {
-    renderSidebar();
-    fireEvent.change(screen.getByRole('textbox', { name: /Title/ }), {
-      target: { value: 'Draft title' },
-    });
+  it("renders its tabs in Aurora's sidebar when the page has one", () => {
+    const sidebar = document.createElement('aside');
+    sidebar.id = 'sidebar';
+    document.body.appendChild(sidebar);
+    try {
+      const { container } = render(
+        <WorkflowSidebar
+          currentWorkflow={workflowFixture}
+          onDataChange={vi.fn()}
+          isDisabled={false}
+        />,
+      );
+      expect(within(sidebar).getByRole('tablist')).toBeInTheDocument();
+      expect(within(container).queryByRole('tablist')).toBeNull();
+    } finally {
+      sidebar.remove();
+    }
+  });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Shrink sidebar' }));
+  it('keeps the drafts of its tabs when the workflow is read again', () => {
+    const onDataChange = vi.fn();
+    const { rerender } = render(
+      <WorkflowSidebar
+        currentWorkflow={workflowFixture}
+        onDataChange={onDataChange}
+        isDisabled={false}
+      />,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'States' }));
 
-    expect(
-      screen.getByRole('button', { name: 'Expand sidebar' }),
-    ).toBeVisible();
-    expect(
-      screen.getByRole('textbox', { name: /Title/, hidden: true }),
-    ).toHaveValue('Draft title');
-    expect(screen.getByRole('tablist', { hidden: true })).not.toBeVisible();
+    rerender(
+      <WorkflowSidebar
+        currentWorkflow={{ ...workflowFixture }}
+        onDataChange={onDataChange}
+        isDisabled={false}
+      />,
+    );
+    expect(screen.getByRole('tab', { name: 'States' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
   });
 
   it('passes the busy state to the tab fields', () => {

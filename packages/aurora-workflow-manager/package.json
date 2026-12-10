@@ -64,7 +64,8 @@
     "react-router": ">=8.5.0",
     "tailwindcss": "^4.0.0",
     "@plone/layout": ">=1.0.0-alpha.27",
-    "@plone/react-router": ">=2.0.0-alpha.11"
+    "@plone/react-router": ">=2.0.0-alpha.11",
+    "jotai": "^2.12.3"
   },
   "peerDependenciesMeta": {
     "tailwindcss": {
@@ -96,6 +97,7 @@
     "vite": "catalog:",
     "vitest": "4.1.0",
     "@plone/layout": "catalog:",
-    "@plone/react-router": "catalog:"
+    "@plone/react-router": "catalog:",
+    "jotai": "catalog:"
   }
 }

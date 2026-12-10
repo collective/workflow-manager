@@ -1,12 +1,7 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { Button, Tab, TabList, TabPanel, Tabs } from '@plone/quanta';
-import {
-  ArrowleftIcon,
-  ArrowrightIcon,
-  FullscreenIcon,
-  WindowedIcon,
-} from '@plone/icons';
+import { Tab, TabList, TabPanel, Tabs } from '@plone/quanta';
 import type { Workflow } from '@plone-collective/workflow-manager-core/types/workflow';
 import State from '../States/State';
 import Transition from '../Transitions/Transition';
@@ -30,8 +25,21 @@ export interface WorkflowSidebarProps {
 }
 
 /**
- * The sidebar of the editor: the Workflow, States and Transitions tabs, each
- * one editing its part of the workflow. It can be collapsed, and widened.
+ * The id of Plone Aurora's sidebar, the column on the right of the CMSUI
+ * (`@plone/cmsui/components/Sidebar/Sidebar`), which `EditorLayout` renders.
+ */
+export const SIDEBAR_ID = 'sidebar';
+
+/**
+ * The tabs of the editor: Workflow, States and Transitions, each one editing
+ * its part of the workflow.
+ *
+ * They render in Plone Aurora's sidebar through a portal, as the block
+ * settings of the content editor do. A portal, not a `Plug` into the
+ * sidebar's `Pluggable`: a `Plug` registers a new component each time its
+ * content changes, so the tabs would mount again and lose their drafts.
+ * The portal also keeps them mounted while the sidebar is collapsed. Without
+ * the sidebar in the page, as in the tests and stories, they render in place.
  */
 export default function WorkflowSidebar({
   currentWorkflow,
@@ -43,8 +51,11 @@ export default function WorkflowSidebar({
 }: WorkflowSidebarProps) {
   const { t } = useTranslation();
   const [selectedTab, setSelectedTab] = useState<string>('workflow');
-  const [expanded, setExpanded] = useState(true);
-  const [fullSize, setFullSize] = useState(false);
+  // The sidebar mounts in the same commit as the editor: look it up after.
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setTarget(document.getElementById(SIDEBAR_ID));
+  }, []);
 
   const handleWorkflowChange = useCallback(
     (payload: Record<string, unknown> | null) =>
@@ -61,115 +72,62 @@ export default function WorkflowSidebar({
     [onDataChange],
   );
 
-  const width = !expanded ? 'w-12' : fullSize ? 'w-full md:w-[48rem]' : 'w-96';
-
-  return (
-    <aside
-      aria-label={t('workflowManager.workflow.sidebar.label', {
-        defaultValue: 'Workflow Manager Sidebar',
-      })}
-      className={`flex shrink-0 flex-col gap-2 rounded-md border border-quanta-smoke p-2 ${width}`}
+  const tabs = (
+    <Tabs
+      selectedKey={selectedTab}
+      onSelectionChange={(key) => setSelectedTab(String(key))}
     >
-      <div className="flex items-center justify-between gap-2">
-        <Button
-          variant="icon"
-          aria-label={
-            expanded
-              ? t('workflowManager.workflow.sidebar.shrink', {
-                  defaultValue: 'Shrink sidebar',
-                })
-              : t('workflowManager.workflow.sidebar.expand', {
-                  defaultValue: 'Expand sidebar',
-                })
-          }
-          onPress={() => setExpanded(!expanded)}
-        >
-          {expanded ? (
-            <ArrowrightIcon size="sm" aria-hidden />
-          ) : (
-            <ArrowleftIcon size="sm" aria-hidden />
-          )}
-        </Button>
-        {expanded && (
-          <Button
-            variant="icon"
-            aria-label={
-              fullSize
-                ? t('workflowManager.workflow.sidebar.restoreSize', {
-                    defaultValue: 'Restore sidebar size',
-                  })
-                : t('workflowManager.workflow.sidebar.fullSize', {
-                    defaultValue: 'Full size sidebar',
-                  })
-            }
-            onPress={() => setFullSize(!fullSize)}
-          >
-            {fullSize ? (
-              <WindowedIcon size="sm" aria-hidden />
-            ) : (
-              <FullscreenIcon size="sm" aria-hidden />
-            )}
-          </Button>
-        )}
-      </div>
-
-      {/* Hidden, not unmounted, when collapsed: the tabs keep their drafts. */}
-      <div hidden={!expanded}>
-        <Tabs
-          selectedKey={selectedTab}
-          onSelectionChange={(key) => setSelectedTab(String(key))}
-        >
-          <TabList
-            aria-label={t('workflowManager.workflow.sidebar.label', {
-              defaultValue: 'Workflow Manager Sidebar',
-            })}
-          >
-            <Tab id="workflow">
-              {t('workflowManager.workflow.sidebar.workflow', {
-                defaultValue: 'Workflow',
-              })}
-            </Tab>
-            <Tab id="states">
-              {t('workflowManager.workflow.sidebar.states', {
-                defaultValue: 'States',
-              })}
-            </Tab>
-            <Tab id="transitions">
-              {t('workflowManager.workflow.sidebar.transitions', {
-                defaultValue: 'Transitions',
-              })}
-            </Tab>
-          </TabList>
-          <TabPanel id="workflow">
-            <WorkflowTab
-              workflow={currentWorkflow}
-              workflowId={currentWorkflow.id}
-              onDataChange={handleWorkflowChange}
-              isDisabled={isDisabled}
-            />
-          </TabPanel>
-          <TabPanel id="states">
-            <State
-              workflowId={currentWorkflow.id}
-              workflow={currentWorkflow}
-              onDataChange={handleStateChange}
-              isDisabled={isDisabled}
-              onChanged={onChanged}
-              selectedStateId={selectedStateId}
-            />
-          </TabPanel>
-          <TabPanel id="transitions">
-            <Transition
-              workflowId={currentWorkflow.id}
-              workflow={currentWorkflow}
-              onDataChange={handleTransitionChange}
-              isDisabled={isDisabled}
-              onChanged={onChanged}
-              selectedTransitionId={selectedTransitionId}
-            />
-          </TabPanel>
-        </Tabs>
-      </div>
-    </aside>
+      <TabList
+        aria-label={t('workflowManager.workflow.sidebar.label', {
+          defaultValue: 'Workflow Manager Sidebar',
+        })}
+      >
+        <Tab id="workflow">
+          {t('workflowManager.workflow.sidebar.workflow', {
+            defaultValue: 'Workflow',
+          })}
+        </Tab>
+        <Tab id="states">
+          {t('workflowManager.workflow.sidebar.states', {
+            defaultValue: 'States',
+          })}
+        </Tab>
+        <Tab id="transitions">
+          {t('workflowManager.workflow.sidebar.transitions', {
+            defaultValue: 'Transitions',
+          })}
+        </Tab>
+      </TabList>
+      <TabPanel id="workflow">
+        <WorkflowTab
+          workflow={currentWorkflow}
+          workflowId={currentWorkflow.id}
+          onDataChange={handleWorkflowChange}
+          isDisabled={isDisabled}
+        />
+      </TabPanel>
+      <TabPanel id="states">
+        <State
+          workflowId={currentWorkflow.id}
+          workflow={currentWorkflow}
+          onDataChange={handleStateChange}
+          isDisabled={isDisabled}
+          onChanged={onChanged}
+          selectedStateId={selectedStateId}
+        />
+      </TabPanel>
+      <TabPanel id="transitions">
+        <Transition
+          workflowId={currentWorkflow.id}
+          workflow={currentWorkflow}
+          onDataChange={handleTransitionChange}
+          isDisabled={isDisabled}
+          onChanged={onChanged}
+          selectedTransitionId={selectedTransitionId}
+        />
+      </TabPanel>
+    </Tabs>
   );
+
+  return target ? createPortal(tabs, target) : tabs;
 }

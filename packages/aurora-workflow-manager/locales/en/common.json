@@ -59,12 +59,9 @@
         "unknown": "Unknown"
       },
       "sidebar": {
-        "expand": "Expand sidebar",
-        "fullSize": "Full size sidebar",
         "label": "Workflow Manager Sidebar",
-        "restoreSize": "Restore sidebar size",
-        "shrink": "Shrink sidebar",
         "states": "States",
+        "toggle": "Show or hide the sidebar",
         "transitions": "Transitions",
         "workflow": "Workflow"
       },

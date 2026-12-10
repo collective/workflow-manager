@@ -157,27 +157,26 @@ export default function WorkflowView({ workflowId }: WorkflowViewProps) {
         onChanged={reload}
       />
 
-      <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="h-[500px] min-w-0 flex-1">
-          <WorkflowGraph
-            workflow={workflow}
-            onSelectItem={setSelectedItem}
-            onCreated={reload}
-          />
-        </div>
-        <WorkflowSidebar
-          currentWorkflow={workflow}
-          onDataChange={handleDataChange}
-          isDisabled={isSaving}
-          onChanged={reload}
-          selectedStateId={
-            selectedItem?.kind === 'state' ? selectedItem.id : null
-          }
-          selectedTransitionId={
-            selectedItem?.kind === 'transition' ? selectedItem.id : null
-          }
+      {/* The graph takes the main column; the tabs go to Aurora's sidebar. */}
+      <div className="h-[70vh] min-h-[500px] min-w-0">
+        <WorkflowGraph
+          workflow={workflow}
+          onSelectItem={setSelectedItem}
+          onCreated={reload}
         />
       </div>
+      <WorkflowSidebar
+        currentWorkflow={workflow}
+        onDataChange={handleDataChange}
+        isDisabled={isSaving}
+        onChanged={reload}
+        selectedStateId={
+          selectedItem?.kind === 'state' ? selectedItem.id : null
+        }
+        selectedTransitionId={
+          selectedItem?.kind === 'transition' ? selectedItem.id : null
+        }
+      />
     </div>
   );
 }

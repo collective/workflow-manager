@@ -12,7 +12,7 @@ test.describe('Graph editor', () => {
   });
 
   // The layout comes from the add-on's Tailwind classes: if Tailwind does not
-  // scan the add-on, the graph has no height and the sidebar drops under it.
+  // scan the add-on, the graph has no height.
   test('The graph has room and the sidebar sits beside it', async ({
     page,
   }) => {
@@ -21,11 +21,10 @@ test.describe('Graph editor', () => {
     const graphBox = await graph.boundingBox();
     expect(graphBox?.height ?? 0).toBeGreaterThan(300);
 
-    const sidebar = page.getByRole('tablist').first();
+    // The tabs render in Plone Aurora's sidebar, the column on the right.
+    const sidebar = page.locator('#sidebar').getByRole('tablist');
     await expect(sidebar).toBeVisible();
     const sidebarBox = await sidebar.boundingBox();
-    expect(sidebarBox!.x).toBeGreaterThanOrEqual(
-      graphBox!.x + graphBox!.width,
-    );
+    expect(sidebarBox!.x).toBeGreaterThanOrEqual(graphBox!.x + graphBox!.width);
   });
 });
