@@ -64,7 +64,7 @@ sites = (
             "distribution_name": "volto",
             "extension_ids": (
                 "profile-demo:default",
-                "profile-demo:volto",
+                "profile-demo:aurora",
             ),
             "setup_content": False,
             "default_language": "en",
