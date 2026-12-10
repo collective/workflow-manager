@@ -19,6 +19,8 @@ RUN <<EOT
     # Keep pnpm from asking to recreate `node_modules`: there's no TTY here.
     export CI=true
     pnpm install --frozen-lockfile
+    # The core is consumed as its built `dist`, as the Makefile builds it.
+    pnpm --filter @plone-collective/workflow-manager-core build
     pnpm build
     # Keep only what the server needs at runtime.
     pnpm install --prod --frozen-lockfile

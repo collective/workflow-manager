@@ -60,6 +60,14 @@ debug-settings:  ## Debug settings
 install: ## Installs the add-on in a development environment
 	@echo "$(GREEN)Install$(RESET)"
 	pnpm install
+	$(MAKE) build-deps
+
+# The shared core is consumed as its built `dist`, by the tests and the build.
+../packages/workflow-manager-core/dist: $(shell find ../packages/workflow-manager-core/src -type f)
+	pnpm --filter @plone-collective/workflow-manager-core build
+
+.PHONY: build-deps
+build-deps: ../packages/workflow-manager-core/dist ## Build dependencies
 
 # Plone Aurora core overlay
 
