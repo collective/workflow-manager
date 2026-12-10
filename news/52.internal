@@ -1,0 +1,1 @@
+Test against Plone 6.1 and 6.2 on Python 3.11 to 3.14, check news fragments on pull requests, and let Dependabot update the GitHub Actions. @ericof
