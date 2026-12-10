@@ -3,7 +3,6 @@ import { useAppSelector, useAppDispatch } from '../../types';
 import { useLocation, useHistory, Link } from 'react-router-dom';
 import { useIntl, defineMessages } from 'react-intl';
 import {
-  Button,
   Heading,
   Text,
   ProgressCircle,
@@ -196,11 +195,11 @@ const WorkflowControlPanel = (props) => {
                       title="Back"
                     />
                   </Link>
-                  <Button
+                  <button
+                    type="button"
                     id="toolbar-add-workflow"
-                    variant="primary"
                     aria-label="Add workflow"
-                    onPress={() => setCreateWorkflowOpen(true)}
+                    onClick={() => setCreateWorkflowOpen(true)}
                   >
                     <Icon
                       name={add}
@@ -208,7 +207,7 @@ const WorkflowControlPanel = (props) => {
                       size="30px"
                       title="Add workflow"
                     />
-                  </Button>
+                  </button>
                 </>
               }
             />,

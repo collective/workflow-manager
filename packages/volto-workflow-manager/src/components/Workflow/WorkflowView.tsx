@@ -1,5 +1,4 @@
 import {
-  Button,
   ProgressCircle,
   Text,
   Form,
@@ -183,12 +182,12 @@ const WorkflowView: React.FC<WorkflowViewProps> = ({
                     title="back"
                   />
                 </Link>
-                <Button
+                <button
+                  type="button"
                   id="toolbar-saving-workflow"
                   aria-label="Save changes"
-                  variant="primary"
-                  onPress={handleSave}
-                  isDisabled={!payloadToSave || isSaving}
+                  onClick={handleSave}
+                  disabled={!payloadToSave || isSaving}
                 >
                   <Icon
                     name={save}
@@ -196,7 +195,7 @@ const WorkflowView: React.FC<WorkflowViewProps> = ({
                     size="30px"
                     title="Save changes"
                   />
-                </Button>
+                </button>
               </>
             }
           />,
