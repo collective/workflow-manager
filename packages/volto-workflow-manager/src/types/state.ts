@@ -46,8 +46,12 @@ export interface PropertiesTabProps {
   schema: any;
   onChange: (newData: PropertiesData) => void;
   isDisabled: boolean;
-  handleDeleteState: (stateId: string) => void;
+  handleDeleteState: (stateId: string, replacementStateId?: string) => void;
   selectedStateId: string | null;
+  /** True when a transition leads to the state: deleting it needs a replacement. */
+  needsReplacement?: boolean;
+  /** The states the deleted state can be replaced with. */
+  replacementStates?: { id: string; title: string }[];
 }
 
 export interface TransitionsData {

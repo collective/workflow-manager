@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-10T16:20:00.357Z\n"
+"POT-Creation-Date: 2026-12-10T20:29:22.532Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -12,6 +12,11 @@ msgstr ""
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
+
+#. Default: "Also update the security of the existing content"
+#: components/Workflow/AssignWorkflow
+msgid "Also update the security of the existing content"
+msgstr ""
 
 #. Default: "Assign"
 #: components/Workflow/AssignWorkflow

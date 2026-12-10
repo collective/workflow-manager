@@ -289,7 +289,49 @@ class SanityCheck(Service):
         self.params.append(name)
         return self
 
-    def reply(self):  # noqa: C901
+    @staticmethod
+    def _state_errors(workflow, states, transitions) -> list:
+        """Return the states no transition leads to, other than the initial one."""
+        all_destination_ids = {t.new_state_id for t in transitions}
+        return [
+            {
+                "id": state.id,
+                "title": state.title,
+                "error": "State is not reachable by any transition.",
+            }
+            for state in states
+            if state.id != workflow.initial_state
+            and state.id not in all_destination_ids
+        ]
+
+    @staticmethod
+    def _transition_errors(states, transitions, state_ids) -> list:
+        """Return the transitions with a missing target or no source state."""
+        all_used_transition_ids = {
+            transition_id
+            for state in states
+            for transition_id in getattr(state, "transitions", ())
+        }
+        errors = []
+        for transition in transitions:
+            if not transition.new_state_id or transition.new_state_id not in state_ids:
+                errors.append({
+                    "id": transition.id,
+                    "title": transition.title,
+                    "error": (
+                        "Transition points to a non-existent "
+                        f"state: '{transition.new_state_id}'."
+                    ),
+                })
+            if transition.id not in all_used_transition_ids:
+                errors.append({
+                    "id": transition.id,
+                    "title": transition.title,
+                    "error": "Transition is not available from any state.",
+                })
+        return errors
+
+    def reply(self):
         if not self.params:
             self.request.response.setStatus(400)
             return {"error": "No workflow ID provided in URL"}
@@ -307,48 +349,14 @@ class SanityCheck(Service):
         state_ids = [s.id for s in states]
 
         errors = {
-            "state_errors": [],
-            "transition_errors": [],
-            "initial_state_error": False,
+            "state_errors": self._state_errors(workflow, states, transitions),
+            "transition_errors": self._transition_errors(
+                states, transitions, state_ids
+            ),
+            "initial_state_error": (
+                not workflow.initial_state or workflow.initial_state not in state_ids
+            ),
         }
-
-        if not workflow.initial_state or workflow.initial_state not in state_ids:
-            errors["initial_state_error"] = True
-
-        all_destination_ids = {t.new_state_id for t in transitions}
-        for state in states:
-            if (
-                state.id != workflow.initial_state
-                and state.id not in all_destination_ids
-            ):
-                errors["state_errors"].append({
-                    "id": state.id,
-                    "title": state.title,
-                    "error": "State is not reachable by any transition.",
-                })
-
-        all_used_transition_ids = set()
-        for state in states:
-            for transition_id in getattr(state, "transitions", ()):
-                all_used_transition_ids.add(transition_id)
-
-        for transition in transitions:
-            if not transition.new_state_id or transition.new_state_id not in state_ids:
-                errors["transition_errors"].append({
-                    "id": transition.id,
-                    "title": transition.title,
-                    "error": (
-                        "Transition points to a non-existent "
-                        f"state: '{transition.new_state_id}'."
-                    ),
-                })
-
-            if transition.id not in all_used_transition_ids:
-                errors["transition_errors"].append({
-                    "id": transition.id,
-                    "title": transition.title,
-                    "error": "Transition is not available from any state.",
-                })
 
         has_errors = any([
             errors["state_errors"],

@@ -1,0 +1,1 @@
+Move the pnpm overrides and `onlyBuiltDependencies` of the Volto project to `pnpm-workspace.yaml`, where pnpm 10 reads them. @ericof

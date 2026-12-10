@@ -98,7 +98,11 @@ jobs:
               # The documentation tools are the docs extra of the demo project.
               - 'backend/pyproject.toml'
               - 'backend/mx.ini'
+              # The version of the add-on, read by the Sphinx configuration.
+              - 'packages/collective-workflowmanager/src/collective/workflowmanager/__init__.py'
               - '.github/workflows/docs.yml'
+              # The GitHub Pages workflow builds and publishes the documentation.
+              - '.github/workflows/pages.yml'
 
       - name: Test vars
         run: |

@@ -46,25 +46,5 @@
   "devDependencies": {
     "mrs-developer": "^2.2.0"
   },
-  "pnpm": {
-    "overrides": {
-      "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
-      "react-refresh": "^0.14.2",
-      "webpack": "catalog:"
-    },
-    "ignoredBuiltDependencies": [
-      "@parcel/watcher",
-      "cypress"
-    ],
-    "onlyBuiltDependencies": [
-      "core-js",
-      "core-js-pure",
-      "es5-ext",
-      "esbuild",
-      "full-icu",
-      "lightningcss-cli",
-      "unrs-resolver"
-    ]
-  },
   "packageManager": "pnpm@10.20.0"
 }

@@ -11,6 +11,11 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+#. Default: "Also update the security of the existing content"
+#: components/Workflow/AssignWorkflow
+msgid "Also update the security of the existing content"
+msgstr ""
+
 #. Default: "Assign"
 #: components/Workflow/AssignWorkflow
 msgid "Assign"

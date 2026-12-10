@@ -1,0 +1,1 @@
+Ask for a replacement state when deleting a state that a transition leads to, instead of failing with a 400 error. @ericof

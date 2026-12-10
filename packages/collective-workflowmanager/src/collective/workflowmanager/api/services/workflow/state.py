@@ -61,7 +61,23 @@ class EditState(Service):
         self.params.append(name)
         return self
 
-    def reply(self):  # noqa: C901
+    @staticmethod
+    def _apply(state, workflow, body: dict) -> None:
+        """Change the state and, when asked, the workflow's initial state."""
+        if "title" in body:
+            state.title = body["title"]
+        if "description" in body:
+            state.description = body["description"]
+        if body.get("is_initial_state") is True:
+            workflow.initial_state = state.id
+        if "transitions" in body and isinstance(body["transitions"], list):
+            state.transitions = tuple(body["transitions"])
+        if "permission_roles" in body:
+            state.permission_roles = PersistentMapping(body["permission_roles"])
+        if "group_roles" in body:
+            state.group_roles = PersistentMapping(body["group_roles"])
+
+    def reply(self):
         alsoProvides(self.request, IDisableCSRFProtection)
 
         if len(self.params) < 2:
@@ -97,19 +113,7 @@ class EditState(Service):
 
         state = base.selected_state
         workflow = base.selected_workflow
-
-        if "title" in body:
-            state.title = body["title"]
-        if "description" in body:
-            state.description = body["description"]
-        if body.get("is_initial_state") is True:
-            workflow.initial_state = state.id
-        if "transitions" in body and isinstance(body["transitions"], list):
-            state.transitions = tuple(body["transitions"])
-        if "permission_roles" in body:
-            state.permission_roles = PersistentMapping(body["permission_roles"])
-        if "group_roles" in body:
-            state.group_roles = PersistentMapping(body["group_roles"])
+        self._apply(state, workflow, body)
 
         workflow._p_changed = True
 
@@ -130,7 +134,39 @@ class AddState(Service):
         self.params.append(name)
         return self
 
-    def reply(self):  # noqa: C901
+    @staticmethod
+    def _make_id(title: str) -> str:
+        """Return the state id a title gives, empty when it gives none."""
+        state_id = title.strip().replace(" ", "_").lower()
+        return re.sub(r"[^a-z0-9_]", "", state_id)
+
+    @staticmethod
+    def _create(workflow, state_id: str, title: str, body: dict):
+        """Add the state to the workflow, cloned from another one when asked."""
+        from Products.DCWorkflow.States import StateDefinition
+
+        new_state = StateDefinition(state_id)
+        new_state.title = title
+
+        if "description" in body:
+            new_state.description = body["description"]
+
+        workflow.states._setObject(state_id, new_state)
+        new_state = workflow.states[state_id]
+
+        if not hasattr(new_state, "permission_roles"):
+            new_state.permission_roles = PersistentMapping()
+        if not hasattr(new_state, "group_roles"):
+            new_state.group_roles = PersistentMapping()
+        if not hasattr(new_state, "transitions"):
+            new_state.transitions = ()
+
+        clone_from_id = body.get("clone_from_id")
+        if clone_from_id and clone_from_id in workflow.states.objectIds():
+            clone_state(new_state, workflow.states[clone_from_id])
+        return new_state
+
+    def reply(self):
         alsoProvides(self.request, IDisableCSRFProtection)
 
         if len(self.params) < 1:
@@ -156,8 +192,7 @@ class AddState(Service):
             self.request.response.setStatus(400)
             return {"error": "A 'title' for the new state is required."}
 
-        state_id = title.strip().replace(" ", "_").lower()
-        state_id = re.sub(r"[^a-z0-9_]", "", state_id)
+        state_id = self._make_id(title)
 
         if not state_id:
             self.request.response.setStatus(400)
@@ -169,28 +204,7 @@ class AddState(Service):
 
         try:
             workflow = base.selected_workflow
-
-            from Products.DCWorkflow.States import StateDefinition
-
-            new_state = StateDefinition(state_id)
-            new_state.title = title
-
-            if "description" in body:
-                new_state.description = body["description"]
-
-            workflow.states._setObject(state_id, new_state)
-            new_state = workflow.states[state_id]
-
-            if not hasattr(new_state, "permission_roles"):
-                new_state.permission_roles = PersistentMapping()
-            if not hasattr(new_state, "group_roles"):
-                new_state.group_roles = PersistentMapping()
-            if not hasattr(new_state, "transitions"):
-                new_state.transitions = ()
-
-            clone_from_id = body.get("clone_from_id")
-            if clone_from_id and clone_from_id in workflow.states.objectIds():
-                clone_state(new_state, workflow.states[clone_from_id])
+            new_state = self._create(workflow, state_id, title, body)
 
             workflow._p_changed = True
 
@@ -214,6 +228,19 @@ class DeleteState(Service):
     def publishTraverse(self, request, name):
         self.params.append(name)
         return self
+
+    def _replace(self, base, workflow_id: str, state_id: str, replacement_id: str):
+        """Point the transitions and the chains of the state to its replacement."""
+        for transition in base.available_transitions:
+            if getattr(transition, "new_state_id", None) == state_id:
+                transition.new_state_id = replacement_id
+
+        chains = base.portal_workflow.listChainOverrides()
+        types_ids = [c[0] for c in chains if workflow_id in c[1]]
+        if types_ids:
+            remap_workflow(
+                self.context, types_ids, (workflow_id,), {state_id: replacement_id}
+            )
 
     def reply(self):
         alsoProvides(self.request, IDisableCSRFProtection)
@@ -245,6 +272,15 @@ class DeleteState(Service):
 
         workflow = base.selected_workflow
 
+        if workflow.initial_state == state_id:
+            self.request.response.setStatus(400)
+            return {
+                "error": (
+                    f"State '{state_id}' is the initial state of workflow "
+                    f"'{workflow_id}'. Set another initial state first."
+                )
+            }
+
         is_using_state = any(
             getattr(t, "new_state_id", None) == state_id
             for t in base.available_transitions
@@ -267,16 +303,7 @@ class DeleteState(Service):
                     )
                 }
 
-            for transition in base.available_transitions:
-                if getattr(transition, "new_state_id", None) == state_id:
-                    transition.new_state_id = replacement_id
-
-            chains = base.portal_workflow.listChainOverrides()
-            types_ids = [c[0] for c in chains if workflow_id in c[1]]
-            if types_ids:
-                remap_workflow(
-                    self.context, types_ids, (workflow_id,), {state_id: replacement_id}
-                )
+            self._replace(base, workflow_id, state_id, replacement_id)
 
         workflow.states.deleteStates([state_id])
 
