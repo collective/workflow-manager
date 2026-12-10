@@ -1,4 +1,17 @@
-# Volto Workflow Manager
+<p align="center">
+  <h1 align="center">Volto Workflow Manager</h1>
+  <p align="center">
+    A visual workflow editor for Plone built for Volto.
+  </p>
+</p>
+
+<p align="center">
+  <img alt="Plone 6.1 and 6.2" src="https://img.shields.io/badge/Plone-6.1%20%7C%206.2-blue?style=flat-square" />
+  <img alt="Volto 19" src="https://img.shields.io/badge/Volto-19-green?style=flat-square" />
+  <img alt="Node 22" src="https://img.shields.io/badge/Node-22-brightgreen?style=flat-square" />
+  <img alt="License: GPL-2.0 (backend), MIT (frontend)" src="https://img.shields.io/badge/License-GPL--2.0%20%7C%20MIT-yellow?style=flat-square" />
+  <img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-Welcome-success?style=flat-square" />
+</p>
 
 Volto Workflow Manager is a visual workflow editor for Plone.  
 It lets you create, manage, and edit workflows inside the Volto UI using a simple graph-based interface.
