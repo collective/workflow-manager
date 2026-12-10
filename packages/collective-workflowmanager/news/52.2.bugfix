@@ -1,0 +1,1 @@
+Validate a new or changed transition before changing anything: a refused request no longer leaves a half-made transition or a partial update behind. @ericof

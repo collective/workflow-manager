@@ -1,0 +1,1 @@
+Rename the package from `workflow.manager` to `collective.workflowmanager`: imports, profile ids, the i18n domain and the browser layer (`collective.workflowmanager.interfaces.IBrowserLayer`) change with it. @ericof

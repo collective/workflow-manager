@@ -1,0 +1,1 @@
+Make `make lint` check the Python code without changing it, as CI does, and lint `collective.workflowmanager` for Python 3.11, its oldest supported version. @ericof

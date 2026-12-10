@@ -1,13 +1,24 @@
 # Configuration file for the Sphinx documentation builder.
-# workflow-manager build configuration file
+# Workflow Manager build configuration file
 
 
 # -- Path setup --------------------------------------------------------------
 
 from datetime import datetime
+from pathlib import Path
 
 from packaging.version import Version
-from plone_sphinx_theme import __version__
+
+import re
+
+
+# The version comes from the Python package, read from its source rather than
+# imported, so building the documentation does not install Plone.
+_init = (
+    Path(__file__).parents[2]
+    / "packages/collective-workflowmanager/src/collective/workflowmanager/__init__.py"
+)
+__version__ = re.search(r'__version__ = "([^"]+)"', _init.read_text()).group(1)
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
@@ -19,7 +30,7 @@ from plone_sphinx_theme import __version__
 
 # -- Project information -----------------------------------------------------
 
-project = "workflow-manager"
+project = "Workflow Manager"
 author = "Plone Foundation"
 trademark_name = "collective"
 now = datetime.now()
@@ -177,7 +188,7 @@ html_theme_options = {
         # },
     ],
     "logo": {
-        "text": "workflow-manager",
+        "text": "Workflow Manager",
     },
     "navigation_with_keys": True,
     "path_to_docs": "docs/docs",
@@ -197,7 +208,7 @@ html_theme_options = {
 
 # Announce that we have an opensearch plugin
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_use_opensearch
-html_use_opensearch = "https://MY_READTHEDOCS_PROJECT_SLUG.readthedocs.io"
+html_use_opensearch = "https://collective.github.io/workflow-manager"
 
 # The name for this set of Sphinx documents.  If None, it defaults to
 # "<project> v<release> documentation".
@@ -235,7 +246,7 @@ autodoc_class_signature = "separated"
 # -- Options for sphinx_sitemap to html -----------------------------
 
 # Used by sphinx_sitemap to generate a sitemap
-html_baseurl = "https://MY_READTHEDOCS_PROJECT_SLUG.readthedocs.io/"
+html_baseurl = "https://collective.github.io/workflow-manager/"
 # https://sphinx-sitemap.readthedocs.io/en/latest/advanced-configuration.html#customizing-the-url-scheme
 sitemap_url_scheme = "{link}"
 sitemap_filename = "sitemap-custom.xml"
@@ -283,10 +294,10 @@ mermaid_version = "11.2.0"
 
 
 # -- OpenGraph configuration ----------------------------------
-ogp_site_url = "https://MY_READTHEDOCS_PROJECT_SLUG.readthedocs.io/"
+ogp_site_url = "https://collective.github.io/workflow-manager/"
 ogp_description_length = 200
-ogp_image = "https://MY_READTHEDOCS_PROJECT_SLUG/_static/MY_LOGO.svg"
-ogp_site_name = "workflow-manager Documentation"
+ogp_image = "https://collective.github.io/workflow-manager/_static/logo.svg"
+ogp_site_name = "Workflow Manager Documentation"
 ogp_type = "website"
 ogp_custom_meta_tags = [
     '<meta property="og:locale" content="en_US" />',
@@ -332,7 +343,7 @@ latex_documents = [
     (
         "index",
         "workflow-managerDocumentation.tex",
-        "workflow-manager Documentation",
+        "Workflow Manager Documentation",
         "collective community",
         "manual",
     ),

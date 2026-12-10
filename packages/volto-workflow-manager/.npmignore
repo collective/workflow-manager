@@ -1,0 +1,6 @@
+# Development only: kept out of the published package.
+tsconfig.dev.json
+vitest.config.mjs
+news
+**/*.test.ts
+**/*.test.tsx

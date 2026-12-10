@@ -1,10 +1,10 @@
 [project]
-name = "workflow.manager"
+name = "demo"
 dynamic = ["version"]
-description = "A new project using Plone 6."
+description = "Demo project of collective.workflowmanager: a Plone site to try the workflow manager."
 readme = "README.md"
 license = "GPL-2.0-only"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 authors = [
     { name = "Plone Foundation", email = "collective@plone.org" },
 ]
@@ -16,17 +16,24 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
-    "Framework :: Plone","Framework :: Plone :: 6.1",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.1",
+    "Framework :: Plone :: 6.2",
     "Framework :: Plone :: Addon",
-    "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
     "Operating System :: OS Independent",
-    "Programming Language :: Python","Programming Language :: Python :: 3.12",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "Products.CMFPlone>=6.1.1",
+    "Products.CMFPlone",
     "plone.api",
+    "plone.exportimport",
     "plone.restapi",
     "plone.volto",
+    "collective.workflowmanager",
 ]
 
 [project.optional-dependencies]
@@ -36,12 +43,36 @@ test = [
     "plone.restapi[test]",
     "pytest",
     "pytest-cov",
-    "pytest-plone>=0.5.0",
+    "pytest-plone>=1.1.0",
+]
+# The documentation in docs/ builds from the repository virtual environment:
+# `make install` installs this extra with the test one (see mx.ini).
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    # Required by sphinxcontrib.httpexample until it moves to importlib.
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
 ]
 
 [project.urls]
 Homepage = "https://github.com/collective/workflow-manager"
-PyPI = "https://pypi.org/project/workflow.manager"
 Source = "https://github.com/collective/workflow-manager"
 Tracker = "https://github.com/collective/workflow-manager/issues"
 
@@ -53,7 +84,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/workflow/manager/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -68,49 +99,10 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/workflow"]
-
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/collective/workflow-manager/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking changes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "New features:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bug fixes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Tests"
-showcontent = true
+packages = ["src/demo"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py311"
 line-length = 88
 fix = true
 lint.select = [
@@ -165,7 +157,6 @@ preview = true
 ignore = [
     ".editorconfig",
     ".flake8",
-    "dependabot.yml",
     "mx.ini",
 ]
 
@@ -173,9 +164,6 @@ ignore = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source_pkgs = ["workflow.manager", "tests"]
+source_pkgs = ["demo", "tests"]
 branch = true
 parallel = true
-omit = [
-  "src/workflow/manager/locales/*.py",
-]

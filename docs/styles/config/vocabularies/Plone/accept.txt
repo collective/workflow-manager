@@ -11,6 +11,7 @@ Barceloneta
 bugfix
 buildout
 cacheable
+Cookieplone
 CommonJS
 doctest
 folderish
@@ -19,6 +20,7 @@ getter
 JavaScript
 [Jj]enkins
 jQuery
+Kenge
 libxslt
 Mockup
 npm
@@ -33,6 +35,7 @@ programatically
 [Qq]uerystring
 Razzle
 [Rr]enderer
+[Rr]epoplone
 RichText
 Sass
 Schuko

@@ -1,19 +1,22 @@
 # syntax=docker/dockerfile:1
-ARG PLONE_VERSION=6.1.1
+ARG PLONE_VERSION=6.2.3
 FROM plone/server-builder:${PLONE_VERSION} AS builder
 
 WORKDIR /app
 
 
-# Add local code
-COPY scripts/ scripts/
-COPY . src
+# Built from the repository root: `docker build . -f backend/<Dockerfile>`.
+# The demo project goes to `src`, and the add-on to
+# `packages/collective-workflowmanager`, where `../packages` in `mx.ini` finds it.
+COPY backend/scripts/ scripts/
+COPY backend src
+COPY packages/collective-workflowmanager packages/collective-workflowmanager
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT
     set -e
     bin/pip install mxdev uv
-    sed -i 's/-e .\[test\]/./g' src/mx.ini
+    sed -i 's/-e \.\[[a-z,]*\]/./g' src/mx.ini
     cd /app/src
     # remove potentially existing virtualenv from local build
     rm -rf .venv
@@ -26,11 +29,11 @@ FROM plone/server-acceptance:${PLONE_VERSION}
 
 LABEL maintainer="Plone Foundation <collective@plone.org>" \
       org.label-schema.name="workflow-manager-acceptance" \
-      org.label-schema.description="workflow-manager backend acceptance image." \
+      org.label-schema.description="Workflow Manager backend acceptance image." \
       org.label-schema.vendor="Plone Foundation"
 
-ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,workflow.manager"
-ENV APPLY_PROFILES="workflow.manager:default"
+# The Playwright fixture resets the site before and after each test through
+# RobotRemote, as an anonymous user.
 
 # Copy /app from builder
 COPY --from=builder /app /app
@@ -38,3 +41,7 @@ COPY --from=builder /app /app
 RUN <<EOT
     ln -s /data /app/var
 EOT
+
+# The demo project's own layer: Volto's blocks and the example content.
+# The base image runs VOLTO_ROBOT_TESTING.
+CMD ["demo.testing.ACCEPTANCE_TESTING"]

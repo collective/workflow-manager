@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@plone/volto/*": ["../../volto/core/packages/volto/src/*"],
+      "@plone-collective/volto-workflow-manager/*": ["./src/*"]
+    }
+  }
+}

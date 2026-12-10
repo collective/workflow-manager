@@ -1,0 +1,52 @@
+name: "Changelog"
+on:
+  pull_request:
+    types: [assigned, opened, synchronize, reopened, labeled, unlabeled]
+    branches:
+      - main
+
+env:
+  BASE_BRANCH: main
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # `repoplone changelog check` reads the areas from repository.toml: one per
+  # package (collective.workflowmanager, volto-workflow-manager) and the repository itself.
+  # An area that changed needs a news fragment.
+  check:
+    name: "Check for news fragments"
+    # Pull requests labeled "skip changelog", as Dependabot's are, need no
+    # news fragment.
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip changelog') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Fetch all history
+          fetch-depth: '0'
+
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+        with:
+          python-version: "3.14"
+          working-directory: '.'
+
+      - name: Check for news fragments
+        id: check
+        run: |
+          # Fetch the pull request's base branch to compare the current branch
+          # with it.
+          git fetch --no-tags origin "${BASE_BRANCH}"
+          # The outputs are written before the check fails, so the report
+          # below has them either way.
+          uvx --prerelease=allow repoplone changelog check --compare-with "origin/${BASE_BRANCH}" --github >> "$GITHUB_OUTPUT"
+
+      - name: Report
+        if: ${{ always() && steps.check.outputs.summary }}
+        env:
+          SUMMARY: ${{ steps.check.outputs.summary }}
+        run: |
+          echo "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"

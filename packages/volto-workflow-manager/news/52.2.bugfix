@@ -1,0 +1,1 @@
+Call `@update-security/<workflow>` to update the security settings: the add-on called `@workflows/<workflow>/@update-security`, which does not exist, so the request always failed with 404. @ericof

@@ -1,0 +1,69 @@
+{
+  "name": "@plone-collective/volto-workflow-manager",
+  "version": "1.0.0-alpha.0",
+  "description": "Visual workflow editor for Plone, for the Volto frontend",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "author": "Plone Foundation <collective@plone.org>",
+  "contributors": [
+    "Manas Kenge",
+    "Érico Andrei <ericof@plone.org>"
+  ],
+  "homepage": "https://github.com/collective/workflow-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/workflow-manager.git",
+    "directory": "packages/volto-workflow-manager"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.dev.json",
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
+    "dry-release": "release-it --dry-run",
+    "release": "release-it",
+    "release-major-alpha": "release-it major --preRelease=alpha",
+    "release-alpha": "release-it --preRelease=alpha"
+  },
+  "addons": [],
+  "dependencies": {
+    "@adobe/react-spectrum": "^3.42.0",
+    "@xyflow/react": "^12.6.4"
+  },
+  "peerDependencies": {
+    "classnames": "^2.5.1",
+    "lodash": "^4.17.21",
+    "react": "^18.2.0",
+    "react-cookie": "^8.1.2",
+    "react-dom": "^18.2.0",
+    "react-intl": "^3.12.1",
+    "react-redux": "^8.1.2",
+    "react-router-dom": "^5.2.0",
+    "react-toastify": "^5.5.0",
+    "redux": "^4.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@plone/volto": "workspace:*",
+    "@testing-library/react": "^16.2.0",
+    "@types/lodash": "^4.17.16",
+    "@types/node": "catalog:",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "release-it": "^19.0.5",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  }
+}

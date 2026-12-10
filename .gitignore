@@ -3,3 +3,5 @@ node_modules
 /core
 /public
 *.mo
+# The Python virtual environment of the backend and the add-on
+/.venv/

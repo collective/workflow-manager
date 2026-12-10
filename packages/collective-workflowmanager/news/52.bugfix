@@ -1,0 +1,1 @@
+Answer 404 when the workflow to clone does not exist, and 409 when the new workflow's id is taken, instead of a server error. @ericof
