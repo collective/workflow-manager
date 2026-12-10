@@ -20,6 +20,7 @@ getter
 JavaScript
 [Jj]enkins
 jQuery
+Kenge
 libxslt
 Mockup
 npm

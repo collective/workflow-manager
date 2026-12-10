@@ -21,13 +21,32 @@ Plone 6.1 and 6.2, on Python 3.11 to 3.14.
 
 ## Installation
 
-Add `collective.workflowmanager` to the dependencies of your project.
+1.  Add `collective.workflowmanager` to the dependencies of your backend package, in its `pyproject.toml`.
 
-```shell
-uv add collective.workflowmanager
-```
+    ```toml
+    [project]
+    dependencies = [
+        "collective.workflowmanager",
+    ]
+    ```
 
-Then install the add-on in your site, in **Site Setup › Add-ons**.
+2.  Load its configuration: add it to the `dependencies.zcml` of your backend package.
+
+    ```xml
+    <include package="collective.workflowmanager" />
+    ```
+
+3.  Install the dependencies of your project again.
+    In a project created with Cookieplone, run the following command in the `backend` folder.
+
+    ```shell
+    make install
+    ```
+
+4.  Restart Plone, then install the add-on in your site, in **Site Setup › Add-ons**.
+    To install it with your own profile instead, add `profile-collective.workflowmanager:default` to the dependencies in its `metadata.xml`.
+
+The Volto add-on [`@plone-collective/volto-workflow-manager`](https://www.npmjs.com/package/@plone-collective/volto-workflow-manager) provides the user interface.
 
 ## Contribute
 
@@ -36,6 +55,11 @@ Then install the add-on in your site, in **Site Setup › Add-ons**.
 - [Source code](https://github.com/collective/workflow-manager/)
 
 The repository's README explains how to set up a development environment.
+
+## Credits
+
+Workflow Manager was created by [Manas Kenge](https://github.com/Manas-Kenge).
+It is maintained by the Plone Community, in the [collective](https://github.com/collective) organization.
 
 ## License
 

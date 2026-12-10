@@ -29,27 +29,58 @@ Workflow Manager supports Plone 6.1 and 6.2 on Python 3.11 to 3.14, and Volto 19
 
 ## Install
 
-Install both packages in your project.
+Install both add-ons in your project.
 
-1.  Add `collective.workflowmanager` to the dependencies of your backend, and install it.
+### Backend
+
+1.  Add `collective.workflowmanager` to the dependencies of your backend package, in its `pyproject.toml`.
+
+    ```toml
+    [project]
+    dependencies = [
+        "collective.workflowmanager",
+    ]
+    ```
+
+2.  Load its configuration: add it to the `dependencies.zcml` of your backend package.
+
+    ```xml
+    <include package="collective.workflowmanager" />
+    ```
+
+3.  Install the dependencies of your project again.
+    In a project created with Cookieplone, run the following command in the `backend` folder.
 
     ```shell
-    uv add collective.workflowmanager
+    make install
     ```
 
-2.  Install the `collective.workflowmanager` add-on in your site, either in **Site Setup › Add-ons** or by adding `profile-collective.workflowmanager:default` to your site policy's `metadata.xml`.
+4.  Restart Plone, then install the add-on in your site, in **Site Setup › Add-ons**.
+    To install it with your own profile instead, add `profile-collective.workflowmanager:default` to the dependencies in its `metadata.xml`.
 
-3.  Add `@plone-collective/volto-workflow-manager` to your Volto project.
+### Frontend
+
+1.  Add `@plone-collective/volto-workflow-manager` to the `dependencies` and to the `addons` of your Volto project, in its `package.json`.
+
+    ```json
+    {
+      "dependencies": {
+        "@plone-collective/volto-workflow-manager": "*"
+      },
+      "addons": [
+        "@plone-collective/volto-workflow-manager"
+      ]
+    }
+    ```
+
+2.  Install the dependencies of your project again.
+    In a project created with Cookieplone, run the following command in the `frontend` folder.
 
     ```shell
-    pnpm add @plone-collective/volto-workflow-manager
+    make install
     ```
 
-4.  Add it to the add-ons in your `volto.config.js`.
-
-    ```javascript
-    const addons = ['@plone-collective/volto-workflow-manager'];
-    ```
+3.  Restart Volto.
 
 ## Use
 
@@ -107,7 +138,8 @@ The [contributing guide](https://collective.github.io/workflow-manager/contribut
 
 ## Credits
 
-[Manas Kenge](https://github.com/Manas-Kenge) created Workflow Manager.
+Workflow Manager was created by [Manas Kenge](https://github.com/Manas-Kenge).
+It is maintained by the Plone Community, in the [collective](https://github.com/collective) organization.
 
 Thanks to everyone who contributed changes:
 [kamleshyadav9929](https://github.com/kamleshyadav9929),
@@ -116,8 +148,6 @@ Thanks to everyone who contributed changes:
 [GreevanHari](https://github.com/GreevanHari),
 [Rampujitha-123](https://github.com/Rampujitha-123),
 and [praneegagajendran-hub](https://github.com/praneegagajendran-hub).
-
-Workflow Manager is maintained by the [Plone Foundation](https://plone.org) community in the [collective](https://github.com/collective) organization.
 
 ## License
 

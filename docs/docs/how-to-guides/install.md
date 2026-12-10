@@ -26,6 +26,12 @@ dependencies = [
 ]
 ```
 
+Load its configuration: add it to the {file}`dependencies.zcml` of your backend package.
+
+```xml
+<include package="collective.workflowmanager" />
+```
+
 Then install the dependencies of your project again.
 In a project created with Cookieplone, run the following command in the {file}`backend` folder.
 
@@ -46,16 +52,24 @@ To activate it with your site policy instead, add its profile to the dependencie
 
 ## Install the Volto add-on
 
-Add `@plone-collective/volto-workflow-manager` to the dependencies of your Volto project.
+Add `@plone-collective/volto-workflow-manager` to the `dependencies` and to the `addons` of your Volto project, in its {file}`package.json`.
 
-```shell
-pnpm add @plone-collective/volto-workflow-manager
+```json
+{
+  "dependencies": {
+    "@plone-collective/volto-workflow-manager": "*"
+  },
+  "addons": [
+    "@plone-collective/volto-workflow-manager"
+  ]
+}
 ```
 
-Add it to the add-ons in `volto.config.js`.
+Then install the dependencies of your project again.
+In a project created with Cookieplone, run the following command in the {file}`frontend` folder.
 
-```javascript
-const addons = ['@plone-collective/volto-workflow-manager'];
+```shell
+make install
 ```
 
 Restart Volto.

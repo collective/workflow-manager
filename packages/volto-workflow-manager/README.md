@@ -24,19 +24,31 @@ Volto 19, with Plone 6.1 or 6.2 and `collective.workflowmanager` on the backend.
 
 ## Installation
 
-Add `@plone-collective/volto-workflow-manager` to the dependencies of your Volto project.
+Install the backend add-on [`collective.workflowmanager`](https://pypi.org/project/collective.workflowmanager/) in your Plone site first.
 
-```shell
-pnpm add @plone-collective/volto-workflow-manager
-```
+1.  Add `@plone-collective/volto-workflow-manager` to the `dependencies` and to the `addons` of your Volto project, in its `package.json`.
 
-Add it to the add-ons in your `volto.config.js`.
+    ```json
+    {
+      "dependencies": {
+        "@plone-collective/volto-workflow-manager": "*"
+      },
+      "addons": [
+        "@plone-collective/volto-workflow-manager"
+      ]
+    }
+    ```
 
-```javascript
-const addons = ['@plone-collective/volto-workflow-manager'];
-```
+2.  Install the dependencies of your project again.
+    In a project created with Cookieplone, run the following command in the `frontend` folder.
 
-Install `collective.workflowmanager` in your Plone site, then open **Site Setup › Workflow Manager**.
+    ```shell
+    make install
+    ```
+
+3.  Restart Volto.
+
+Then open **Site Setup › Workflow Manager**.
 Only users with the `Manage portal` permission can use it.
 
 ## Contribute
@@ -46,6 +58,11 @@ Only users with the `Manage portal` permission can use it.
 - [Source code](https://github.com/collective/workflow-manager/)
 
 The repository's README explains how to set up a development environment and run the unit and acceptance tests.
+
+## Credits
+
+Workflow Manager was created by [Manas Kenge](https://github.com/Manas-Kenge).
+It is maintained by the Plone Community, in the [collective](https://github.com/collective) organization.
 
 ## License
 

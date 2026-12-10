@@ -29,6 +29,9 @@ Workflow Manager has two {term}`add-ons <add-on>`, released together:
 
 It supports Plone 6.1 and 6.2 on Python 3.11 to 3.14, and Volto 19.
 
+Workflow Manager was created by [Manas Kenge](https://github.com/Manas-Kenge).
+It is maintained by the Plone Community, in the [collective](https://github.com/collective) organization.
+
 ```{toctree}
 :caption: How-to guides
 :maxdepth: 2
