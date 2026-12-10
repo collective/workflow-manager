@@ -24,8 +24,8 @@ def clone_transition(transition, clone):
 def clone_state(state, clone):
     state.transitions = clone.transitions[:]
     state.permission_roles = (
-        (clone.permission_roles and clone.permission_roles.copy()) or None
-    )
+        clone.permission_roles and clone.permission_roles.copy()
+    ) or None
     state.group_roles = (clone.group_roles and clone.group_roles.copy()) or None
     state.var_values = (clone.var_values and clone.var_values.copy()) or None
     state.description = clone.description
@@ -35,8 +35,8 @@ RULE_NAME_PREFIX = "--workflowmanager--"
 
 
 def generateRuleName(transition):
-    return "%s%s--%s" % (RULE_NAME_PREFIX, transition.getWorkflow().id, transition.id)
+    return f"{RULE_NAME_PREFIX}{transition.getWorkflow().id}--{transition.id}"
 
 
 def generateRuleNameOld(transition):
-    return "%s%s" % (RULE_NAME_PREFIX, transition.id)
+    return f"{RULE_NAME_PREFIX}{transition.id}"

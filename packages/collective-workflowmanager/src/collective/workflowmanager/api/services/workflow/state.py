@@ -61,13 +61,16 @@ class EditState(Service):
         self.params.append(name)
         return self
 
-    def reply(self):
+    def reply(self):  # noqa: C901
         alsoProvides(self.request, IDisableCSRFProtection)
 
         if len(self.params) < 2:
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid URL format. Expected: /@states/{workflow_id}/{state_id}"
+                "error": (
+                    "Invalid URL format. Expected: "
+                    "/@states/{workflow_id}/{state_id}"
+                )
             }
 
         workflow_id = self.params[0]
@@ -128,7 +131,7 @@ class AddState(Service):
         self.params.append(name)
         return self
 
-    def reply(self):
+    def reply(self):  # noqa: C901
         alsoProvides(self.request, IDisableCSRFProtection)
 
         if len(self.params) < 1:
@@ -219,7 +222,10 @@ class DeleteState(Service):
         if len(self.params) < 2:
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid URL format. Expected: /@states/{workflow_id}/{state_id}"
+                "error": (
+                    "Invalid URL format. Expected: "
+                    "/@states/{workflow_id}/{state_id}"
+                )
             }
 
         workflow_id = self.params[0]
@@ -257,7 +263,10 @@ class DeleteState(Service):
             if not replacement_id or replacement_id not in workflow.states.objectIds():
                 self.request.response.setStatus(400)
                 return {
-                    "error": "This state is a destination for one or more transitions. A valid 'replacement_state_id' is required in the request body."
+                    "error": (
+                        "This state is a destination for one or more transitions. A "
+                        "valid 'replacement_state_id' is required in the request body."
+                    )
                 }
 
             for transition in base.available_transitions:
