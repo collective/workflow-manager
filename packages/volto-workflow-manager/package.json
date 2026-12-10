@@ -1,7 +1,7 @@
 {
-  "name": "volto-workflow-manager",
+  "name": "@plone-collective/volto-workflow-manager",
   "version": "1.0.0-alpha.0",
-  "description": "A new project using Plone 6.",
+  "description": "Visual workflow editor for Plone, for the Volto frontend",
   "main": "src/index.js",
   "license": "MIT",
   "keywords": [
@@ -10,11 +10,16 @@
     "plone",
     "react"
   ],
-  "author": "Plone Foundation",
+  "author": "Plone Foundation <collective@plone.org>",
+  "contributors": [
+    "Manas Kenge",
+    "Érico Andrei <ericof@plone.org>"
+  ],
   "homepage": "https://github.com/collective/workflow-manager#readme",
   "repository": {
     "type": "git",
-    "url": "git@github.com:collective/workflow-manager"
+    "url": "git+https://github.com/collective/workflow-manager.git",
+    "directory": "packages/volto-workflow-manager"
   },
   "publishConfig": {
     "access": "public"

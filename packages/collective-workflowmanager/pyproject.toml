@@ -1,12 +1,13 @@
 [project]
-name = "workflow.manager"
+name = "collective.workflowmanager"
 dynamic = ["version"]
-description = "A new project using Plone 6."
+description = "Visual workflow editor for Plone, for the Volto frontend"
 readme = "README.md"
 license = "GPL-2.0-only"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 authors = [
     { name = "Plone Foundation", email = "collective@plone.org" },
+    { name = "Manas Kenge" },
 ]
 keywords = [
     "CMS",
@@ -16,17 +17,22 @@ keywords = [
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
-    "Framework :: Plone","Framework :: Plone :: 6.1",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.1",
+    "Framework :: Plone :: 6.2",
     "Framework :: Plone :: Addon",
     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
     "Operating System :: OS Independent",
-    "Programming Language :: Python","Programming Language :: Python :: 3.12",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "Products.CMFPlone>=6.1.1",
+    "Products.CMFPlone>=6.1",
     "plone.api",
     "plone.restapi",
-    "plone.volto",
 ]
 
 [project.optional-dependencies]
@@ -36,12 +42,12 @@ test = [
     "plone.restapi[test]",
     "pytest",
     "pytest-cov",
-    "pytest-plone>=0.5.0",
+    "pytest-plone>=1.1.0",
 ]
 
 [project.urls]
 Homepage = "https://github.com/collective/workflow-manager"
-PyPI = "https://pypi.org/project/workflow.manager"
+PyPI = "https://pypi.org/project/collective.workflowmanager"
 Source = "https://github.com/collective/workflow-manager"
 Tracker = "https://github.com/collective/workflow-manager/issues"
 
@@ -53,7 +59,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/workflow/manager/__init__.py"
+path = "src/collective/workflowmanager/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -68,7 +74,7 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/workflow"]
+packages = ["src/collective"]
 
 [tool.towncrier]
 directory = "news/"
@@ -81,27 +87,27 @@ underlines = ["", "", ""]
 
 [[tool.towncrier.type]]
 directory = "breaking"
-name = "Breaking changes:"
+name = "Breaking"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "feature"
-name = "New features:"
+name = "Feature"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "bugfix"
-name = "Bug fixes:"
+name = "Bugfix"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "internal"
-name = "Internal:"
+name = "Internal"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "documentation"
-name = "Documentation:"
+name = "Documentation"
 showcontent = true
 
 [[tool.towncrier.type]]
@@ -173,9 +179,9 @@ ignore = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source_pkgs = ["workflow.manager", "tests"]
+source_pkgs = ["collective.workflowmanager", "tests"]
 branch = true
 parallel = true
 omit = [
-  "src/workflow/manager/locales/*.py",
+  "src/collective/workflowmanager/locales/*.py",
 ]

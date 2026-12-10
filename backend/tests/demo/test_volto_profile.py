@@ -24,4 +24,3 @@ class TestVoltoProfile:
         content = self.portal[PAGE]
         assert content.portal_type == "Document"
         assert api.content.get_state(content) == "published"
-

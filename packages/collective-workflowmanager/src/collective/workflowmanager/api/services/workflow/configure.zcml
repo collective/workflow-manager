@@ -1,0 +1,151 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    xmlns:zcml="http://namespaces.zope.org/zcml"
+    >
+
+  <plone:service
+      method="GET"
+      factory=".workflow.GetWorkflows"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflows"
+      />
+
+  <plone:service
+      method="POST"
+      factory=".workflow.AddWorkflow"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflows"
+      />
+
+  <plone:service
+      method="DELETE"
+      factory=".workflow.DeleteWorkflow"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflows"
+      />
+
+  <plone:service
+      method="PATCH"
+      factory=".workflow.UpdateWorkflow"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflows"
+      />
+
+  <plone:service
+      method="POST"
+      factory=".workflow.UpdateSecuritySettings"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@update-security"
+      />
+
+  <plone:service
+      method="POST"
+      factory=".workflow.AssignWorkflow"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflow-assign"
+      />
+
+  <plone:service
+      method="GET"
+      factory=".workflow.SanityCheck"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@sanity-check"
+      />
+
+  <plone:service
+      method="GET"
+      factory=".state.ListStates"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@states"
+      />
+
+  <plone:service
+      method="POST"
+      factory=".state.AddState"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@states"
+      />
+
+  <plone:service
+      method="PATCH"
+      factory=".state.EditState"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@states"
+      />
+
+  <plone:service
+      method="DELETE"
+      factory=".state.DeleteState"
+      for="plone.restapi.bbb.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@states"
+      />
+
+  <plone:service
+      method="GET"
+      factory=".transition.ListTransitions"
+      for="Products.CMFCore.interfaces.IWorkflowAware"
+      permission="cmf.ManagePortal"
+      name="@transitions"
+      />
+
+  <plone:service
+      method="GET"
+      factory=".transition.GetTransition"
+      for="Products.CMFCore.interfaces.IWorkflowAware"
+      permission="cmf.ManagePortal"
+      name="@transition"
+      />
+
+  <plone:service
+      method="POST"
+      factory=".transition.AddTransition"
+      for="Products.CMFCore.interfaces.IWorkflowAware"
+      permission="cmf.ManagePortal"
+      name="@transitions"
+      />
+
+  <plone:service
+      method="PATCH"
+      factory=".transition.UpdateTransition"
+      for="Products.CMFCore.interfaces.IWorkflowAware"
+      permission="cmf.ManagePortal"
+      name="@transitions"
+      />
+
+  <plone:service
+      method="DELETE"
+      factory=".transition.DeleteTransition"
+      for="Products.CMFCore.interfaces.IWorkflowAware"
+      permission="cmf.ManagePortal"
+      name="@transitions"
+      />
+
+  <plone:service
+      method="GET"
+      factory=".layout.WorkflowLayout"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflow-layout"
+      />
+
+  <plone:service
+      method="POST"
+      factory=".layout.WorkflowLayout"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      permission="cmf.ManagePortal"
+      name="@workflow-layout"
+      />
+
+</configure>

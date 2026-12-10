@@ -1,7 +1,7 @@
+from collective.workflowmanager.testing import ACCEPTANCE_TESTING
+from collective.workflowmanager.testing import FUNCTIONAL_TESTING
+from collective.workflowmanager.testing import INTEGRATION_TESTING
 from pytest_plone import fixtures_factory
-from workflow.manager.testing import ACCEPTANCE_TESTING
-from workflow.manager.testing import FUNCTIONAL_TESTING
-from workflow.manager.testing import INTEGRATION_TESTING
 
 
 pytest_plugins = ["pytest_plone"]

@@ -79,7 +79,7 @@ If you want to contribute or customize the add-on locally:
 1. Clone the repository:
 
 ```sh
-git clone https://github.com/Manas-Kenge/workflow-manager.git
+git clone https://github.com/collective/workflow-manager.git
 cd workflow-manager
 ```
 

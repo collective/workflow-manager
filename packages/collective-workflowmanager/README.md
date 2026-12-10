@@ -1,4 +1,4 @@
-# workflow.manager
+# collective.workflowmanager
 
 A new project using Plone 6.
 
@@ -8,10 +8,10 @@ TODO: List our awesome features
 
 ## Installation
 
-Install workflow.manager with uv.
+Install collective.workflowmanager with uv.
 
 ```shell
-uv add workflow.manager
+uv add collective.workflowmanager
 ```
 
 Create the Plone site.
