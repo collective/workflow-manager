@@ -8,6 +8,8 @@ import type { StateReduxState } from './state';
 import type { TransitionReduxState } from './transition';
 
 export interface GlobalRootState {
+  // Volto's session: the token is null for anonymous visitors.
+  userSession: { token: string | null };
   workflow: WorkflowReduxState;
   state: StateReduxState;
   transition: TransitionReduxState;

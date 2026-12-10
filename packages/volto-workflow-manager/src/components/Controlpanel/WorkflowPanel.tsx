@@ -24,6 +24,7 @@ import back from '@plone/volto/icons/back.svg';
 import Toolbar from '@plone/volto/components/manage/Toolbar/Toolbar';
 import { toast } from 'react-toastify';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
+import Unauthorized from '@plone/volto/components/theme/Unauthorized/Unauthorized';
 import { createPortal } from 'react-dom';
 import { useClient } from '@plone/volto/hooks/client/useClient';
 
@@ -67,6 +68,11 @@ const WorkflowControlPanel = (props) => {
     (state) => state.workflow.operation,
   );
 
+  const token = useAppSelector((state) => state.userSession.token);
+  // The services answer 401 to users without the `Manage portal` permission.
+  const errorStatus = (error as { status?: number } | null)?.status;
+  const unauthorized = !token || errorStatus === 401;
+
   const lastCreatedWorkflowId = useAppSelector(
     (state) => state.workflow.lastCreatedWorkflowId,
   );
@@ -74,10 +80,10 @@ const WorkflowControlPanel = (props) => {
   const [isProcessingCreation, setIsProcessingCreation] = useState(false);
 
   useEffect(() => {
-    if (!loaded) {
+    if (token && !loaded) {
       dispatch(getWorkflows());
     }
-  }, [dispatch, loaded]);
+  }, [dispatch, loaded, token]);
 
   useEffect(() => {
     if (lastCreatedWorkflowId && isProcessingCreation) {
@@ -89,7 +95,7 @@ const WorkflowControlPanel = (props) => {
   }, [lastCreatedWorkflowId, isProcessingCreation, history]);
 
   useEffect(() => {
-    if (error) {
+    if (error && errorStatus !== 401) {
       toast.error(
         <Toast
           error
@@ -98,7 +104,7 @@ const WorkflowControlPanel = (props) => {
         />,
       );
     }
-  }, [error]);
+  }, [error, errorStatus]);
 
   useEffect(() => {
     if (operationError && isProcessingCreation) {
@@ -122,6 +128,12 @@ const WorkflowControlPanel = (props) => {
   const handleWorkflowClick = (workflowId) => {
     history.push(`/controlpanel/workflowmanager?workflow=${workflowId}`);
   };
+
+  // Volto's Unauthorized view sends anonymous visitors to the login form,
+  // with a redirect from the server too, and answers 401 to the others.
+  if (unauthorized) {
+    return <Unauthorized />;
+  }
 
   if (selectedWorkflow) {
     return (
