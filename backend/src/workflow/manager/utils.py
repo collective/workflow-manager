@@ -30,9 +30,12 @@ def clone_state(state, clone):
     state.description = clone.description
 
 
+RULE_NAME_PREFIX = "--workflowmanager--"
+
+
 def generateRuleName(transition):
-    return "--workflowmanager--%s--%s" % (transition.getWorkflow().id, transition.id)
+    return "%s%s--%s" % (RULE_NAME_PREFIX, transition.getWorkflow().id, transition.id)
 
 
 def generateRuleNameOld(transition):
-    return "--workflowmanager--%s" % (transition.id)
+    return "%s%s" % (RULE_NAME_PREFIX, transition.id)

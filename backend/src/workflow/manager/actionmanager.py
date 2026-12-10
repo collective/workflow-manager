@@ -7,7 +7,7 @@ from plone.app.contentrules.rule import Rule, get_assignments
 from plone.contentrules.engine.assignments import RuleAssignment
 from Products.CMFCore.interfaces._events import IActionSucceededEvent
 from Products.CMFCore.utils import getToolByName
-from workflow.manager.utils import generateRuleName, generateRuleNameOld
+from workflow.manager.utils import RULE_NAME_PREFIX, generateRuleName, generateRuleNameOld
 
 from zope.i18nmessageid import MessageFactory
 _ = MessageFactory("plone")
@@ -95,3 +95,12 @@ class ActionManager:
         rule = self.get_rule(transition)
         if rule is not None:
             del self.storage[rule.rule.__name__]
+
+    def delete_all_rules(self):
+        """Delete every content rule created by the workflow manager."""
+        if self.storage is None:
+            return
+        # Collect the names first: deleting while iterating changes the storage.
+        names = [name for name in self.storage if name.startswith(RULE_NAME_PREFIX)]
+        for name in names:
+            del self.storage[name]
