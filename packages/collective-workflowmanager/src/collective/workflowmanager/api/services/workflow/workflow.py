@@ -100,7 +100,13 @@ class AddWorkflow(Service):
             return {"error": "Missing 'workflow-name' or 'clone-from-workflow'."}
 
         workflow_id = workflow_title.strip().replace(" ", "_").lower()
-        cloned_from_workflow = base.portal_workflow[clone_from_id]
+        cloned_from_workflow = base.portal_workflow.get(clone_from_id)
+        if cloned_from_workflow is None:
+            self.request.response.setStatus(404)
+            return {"error": f"Workflow '{clone_from_id}' not found."}
+        if workflow_id in base.portal_workflow.objectIds():
+            self.request.response.setStatus(409)
+            return {"error": f"Workflow with id '{workflow_id}' already exists."}
 
         base.portal_workflow.manage_clone(cloned_from_workflow, workflow_id)
         new_workflow = base.portal_workflow[workflow_id]
@@ -144,7 +150,10 @@ class DeleteWorkflow(Service):
         if assigned_types:
             self.request.response.setStatus(400)
             return {
-                "error": f"Cannot delete workflow. It is still assigned to: {', '.join(assigned_types)}"
+                "error": (
+                    "Cannot delete workflow. It is still "
+                    f"assigned to: {', '.join(assigned_types)}"
+                )
             }
 
         for transition in base.available_transitions:
@@ -280,7 +289,7 @@ class SanityCheck(Service):
         self.params.append(name)
         return self
 
-    def reply(self):
+    def reply(self):  # noqa: C901
         if not self.params:
             self.request.response.setStatus(400)
             return {"error": "No workflow ID provided in URL"}
@@ -328,7 +337,10 @@ class SanityCheck(Service):
                 errors["transition_errors"].append({
                     "id": transition.id,
                     "title": transition.title,
-                    "error": f"Transition points to a non-existent state: '{transition.new_state_id}'.",
+                    "error": (
+                        "Transition points to a non-existent "
+                        f"state: '{transition.new_state_id}'."
+                    ),
                 })
 
             if transition.id not in all_used_transition_ids:
