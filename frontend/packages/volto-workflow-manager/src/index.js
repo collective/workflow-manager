@@ -3,9 +3,6 @@ import { workflow, state, transition } from './reducers';
 import './theme/main.scss';
 
 const applyConfig = (config) => {
-  config.settings.isMultilingual = false;
-  config.settings.supportedLanguages = ['en'];
-  config.settings.defaultLanguage = 'en';
   config.settings.controlpanels = [
     ...(config.settings.controlpanels || []),
     {
