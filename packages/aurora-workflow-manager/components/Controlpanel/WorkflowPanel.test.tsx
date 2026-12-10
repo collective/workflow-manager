@@ -66,11 +66,12 @@ describe('WorkflowPanel', () => {
 
   it('opens the editor of the workflow chosen in the list', async () => {
     renderPanel();
-    await screen.findByRole('grid', { name: 'Workflow table' });
+    // The table renders before its rows load: wait for the row's actions.
+    const actions = await screen.findByRole('button', {
+      name: 'Actions for Review workflow',
+    });
 
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Actions for Review workflow' }),
-    );
+    fireEvent.click(actions);
     fireEvent.click(await screen.findByRole('menuitem', { name: 'Edit' }));
 
     expect(

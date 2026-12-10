@@ -65,13 +65,14 @@ jobs:
         run: make install-acceptance
 
       # The frontend runs in production mode against the acceptance backend,
-      # as `make acceptance-frontend-prod-start` does.
+      # as `make acceptance-frontend-prod-start` does. The action does not
+      # inherit the job's `working-directory`, so the Makefile is named.
       - uses: JarvusInnovations/background-action@v2
         name: Start Servers
         with:
           run: |
-            make ci-acceptance-backend-start &
-            make acceptance-frontend-prod-start &
+            make -C aurora ci-acceptance-backend-start &
+            make -C aurora acceptance-frontend-prod-start &
           wait-on: |
             http-get://localhost:55001/plone/++api++/@site
             http://localhost:3100/login
