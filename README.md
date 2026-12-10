@@ -18,6 +18,15 @@ It lets you create, manage, and edit workflows inside the Volto UI using a simpl
 
 ---
 
+## Prerequisites
+
+To develop or try the add-on from this repository, you need:
+
+- Node.js 22, with [corepack](https://github.com/nodejs/corepack) enabled to provide pnpm
+- [uv](https://docs.astral.sh/uv/), for the Plone backend
+- Docker, for the demo stack and the acceptance test images
+- GNU make
+
 ## Installation
 
 This package is a Volto add-on. To install it in your Volto project:
