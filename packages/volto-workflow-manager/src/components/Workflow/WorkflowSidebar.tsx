@@ -1,5 +1,4 @@
 import { useState, Fragment, useCallback, useMemo } from 'react';
-import PropTypes from 'prop-types';
 import {
   ActionButton,
   Button,
@@ -10,8 +9,7 @@ import {
   Tabs,
 } from '@adobe/react-spectrum';
 import { useDispatch, useSelector } from 'react-redux';
-import { compose } from 'redux';
-import { withCookies } from 'react-cookie';
+import { type ReactCookieProps, withCookies } from 'react-cookie';
 import { defineMessages, useIntl } from 'react-intl';
 import cx from 'classnames';
 import BodyClass from '@plone/volto/helpers/BodyClass/BodyClass';
@@ -23,7 +21,26 @@ import collapseSVG from '@plone/volto/icons/right-key.svg';
 import WorkflowTab from './WorkflowTab';
 import State from '../States/State';
 import Transition from '../Transitions/Transition';
-import type { GlobalRootState } from 'volto-workflow-manager/types';
+import type { GlobalRootState } from '@plone-collective/volto-workflow-manager/types';
+import type { Workflow } from '@plone-collective/volto-workflow-manager/types/workflow';
+
+type DataKind = 'workflow' | 'state' | 'transition';
+
+interface SidebarProps extends ReactCookieProps {
+  currentWorkflow: Workflow;
+  onDataChange: (payload: any, kind: DataKind) => void;
+  isDisabled: boolean;
+  content?: { review_state?: string };
+  workflowTab?: boolean;
+  statesTab?: boolean;
+  transitionsTab?: boolean;
+}
+
+/** The parts of Volto's store the sidebar reads. */
+interface VoltoUIState {
+  sidebar: { tab: number };
+  toolbar: { expanded: boolean };
+}
 
 const messages = defineMessages({
   document: {
@@ -64,7 +81,7 @@ const messages = defineMessages({
   },
 });
 
-const Sidebar = (props) => {
+const Sidebar = (props: SidebarProps) => {
   const dispatch = useDispatch();
   const { currentWorkflow, onDataChange, isDisabled } = props;
   const selectedItem = useSelector(
@@ -80,16 +97,18 @@ const Sidebar = (props) => {
     transitionsTab = true,
   } = props;
   const [expanded, setExpanded] = useState(
-    cookies.get('sidebar_expanded') !== 'false',
+    cookies?.get('sidebar_expanded') !== 'false',
   );
   const [size] = useState(0);
   const [showFull, setshowFull] = useState(true);
 
-  const tabIndex = useSelector((state) => state?.sidebar.tab);
-  const toolbarExpanded = useSelector((state) => state?.toolbar.expanded);
+  const tabIndex = useSelector((state: VoltoUIState) => state?.sidebar.tab);
+  const toolbarExpanded = useSelector(
+    (state: VoltoUIState) => state?.toolbar.expanded,
+  );
 
   const onToggleExpanded = () => {
-    cookies.set('sidebar_expanded', !expanded, getCookieOptions());
+    cookies?.set('sidebar_expanded', !expanded, getCookieOptions());
     setExpanded(!expanded);
     resetFullSizeSidebar();
   };
@@ -252,19 +271,4 @@ const Sidebar = (props) => {
   );
 };
 
-Sidebar.propTypes = {
-  currentWorkflow: PropTypes.object.isRequired,
-  onDataChange: PropTypes.func.isRequired,
-  isDisabled: PropTypes.bool.isRequired,
-  documentTab: PropTypes.bool,
-  blockTab: PropTypes.bool,
-  settingsTab: PropTypes.bool,
-};
-
-Sidebar.defaultProps = {
-  documentTab: true,
-  blockTab: true,
-  settingsTab: false,
-};
-
-export default compose(withCookies)(Sidebar);
+export default withCookies(Sidebar);

@@ -1,8 +1,9 @@
+import type { ConfigType } from '@plone/registry';
 import WorkflowControlPanel from './components/Controlpanel/WorkflowPanel';
 import { workflow, state, transition } from './reducers';
 import './theme/main.scss';
 
-const applyConfig = (config) => {
+const applyConfig = (config: ConfigType) => {
   config.settings.controlpanels = [
     ...(config.settings.controlpanels || []),
     {

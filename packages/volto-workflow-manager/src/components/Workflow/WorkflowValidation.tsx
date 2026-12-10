@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   DialogTrigger,
-  ActionButton,
+  Button,
   AlertDialog,
   Heading,
   Content,
@@ -31,7 +31,7 @@ const WorkflowValidation: React.FC<WorkflowValidationProps> = ({
 
   return (
     <DialogTrigger>
-      <ActionButton
+      <Button
         variant={hasErrors ? 'negative' : 'primary'}
         UNSAFE_style={{
           borderColor: hasErrors ? undefined : 'green',
@@ -39,7 +39,7 @@ const WorkflowValidation: React.FC<WorkflowValidationProps> = ({
         }}
       >
         {hasErrors ? 'View Validation Errors' : 'View Validation Results'}
-      </ActionButton>
+      </Button>
       {(close) => (
         <AlertDialog
           title="Validation Results"

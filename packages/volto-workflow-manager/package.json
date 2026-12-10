@@ -2,7 +2,7 @@
   "name": "@plone-collective/volto-workflow-manager",
   "version": "1.0.0-alpha.0",
   "description": "Visual workflow editor for Plone, for the Volto frontend",
-  "main": "src/index.js",
+  "main": "src/index.ts",
   "license": "MIT",
   "keywords": [
     "volto-addon",
@@ -25,6 +25,9 @@
     "access": "public"
   },
   "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.dev.json",
     "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
     "dry-release": "release-it --dry-run",
     "release": "release-it",
@@ -34,30 +37,32 @@
   "addons": [],
   "dependencies": {
     "@adobe/react-spectrum": "^3.42.0",
-    "@plone/components": "^3.0.2",
-    "@reduxjs/toolkit": "^2.8.2",
-    "@types/redux": "^3.6.0",
-    "@xyflow/react": "^12.6.4",
-    "classnames": "2.5.1",
-    "lodash": "4.17.21",
-    "lucide-react": "^0.511.0",
-    "prop-types": "15.7.2",
-    "react-aria-components": "^1.9.0",
-    "react-cookie": "4.1.1",
-    "react-intl": "3.12.1",
-    "react-redux": "8.1.2",
-    "react-router-dom": "5.2.0",
-    "react-toastify": "5.5.0",
-    "redux": "4.2.1"
+    "@xyflow/react": "^12.6.4"
   },
   "peerDependencies": {
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "classnames": "^2.5.1",
+    "lodash": "^4.17.21",
+    "react": "^18.2.0",
+    "react-cookie": "^8.1.2",
+    "react-dom": "^18.2.0",
+    "react-intl": "^3.12.1",
+    "react-redux": "^8.1.2",
+    "react-router-dom": "^5.2.0",
+    "react-toastify": "^5.5.0",
+    "redux": "^4.2.1"
   },
   "devDependencies": {
-    "@plone/scripts": "^3.6.1",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "release-it": "^17.1.1"
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@plone/volto": "workspace:*",
+    "@testing-library/react": "^16.2.0",
+    "@types/lodash": "^4.17.16",
+    "@types/node": "catalog:",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "release-it": "^19.0.5",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
   }
 }

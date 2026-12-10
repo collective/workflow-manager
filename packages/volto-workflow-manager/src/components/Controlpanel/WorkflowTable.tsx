@@ -20,8 +20,11 @@ import {
   Text,
 } from '@adobe/react-spectrum';
 import { useState } from 'react';
-import { deleteWorkflow, updateWorkflow } from 'volto-workflow-manager/actions';
-import { useAppDispatch } from 'volto-workflow-manager/types';
+import {
+  deleteWorkflow,
+  updateWorkflow,
+} from '@plone-collective/volto-workflow-manager/actions';
+import { useAppDispatch } from '@plone-collective/volto-workflow-manager/types';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import more from '@plone/volto/icons/more.svg';
 import { toast } from 'react-toastify';

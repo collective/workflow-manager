@@ -22,6 +22,7 @@ import {
 import CustomEdge from './Edges/CustomEdge';
 import CustomNode from './Nodes/CustomNode';
 import type { Workflow, EdgeData, NodeData } from '../../types/graph';
+import { workflowToGraph } from '../../helpers/graph';
 import '@xyflow/react/dist/style.css';
 import CreateTransition from '../Transitions/CreateTransition';
 import { setSidebarTab } from '@plone/volto/actions/sidebar/sidebar';
@@ -51,54 +52,19 @@ const WorkflowGraphInner: React.FC<WorkflowGraphProps> = ({ workflow }) => {
   useEffect(() => {
     if (!workflow) return;
 
-    const nodeCount = workflow.states.length;
-    const radius = Math.max(200, nodeCount * 40);
-    const newNodes: Node<NodeData>[] = workflow.states.map((state, idx) => {
-      const angle = (idx * 2 * Math.PI) / nodeCount;
-      return {
-        id: state.id,
-        type: 'custom',
-        data: {
-          label: state.title,
-          stateId: state.id,
-          isInitial: state.id === workflow.initial_state,
-          isFinal: !state.transitions?.length,
-        },
-        position: {
-          x: 400 + Math.cos(angle) * radius,
-          y: 300 + Math.sin(angle) * radius,
-        },
-      };
-    });
-
-    const newEdges: Edge<EdgeData>[] = [];
-    const transitionsMap = new Map(
-      (workflow.transitions || []).map((t) => [t.id, t]),
-    );
-    workflow.states.forEach((state) => {
-      (state.transitions || []).forEach((transitionId) => {
-        const transition = transitionsMap.get(transitionId);
-        if (!transition) return;
-
-        newEdges.push({
-          id: `${state.id}-${transitionId}-${transition.new_state_id}`,
-          source: state.id,
-          target: transition.new_state_id,
-          type: 'bidirectional',
-          data: {
-            label: transition.title,
-            transitionId: transition.id,
-          },
+    const graph = workflowToGraph(workflow);
+    setNodes(graph.nodes as Node<NodeData>[]);
+    setEdges(
+      graph.edges.map(
+        (edge): Edge<EdgeData> => ({
+          ...edge,
           markerEnd: {
             type: MarkerType.ArrowClosed,
             color: '#b1b1b7',
           },
-        });
-      });
-    });
-
-    setNodes(newNodes);
-    setEdges(newEdges);
+        }),
+      ),
+    );
   }, [workflow, setNodes, setEdges]);
 
   const onConnect = useCallback((connection: Connection) => {

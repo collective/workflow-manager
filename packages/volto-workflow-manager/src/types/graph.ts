@@ -1,25 +1,5 @@
-export interface WorkflowState {
-  id: string;
-  title: string;
-  description?: string;
-  transitions: string[];
-}
-
-export interface WorkflowTransition {
-  id: string;
-  title: string;
-  description?: string;
-  new_state_id: string;
-}
-
-export interface Workflow {
-  id: string;
-  title: string;
-  description: string;
-  initial_state: string;
-  states: WorkflowState[];
-  transitions: WorkflowTransition[];
-}
+// The graph draws the workflow the REST API returns: one definition of it.
+export type { Workflow, WorkflowState, WorkflowTransition } from './workflow';
 
 export interface NodeData {
   [key: string]: unknown;

@@ -4,7 +4,7 @@ import {
   DELETE_STATE,
   LIST_STATES,
 } from '../constants';
-import type { UpdateStatePayload } from '../types';
+import type { UpdateStatePayload } from '../types/workflow';
 
 /**
  * List all states in a workflow.
