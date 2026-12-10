@@ -1,22 +1,25 @@
 {
   "plugins": {
-    "../../core/packages/scripts/prepublish.js": {}
+    "../../volto/core/packages/scripts/prepublish.js": {}
   },
   "hooks": {
     "after:bump": [
-      "pipx run towncrier build --draft --yes --version ${version} > .changelog.draft",
-      "pipx run towncrier build --yes --version ${version}",
-      "cp ../../README.md ./ && cp CHANGELOG.md ../../CHANGELOG.md",
-      "python3 -c 'import json; data = json.load(open(\"../../package.json\")); data[\"version\"] = \"${version}\"; json.dump(data, open(\"../../package.json\", \"w\"), indent=2)'",
-      "git add ../../CHANGELOG.md ../../package.json"
+      "uvx towncrier build --draft --yes --version ${version} > .changelog.draft",
+      "uvx towncrier build --yes --version ${version}",
+      "cp CHANGELOG.md ../../volto/CHANGELOG.md",
+      "python3 -c 'import json; data = json.load(open(\"../../volto/package.json\")); data[\"version\"] = \"${version}\"; json.dump(data, open(\"../../volto/package.json\", \"w\"), indent=2)'",
+      "git add ../../volto/CHANGELOG.md ../../volto/package.json"
     ],
-    "after:release": "rm .changelog.draft README.md"
+    "after:release": "rm .changelog.draft"
   },
   "npm": {
     "publish": false
   },
+  "plonePrePublish": {
+    "publish": false
+  },
   "git": {
-    "changelog": "pipx run towncrier build --draft --yes --version 0.0.0",
+    "changelog": "uvx towncrier build --draft --yes --version 0.0.0",
     "requireUpstream": false,
     "requireCleanWorkingDir": false,
     "commitMessage": "Release ${version}",
@@ -24,7 +27,7 @@
     "tagAnnotation": "Release ${version}"
   },
   "github": {
-    "release": true,
+    "release": false,
     "releaseName": "${version}",
     "releaseNotes": "cat .changelog.draft"
   }

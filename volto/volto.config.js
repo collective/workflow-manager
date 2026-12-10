@@ -1,5 +1,5 @@
-const addons = ['volto-workflow-manager'];
-const theme = '';
+const addons = ["@plone-collective/volto-workflow-manager"];
+const theme = "";
 
 module.exports = {
   addons,

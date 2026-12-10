@@ -19,18 +19,39 @@ GREEN=`tput setaf 2`
 RESET=`tput sgr0`
 YELLOW=`tput setaf 3`
 
-PLONE_VERSION=6
-DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
-DOCKER_IMAGE_ACCEPTANCE=plone/server-acceptance:${PLONE_VERSION}
+# Settings of the repository, from repository.toml
+REPOPLONE ?= uvx --prerelease=allow repoplone
+REPOSITORY_SETTINGS := $(shell $(REPOPLONE) settings dump)
+# $(call setting,<jq filter>): one value of the settings
+setting = $(shell echo '$(REPOSITORY_SETTINGS)' | jq -r '$(1)')
+# This folder is the `volto` component
+COMPONENT := .components[] | select(.name == "volto")
 
-ADDON_NAME='volto-workflow-manager'
-IMAGE_NAME=ghcr.io/collective/workflow-manager-frontend
+# The Volto add-on of the component
+ADDON_NAME := $(call setting,.packages[] | select(.type == "node-volto" and (.components | index("volto"))) | .name)
 IMAGE_TAG=latest
-VOLTO_VERSION = $(shell cat ./mrs.developer.json | python -c "import sys, json; print(json.load(sys.stdin)['core']['tag'])")
+IMAGE_NAME=$(call setting,$(COMPONENT) | .image_name):$(IMAGE_TAG)
+
+# Environment variables to be exported
+export VOLTO_VERSION := $(call setting,$(COMPONENT) | .volto_version)
+export PLONE_VERSION := $(call setting,.components[] | select(.name == "backend") | .base_package_version)
+
+DOCKER_IMAGE=plone/server-dev:${PLONE_VERSION}
+
+# The Plone site of the Volto app, in the backend of `../backend`
+PLONE_API_PATH ?= http://localhost:8080/volto
+
 
 .PHONY: help
 help: ## Show this help
 	@echo -e "$$(grep -hE '^\S+:.*##' $(MAKEFILE_LIST) | sed -e 's/:.*##\s*/:/' -e 's/^\(.\+\):\(.*\)/\\x1b[36m\1\\x1b[m:\2/' | column -c2 -t -s :)"
+
+.PHONY: debug-settings
+debug-settings:  ## Debug settings
+	@echo "VOLTO_VERSION: $(VOLTO_VERSION)"
+	@echo "PLONE_VERSION: $(PLONE_VERSION)"
+	@echo "ADDON_NAME: $(ADDON_NAME)"
+	@echo "IMAGE_NAME: $(IMAGE_NAME)"
 
 # Dev Helpers
 .PHONY: clean
@@ -45,8 +66,8 @@ install: ## Installs the add-on in a development environment
 	make build-deps
 
 .PHONY: start
-start: ## Starts Volto, allowing reloading of the add-on during development
-	pnpm start
+start: ## Starts Volto on port 3000 against the volto site, allowing reloading of the add-on during development
+	RAZZLE_DEV_PROXY_API_PATH=$(PLONE_API_PATH) pnpm start
 
 .PHONY: build
 build: ## Build a production bundle for distribution of the project with the add-on
@@ -96,13 +117,13 @@ test: ## Run unit tests
 .PHONY: ci-test
 ci-test: ## Run unit tests in CI
 	# Unit Tests need the i18n to be built
-	VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n
-	CI=1 RAZZLE_JEST_CONFIG=$(CURRENT_DIR)/jest-addon.config.js pnpm --filter @plone/volto test -- --passWithNoTests
+	VOLTOCONFIG=$(CURDIR)/volto.config.js pnpm --filter @plone/volto i18n
+	CI=1 pnpm run test
 
 .PHONY: backend-docker-start
 backend-docker-start:	## Starts a Docker-based backend for development
 	@echo "$(GREEN)==> Start Docker-based Plone Backend$(RESET)"
-	docker run -it --rm --name=backend -p 8080:8080 -e SITE=Plone $(DOCKER_IMAGE)
+	docker run -it --rm --name=backend -p 8080:8080 -e SITE=volto $(DOCKER_IMAGE)
 
 ## Storybook
 .PHONY: storybook-start
@@ -117,30 +138,39 @@ storybook-build: ## Build Storybook
 	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
 
 ## Acceptance
+# The frontend runs in seamless mode, as in production: its server proxies
+# ++api++ to the acceptance backend, whose layer has a virtual host monster.
+ACCEPTANCE_PROXY_TO := http://localhost:55001/plone
+API_PATH := http://127.0.0.1:55001/plone
+
 .PHONY: acceptance-frontend-dev-start
 acceptance-frontend-dev-start: ## Start acceptance frontend in development mode
-	RAZZLE_API_PATH=http://127.0.0.1:55001/plone pnpm start
+	RAZZLE_DEV_PROXY_API_PATH=$(ACCEPTANCE_PROXY_TO) pnpm start
 
 .PHONY: acceptance-frontend-prod-start
 acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
-	RAZZLE_API_PATH=http://127.0.0.1:55001/plone pnpm build && pnpm start:prod
+	pnpm build && RAZZLE_DEV_PROXY_API_PATH=$(ACCEPTANCE_PROXY_TO) pnpm start:prod
 
 .PHONY: acceptance-backend-start
 acceptance-backend-start: ## Start backend acceptance server
-	docker run -it --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
 
 .PHONY: ci-acceptance-backend-start
 ci-acceptance-backend-start: ## Start backend acceptance server in headless mode for CI
-	docker run -i --rm -p 55001:55001 $(DOCKER_IMAGE_ACCEPTANCE)
+	$(MAKE) -C $(CURRENT_DIR)/../backend acceptance-backend-start
+
+.PHONY: install-acceptance
+install-acceptance: ## Install the Playwright browsers used by the acceptance tests
+	pnpm exec playwright install --with-deps chromium
 
 .PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
-	pnpm --filter @plone/volto exec cypress open --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx}'
+acceptance-test: ## Start the acceptance tests in interactive (UI) mode
+	API_PATH="$(API_PATH)" pnpm exec playwright test --ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
-	pnpm --filter @plone/volto exec cypress run --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx}'
+ci-acceptance-test: ## Run the acceptance tests in headless mode for CI
+	API_PATH="$(API_PATH)" PLAYWRIGHT_HTML_OPEN=never pnpm exec playwright test --reporter=list,html
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
-	@DOCKER_BUILDKIT=1 docker build . -t $(IMAGE_NAME):$(IMAGE_TAG) -f Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@DOCKER_BUILDKIT=1 docker build $(CURRENT_DIR)/.. -t $(IMAGE_NAME) -f $(CURRENT_DIR)/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)

@@ -2,8 +2,8 @@
 .settings/
 .vscode
 *~
-acceptance/cypress/videos/
-acceptance/node_modules
+acceptance/results/
+playwright-report/
 .storybook-build
 build
 /core

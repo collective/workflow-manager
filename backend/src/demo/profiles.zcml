@@ -1,0 +1,24 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="demo"
+    >
+
+  <genericsetup:registerProfile
+      name="default"
+      title="Workflow Manager Demo: Install"
+      description="Install collective.workflowmanager in the demo site."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/default"
+      />
+
+  <genericsetup:registerProfile
+      name="volto"
+      title="Workflow Manager Demo: Volto example content"
+      description="Import the example content and users of the Volto site."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/volto"
+      post_handler=".setuphandlers.initial.create_volto_content"
+      />
+
+</configure>

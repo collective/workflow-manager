@@ -1,9 +1,19 @@
 ---
+# The local stack: the backend, with the site `volto`, and the Volto frontend.
+# Hostname: STACK_VOLTO_HOSTNAME (workflow-manager.localhost).
+#
+# Log in as admin, password admin, and open the control panel "Workflow
+# Manager".
+#
+# Each service runs the published image STACK_VERSION (latest), pulled when
+# it is not here yet, and builds it from this checkout only when it can't be
+# pulled. `make stack-build` builds them all from this checkout, from the
+# repository root.
 name: workflow-manager
 
 services:
   traefik:
-    image: traefik:v2.11
+    image: traefik:v3.7
 
     ports:
       - 80:80
@@ -11,10 +21,6 @@ services:
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
-      - traefik.http.routers.traefik-public-http.rule=Host(`traefik.workflow-manager.localhost`)
-      - traefik.http.routers.traefik-public-http.entrypoints=http
-      - traefik.http.routers.traefik-public-http.service=api@internal
-      - traefik.http.services.traefik-public.loadbalancer.server.port=8000
 
       # GENERIC MIDDLEWARES
       - traefik.http.middlewares.gzip.compress=true
@@ -31,60 +37,41 @@ services:
       - --accesslog
       - --log
       - --api
-  purger:
-    image: ghcr.io/kitconcept/cluster-purger:latest
-    platform: linux/amd64
-    environment:
-      PURGER_SERVICE_NAME: varnish
-      PURGER_SERVICE_PORT: 80
-      PURGER_MODE: "compose"
-      PURGER_PUBLIC_SITES: "['workflow-manager.localhost']"
 
-  varnish:
+  volto:
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/workflow-manager}-volto:${STACK_VERSION:-latest}
     build:
-      context: devops/varnish
-    labels:
-      - traefik.enable=true
-      - traefik.constraint-label=public
-      # SERVICE
-      - traefik.http.services.svc-varnish.loadbalancer.server.port=80
-    depends_on:
-      - backend
-  frontend:
-    build:
-      context: ./frontend
+      context: .
+      dockerfile: volto/Dockerfile
       args:
         - VOLTO_VERSION=${VOLTO_VERSION}
     environment:
-      RAZZLE_INTERNAL_API_PATH: http://backend:8080/Plone
+      RAZZLE_INTERNAL_API_PATH: http://backend:8080/volto
     depends_on:
       - backend
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
       # Service
-      - traefik.http.services.svc-frontend.loadbalancer.server.port=3000
+      - traefik.http.services.svc-volto.loadbalancer.server.port=3000
       # Routers
       ## /
-      ### Router: Varnish Public
-      - traefik.http.routers.rt-frontend-public.rule=Host(`workflow-manager.localhost`)
-      - traefik.http.routers.rt-frontend-public.entrypoints=http
-      - traefik.http.routers.rt-frontend-public.service=svc-varnish
-      - traefik.http.routers.rt-frontend-public.middlewares=gzip
-      ### Router: Internal
-      - traefik.http.routers.rt-frontend-internal.rule=Host(`workflow-manager.localhost`) && Headers(`X-Varnish-Routed`, `1`)
-      - traefik.http.routers.rt-frontend-internal.entrypoints=http
-      - traefik.http.routers.rt-frontend-internal.service=svc-frontend
+      - traefik.http.routers.rt-volto.rule=Host(`${STACK_VOLTO_HOSTNAME:-workflow-manager.localhost}`)
+      - traefik.http.routers.rt-volto.entrypoints=http
+      - traefik.http.routers.rt-volto.service=svc-volto
+      - traefik.http.routers.rt-volto.middlewares=gzip
 
   backend:
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/workflow-manager}-backend:${STACK_VERSION:-latest}
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
       args:
         - PLONE_VERSION=${PLONE_VERSION}
     environment:
-      RELSTORAGE_DSN: "dbname='${DB_NAME:-plone}' user='${DB_NAME:-plone}' host='${DB_HOST:-db}' password='${DB_PASSWORD:-IiMErkkhRyZX}' port='${DB_PORT:-5432}'"
+      ZEO_ADDRESS: "zeo:8100"
     depends_on:
-      - db
+      - zeo
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
@@ -94,11 +81,11 @@ services:
       # Middlewares
       ## VHM rewrite /++api++/
       - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/workflow-manager.localhost/Plone/++api++/VirtualHostRoot$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-workflow-manager.localhost}/volto/++api++/VirtualHostRoot$$1"
 
       ## VHM rewrite /ClassicUI/
       - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.regex=^/ClassicUI($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/workflow-manager.localhost/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-workflow-manager.localhost}/volto/VirtualHostRoot/_vh_ClassicUI$$1"
 
       ## Basic Authentication
       ### Note: all dollar signs in the hash need to be doubled for escaping.
@@ -108,32 +95,20 @@ services:
       - traefik.http.middlewares.mw-backend-auth.basicauth.headerField=X-Auth-ClassicUI
       - traefik.http.middlewares.mw-backend-auth.basicauth.users=admin:$$apr1$$uZPT5Fgu$$AmlIdamxT5ipBvPlsdfD70
       # Routers
-      ## /++api++/
-      ### Router: Varnish Public
-      - traefik.http.routers.rt-backend-api-public.rule=Host(`workflow-manager.localhost`) && PathPrefix(`/++api++`)
-      - traefik.http.routers.rt-backend-api-public.entrypoints=http
-      - traefik.http.routers.rt-backend-api-public.service=svc-varnish
-      - traefik.http.routers.rt-backend-api-public.middlewares=gzip
-
-      ### Router: Internal
-      - traefik.http.routers.rt-backend-api-internal.rule=Host(`workflow-manager.localhost`) && PathPrefix(`/++api++`) && Headers(`X-Varnish-Routed`, `1`)
-      - traefik.http.routers.rt-backend-api-internal.entrypoints=http
-      - traefik.http.routers.rt-backend-api-internal.service=svc-backend
-      - traefik.http.routers.rt-backend-api-internal.middlewares=gzip,mw-backend-vhm-api
+      - traefik.http.routers.rt-backend-api.rule=Host(`${STACK_VOLTO_HOSTNAME:-workflow-manager.localhost}`) && (PathPrefix(`/++api++`))
+      - traefik.http.routers.rt-backend-api.entrypoints=http
+      - traefik.http.routers.rt-backend-api.service=svc-backend
+      - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-backend-vhm-api
       ## /ClassicUI
-      - traefik.http.routers.rt-backend-classic.rule=Host(`workflow-manager.localhost`) && PathPrefix(`/ClassicUI`)
+      - traefik.http.routers.rt-backend-classic.rule=Host(`${STACK_VOLTO_HOSTNAME:-workflow-manager.localhost}`) && PathPrefix(`/ClassicUI`)
       - traefik.http.routers.rt-backend-classic.entrypoints=http
       - traefik.http.routers.rt-backend-classic.service=svc-backend
       - traefik.http.routers.rt-backend-classic.middlewares=gzip,mw-backend-auth,mw-backend-vhm-classic
 
-  db:
-    image: postgres:14.15
-    environment:
-      POSTGRES_USER: plone
-      POSTGRES_PASSWORD: IiMErkkhRyZX
-      POSTGRES_DB: plone
+  zeo:
+    image: plone/plone-zeo:6.0.0
     volumes:
-      - vol-site-data:/var/lib/postgresql/data
+      - vol-site-data:/data
 
 volumes:
   vol-site-data: {}

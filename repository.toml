@@ -1,35 +1,52 @@
+spec_version = "2"
+
 [repository]
 name = "workflow-manager"
-managed_by_uv = false
 changelog = "CHANGELOG.md"
 version = "version.txt"
-compose = "docker-compose.yml"
+version_format = "semver"
+container_images_prefix = "ghcr.io/collective/workflow-manager"
+compose = ["docker-compose.yml"]
 
 [repository.towncrier]
 section = "Project"
 settings = "towncrier.toml"
 
-[backend]
+[[component]]
+name = "backend"
+type = "python-plone"
 path = "backend"
+changelog_package = "collective.workflowmanager"
 
-[backend.package]
-name = "workflow.manager"
-path = "backend"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
-base_package = "Products.CMFPlone"
-publish = false
+[[component]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plone-collective/volto-workflow-manager"
 
-[frontend]
-path = "frontend"
+[[package]]
+type = "python-plone"
+name = "collective.workflowmanager"
+path = "packages/collective-workflowmanager"
+code_path = "src/collective/workflowmanager"
+changelog = "packages/collective-workflowmanager/CHANGELOG.md"
+towncrier.settings = "packages/collective-workflowmanager/pyproject.toml"
+components = ["backend"]
 
-[frontend.package]
-name = "volto-workflow-manager"
-path = "frontend/packages/volto-workflow-manager"
-changelog = "frontend/packages/volto-workflow-manager/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-workflow-manager/towncrier.toml"
-base_package = "@plone/volto"
-publish = false
+[package.publishing]
+mode = "none"
+
+[[package]]
+type = "node-volto"
+name = "@plone-collective/volto-workflow-manager"
+path = "packages/volto-workflow-manager"
+code_path = "src"
+changelog = "packages/volto-workflow-manager/CHANGELOG.md"
+towncrier.settings = "packages/volto-workflow-manager/towncrier.toml"
+components = ["volto"]
+
+[package.publishing]
+mode = "none"
 
 [cookieplone]
 template = "project"

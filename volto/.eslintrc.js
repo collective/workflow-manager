@@ -29,8 +29,8 @@ module.exports = {
           ['@plone/volto-slate', `${coreLocation}/packages/volto-slate/src`],
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
-            'volto-workflow-manager',
-            './packages/volto-workflow-manager/src',
+            '@plone-collective/volto-workflow-manager',
+            `${projectRootPath}/../packages/volto-workflow-manager/src`,
           ],
           ...addonAliases,
         ],
