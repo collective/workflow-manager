@@ -33,6 +33,7 @@ VOLTO_IMAGE_NAME := $(call component,volto,image_name)
 # Environment variables to be exported
 export PLONE_VERSION := $(call component,backend,base_package_version)
 export VOLTO_VERSION := $(call component,volto,volto_version)
+export AURORA_VERSION := $(call component,aurora,base_package_version)
 
 # We like colors
 # From: https://coderwall.com/p/izxssa/colored-makefile-for-golang-projects
@@ -82,6 +83,26 @@ volto-test:  ## Test the Volto add-on
 	$(MAKE) -C "./volto/" ci-test
 
 ###########################################
+# Aurora frontend (port 3100, site /aurora)
+###########################################
+.PHONY: aurora-install
+aurora-install:  ## Install the Aurora frontend
+	$(MAKE) -C "./aurora/" install
+
+.PHONY: aurora-build
+aurora-build:  ## Build the Aurora frontend
+	$(MAKE) -C "./aurora/" build
+
+.PHONY: aurora-start
+aurora-start:  ## Start the Aurora frontend on port 3100
+	$(MAKE) -C "./aurora/" start
+
+.PHONY: aurora-test
+aurora-test:  ## Test the Aurora add-on
+	@echo "Test Aurora"
+	$(MAKE) -C "./aurora/" ci-test
+
+###########################################
 # Backend
 ###########################################
 .PHONY: backend-install
@@ -118,12 +139,14 @@ install:  ## Install
 	@echo "Install Backend & Frontend"
 	$(MAKE) backend-install
 	$(MAKE) volto-install
+	$(MAKE) aurora-install
 
 .PHONY: clean
 clean:  ## Clean installation
 	@echo "Clean installation"
 	$(MAKE) -C "./backend/" clean
 	$(MAKE) -C "./volto/" clean
+	$(MAKE) -C "./aurora/" clean
 
 ###########################################
 # QA
@@ -133,12 +156,14 @@ format:  ## Format codebase
 	@echo "Format the codebase"
 	$(MAKE) -C "./backend/" format
 	$(MAKE) -C "./volto/" format
+	$(MAKE) -C "./aurora/" format
 
 .PHONY: lint
 lint:  ## Lint codebase
 	@echo "Lint the codebase"
 	$(MAKE) -C "./backend/" lint
 	$(MAKE) -C "./volto/" lint
+	$(MAKE) -C "./aurora/" lint
 
 .PHONY: check
 check:  format lint ## Lint and Format codebase
@@ -151,12 +176,13 @@ i18n:  ## Update locales
 	@echo "Update locales"
 	$(MAKE) -C "./backend/" i18n
 	$(MAKE) -C "./volto/" i18n
+	$(MAKE) -C "./aurora/" i18n
 
 ###########################################
 # Testing
 ###########################################
 .PHONY: test
-test:  backend-test volto-test ## Test codebase
+test:  backend-test volto-test aurora-test ## Test codebase
 
 ###########################################
 # Documentation
@@ -193,6 +219,7 @@ build-images:  ## Build container images
 	@echo "Build"
 	$(MAKE) -C "./backend/" build-image
 	$(MAKE) -C "./volto/" build-image
+	$(MAKE) -C "./aurora/" build-image
 
 ###########################################
 # Local Stack

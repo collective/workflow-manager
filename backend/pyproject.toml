@@ -32,7 +32,7 @@ dependencies = [
     "plone.api",
     "plone.exportimport",
     "plone.restapi",
-    "plone.volto",
+    "plone.volto>=6.2.1",
     "collective.workflowmanager",
 ]
 

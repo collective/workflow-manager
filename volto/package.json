@@ -22,6 +22,7 @@
     "build:deps": "pnpm --filter @plone/registry --filter @plone/components build",
     "i18n": "pnpm --filter @plone-collective/volto-workflow-manager i18n && VOLTOCONFIG=$(pwd)/volto.config.js pnpm --filter @plone/volto i18n",
     "test": "pnpm --filter @plone-collective/volto-workflow-manager exec vitest",
+    "test:core": "pnpm --filter @plone-collective/workflow-manager-core test",
     "typecheck": "pnpm --filter @plone-collective/volto-workflow-manager typecheck",
     "lint": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --max-warnings=0 '../packages/volto-workflow-manager/src/**/*.{js,jsx,ts,tsx}'",
     "lint:fix": "VOLTOCONFIG=$(pwd)/volto.config.js eslint --fix '../packages/volto-workflow-manager/src/**/*.{js,jsx,ts,tsx}'",

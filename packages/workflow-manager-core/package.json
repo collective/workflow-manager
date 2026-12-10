@@ -1,0 +1,90 @@
+{
+  "name": "@plone-collective/workflow-manager-core",
+  "version": "1.0.0-alpha.0",
+  "description": "Host-neutral types, constants, graph helpers and reducers of the Workflow Manager, shared by the Volto and Aurora frontends",
+  "license": "MIT",
+  "keywords": [
+    "plone",
+    "workflow",
+    "volto",
+    "aurora",
+    "react"
+  ],
+  "author": "Plone Foundation <collective@plone.org>",
+  "homepage": "https://github.com/collective/workflow-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/workflow-manager.git",
+    "directory": "packages/workflow-manager-core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./constants": {
+      "types": "./dist/constants/index.d.ts",
+      "default": "./dist/constants/index.js"
+    },
+    "./helpers/graph": {
+      "types": "./dist/helpers/graph.d.ts",
+      "default": "./dist/helpers/graph.js"
+    },
+    "./helpers/state": {
+      "types": "./dist/helpers/state.d.ts",
+      "default": "./dist/helpers/state.js"
+    },
+    "./reducers/state": {
+      "types": "./dist/reducers/state.d.ts",
+      "default": "./dist/reducers/state.js"
+    },
+    "./reducers/transition": {
+      "types": "./dist/reducers/transition.d.ts",
+      "default": "./dist/reducers/transition.js"
+    },
+    "./reducers/workflow": {
+      "types": "./dist/reducers/workflow.d.ts",
+      "default": "./dist/reducers/workflow.js"
+    },
+    "./types/graph": {
+      "types": "./dist/types/graph.d.ts",
+      "default": "./dist/types/graph.js"
+    },
+    "./types/state": {
+      "types": "./dist/types/state.d.ts",
+      "default": "./dist/types/state.js"
+    },
+    "./types/transition": {
+      "types": "./dist/types/transition.d.ts",
+      "default": "./dist/types/transition.js"
+    },
+    "./types/workflow": {
+      "types": "./dist/types/workflow.d.ts",
+      "default": "./dist/types/workflow.js"
+    },
+    "./package.json": "./package.json",
+    "./helpers/state": {
+      "types": "./dist/helpers/state.d.ts",
+      "default": "./dist/helpers/state.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "5.9.2",
+    "vitest": "3.2.7"
+  }
+}

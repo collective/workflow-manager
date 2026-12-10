@@ -1,0 +1,36 @@
+/*
+ * In the app, Plone Aurora loads Tailwind, the token contract, the framework's
+ * content styles and the add-ons' styles. Here the Storybook does, in
+ * Aurora's cascade layer order. Tailwind must also scan the Quanta components
+ * that the add-on renders.
+ *
+ * The theme, Agave by default, comes from the Theme menu of the toolbar:
+ * `preview.tsx` adds its tokens and content styles to the page.
+ */
+@layer theme, base, components, plone-components, plone-content, plone-layout, utilities, custom;
+
+@import '@plone/theming/styles/tailwind.css';
+@import '@plone/theming/styles/publicui.css';
+
+@source '../../packages/aurora-workflow-manager/node_modules/@plone/quanta/dist';
+
+@import '@plone/layout/styles/content.css' layer(plone-content);
+
+/*
+ * The stories render in `.app-slot`, the page, as in a site. In a story's
+ * canvas, the page fills it, with the story in the middle, so the theme paints
+ * the whole canvas.
+ */
+@layer custom {
+  :where(.app-slot) {
+    min-height: 0;
+  }
+
+  :where(#storybook-root > .app-slot) {
+    display: grid;
+    min-height: 100dvh;
+    align-content: center;
+    padding: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

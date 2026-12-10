@@ -1,0 +1,101 @@
+{
+  "name": "@plone-collective/aurora-workflow-manager",
+  "version": "1.0.0-alpha.0",
+  "description": "Visual workflow editor for Plone, for the Plone Aurora frontend",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "aurora",
+    "plone",
+    "workflow",
+    "react"
+  ],
+  "author": "Plone Foundation <collective@plone.org>",
+  "contributors": [
+    "Manas Kenge",
+    "Érico Andrei <ericof@plone.org>"
+  ],
+  "homepage": "https://github.com/collective/workflow-manager#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/workflow-manager.git",
+    "directory": "packages/aurora-workflow-manager"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "api",
+    "client",
+    "components",
+    "config",
+    "icons",
+    "locales",
+    "routes",
+    "styles",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "check:ts": "tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@plone-collective/workflow-manager-core": "workspace:*",
+    "@xyflow/react": "12.10.2"
+  },
+  "peerDependencies": {
+    "@plone/aurora": ">=1.0.0-alpha.38",
+    "@plone/client": ">=2.0.0-alpha.16",
+    "@plone/cmsui": ">=1.0.0-alpha.25",
+    "@plone/helpers": ">=2.0.0-alpha.15",
+    "@plone/icons": ">=1.0.0-alpha.7",
+    "@plone/quanta": ">=1.0.0-alpha.10",
+    "@plone/registry": ">=4.0.0-alpha.12",
+    "@plone/types": ">=3.0.0-alpha.16",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-i18next": ">=15.4.1",
+    "react-router": ">=8.5.0",
+    "tailwindcss": "^4.0.0",
+    "@plone/layout": ">=1.0.0-alpha.27",
+    "@plone/react-router": ">=2.0.0-alpha.11"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@plone/aurora": "catalog:",
+    "@plone/client": "2.0.0-alpha.16",
+    "@plone/cmsui": "catalog:",
+    "@plone/helpers": "catalog:",
+    "@plone/icons": "catalog:",
+    "@plone/quanta": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": "3.0.0-alpha.16",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.0",
+    "@types/jest-axe": "3.5.9",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "i18next": "26.3.6",
+    "jest-axe": "8.0.0",
+    "jsdom": "28.1.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "react-router": "catalog:",
+    "typescript": "5.9.2",
+    "vite": "catalog:",
+    "vitest": "4.1.0",
+    "@plone/layout": "catalog:",
+    "@plone/react-router": "catalog:"
+  }
+}

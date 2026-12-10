@@ -133,6 +133,9 @@ importers:
       '@adobe/react-spectrum':
         specifier: ^3.42.0
         version: 3.42.0(@types/react@18.3.22)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@plone-collective/workflow-manager-core':
+        specifier: workspace:*
+        version: link:../workflow-manager-core
       '@xyflow/react':
         specifier: ^12.6.4
         version: 12.6.4(@types/react@18.3.22)(immer@10.1.1)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -200,6 +203,15 @@ importers:
       release-it:
         specifier: ^19.0.5
         version: 19.2.4(@types/node@24.19.5)(magicast@0.3.5)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.2
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@24.19.5)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.2))(less@3.13.1)(lightningcss@1.33.0)(sass@1.89.0)(terser@5.46.0)(yaml@2.8.0)
+
+  ../packages/workflow-manager-core:
+    devDependencies:
       typescript:
         specifier: ^5.7.3
         version: 5.9.3

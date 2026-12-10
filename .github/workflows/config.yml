@@ -21,6 +21,9 @@ on:
       volto:
         description: "Flag reporting if we should run the Volto jobs"
         value: ${{ jobs.config.outputs.volto }}
+      aurora:
+        description: "Flag reporting if we should run the Aurora jobs"
+        value: ${{ jobs.config.outputs.aurora }}
       devops:
         description: "Flag reporting if we should run the devops jobs"
         value: ${{ jobs.config.outputs.devops }}
@@ -45,6 +48,9 @@ on:
       volto-version:
         description: "Volto version of the volto component"
         value: ${{ jobs.config.outputs.volto-version }}
+      aurora-version:
+        description: "Plone Aurora version of the aurora component"
+        value: ${{ jobs.config.outputs.aurora-version }}
 
 jobs:
   config:
@@ -52,12 +58,14 @@ jobs:
     outputs:
       backend: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.ci == 'true' }}
       volto: ${{ steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
+      aurora: ${{ steps.filter.outputs.aurora == 'true' || steps.filter.outputs.ci == 'true' }}
       devops: ${{ steps.filter.outputs.devops }}
       docs: ${{ steps.filter.outputs.docs }}
       base-tag: ${{ steps.vars.outputs.base-tag }}
       image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}
       plone-version: ${{ steps.repoplone.outputs.backend-version }}
       volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}
+      aurora-version: ${{ steps.repoplone.outputs.aurora-version }}
 
     steps:
       - name: Checkout
@@ -113,6 +121,7 @@ jobs:
           echo 'event-name: ${{ github.event_name }}'
           echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
           echo 'Paths - volto: ${{ steps.filter.outputs.volto }}'
+          echo 'Paths - aurora: ${{ steps.filter.outputs.aurora }}'
           echo 'Paths - ci: ${{ steps.filter.outputs.ci }}'
           echo 'Paths - devops: ${{ steps.filter.outputs.devops }}'
           echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
