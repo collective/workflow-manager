@@ -1,6 +1,6 @@
 [project]
 name = "workflow_manager_Documentation"
-description = "A new project using Plone 6."
+description = "Documentation for Workflow Manager, a visual workflow editor for Plone."
 keywords = [
     "workflow-manager",
     "documentation",

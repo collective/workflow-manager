@@ -11,6 +11,7 @@ Barceloneta
 bugfix
 buildout
 cacheable
+Cookieplone
 CommonJS
 doctest
 folderish
@@ -33,6 +34,7 @@ programatically
 [Qq]uerystring
 Razzle
 [Rr]enderer
+[Rr]epoplone
 RichText
 Sass
 Schuko

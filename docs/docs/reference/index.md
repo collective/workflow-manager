@@ -1,23 +1,18 @@
 ---
 myst:
   html_meta:
-    "description": "workflow-manager Reference"
-    "property=og:description": "workflow-manager Reference"
-    "property=og:title": "workflow-manager Reference"
-    "keywords": "Plone, _workflow-manager,_ reference"
+    "description": "Reference for the REST API services of Workflow Manager."
+    "property=og:description": "Reference for the REST API services of Workflow Manager."
+    "property=og:title": "Reference"
+    "keywords": "Plone, Workflow Manager, reference, REST API"
 ---
 
 # Reference
 
-This part of the documentation contains reference material, including APIs, configuration values, and environment variables.
+This part of the documentation describes the REST API services that `collective.workflowmanager` adds to Plone.
 
-> Reference guides are technical descriptions of the machinery and how to operate it.
-> Reference material is information-oriented.
+```{toctree}
+:maxdepth: 1
 
-```{seealso}
-https://diataxis.fr/reference/
+rest-api
 ```
-
-## Configuration
-
--   {doc}`plone:contributing/documentation/themes-and-extensions`

@@ -1,111 +1,125 @@
 <p align="center">
-  <h1 align="center">Volto Workflow Manager</h1>
+  <h1 align="center">Workflow Manager</h1>
   <p align="center">
-    A visual workflow editor for Plone built for Volto.
+    A visual workflow editor for Plone, built for Volto.
   </p>
 </p>
 
 <p align="center">
   <img alt="Plone 6.1 and 6.2" src="https://img.shields.io/badge/Plone-6.1%20%7C%206.2-blue?style=flat-square" />
   <img alt="Volto 19" src="https://img.shields.io/badge/Volto-19-green?style=flat-square" />
-  <img alt="Node 22" src="https://img.shields.io/badge/Node-22-brightgreen?style=flat-square" />
+  <img alt="Node 22 and 24" src="https://img.shields.io/badge/Node-22%20%7C%2024-brightgreen?style=flat-square" />
   <img alt="License: GPL-2.0 (backend), MIT (frontend)" src="https://img.shields.io/badge/License-GPL--2.0%20%7C%20MIT-yellow?style=flat-square" />
   <img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-Welcome-success?style=flat-square" />
+  <a href="https://github.com/collective/workflow-manager/actions/workflows/main.yml"><img alt="CI" src="https://github.com/collective/workflow-manager/actions/workflows/main.yml/badge.svg" /></a>
 </p>
 
-Volto Workflow Manager is a visual workflow editor for Plone.  
-It lets you create, manage, and edit workflows inside the Volto UI using a simple graph-based interface.
+Workflow Manager lets site administrators create and edit Plone workflows from the Volto user interface.
+Workflows appear as a graph of states and transitions.
+You can add, rename, and delete states and transitions, set their permissions and guards, assign a workflow to a content type, and check a workflow for unreachable states.
 
----
+It has two packages, released together from this repository:
 
-## Prerequisites
+| Package | What it is | License |
+|---|---|---|
+| [`collective.workflowmanager`](packages/collective-workflowmanager) | The Plone backend add-on: REST API services that read and change workflows | GPL-2.0 |
+| [`@plone-collective/volto-workflow-manager`](packages/volto-workflow-manager) | The Volto add-on: the control panel with the graph editor | MIT |
 
-To develop or try the add-on from this repository, you need:
+Workflow Manager supports Plone 6.1 and 6.2 on Python 3.11 to 3.14, and Volto 19.
 
-- Node.js 22, with [corepack](https://github.com/nodejs/corepack) enabled to provide pnpm
+## Install
+
+Install both packages in your project.
+
+1.  Add `collective.workflowmanager` to the dependencies of your backend, and install it.
+
+    ```shell
+    uv add collective.workflowmanager
+    ```
+
+2.  Install the `collective.workflowmanager` add-on in your site, either in **Site Setup › Add-ons** or by adding `profile-collective.workflowmanager:default` to your site policy's `metadata.xml`.
+
+3.  Add `@plone-collective/volto-workflow-manager` to your Volto project.
+
+    ```shell
+    pnpm add @plone-collective/volto-workflow-manager
+    ```
+
+4.  Add it to the add-ons in your `volto.config.js`.
+
+    ```javascript
+    const addons = ['@plone-collective/volto-workflow-manager'];
+    ```
+
+## Use
+
+Only users with the `Manage portal` permission can use Workflow Manager.
+By default, Plone grants it to the Manager role.
+
+1.  Open **Site Setup › Workflow Manager**, at `/controlpanel/workflowmanager`.
+2.  Create a workflow by copying an existing one.
+3.  Add states and transitions in the graph.
+4.  Edit the details of a state or a transition in the sidebar.
+5.  Save the workflow with the button in the toolbar.
+6.  Assign the workflow to a content type.
+
+The documentation in [`docs/`](docs) describes each step and the REST API.
+
+## Develop
+
+To work on this repository, you need:
+
+- Node.js 22 or 24, with [corepack](https://github.com/nodejs/corepack) enabled to provide pnpm
 - [uv](https://docs.astral.sh/uv/), for the Plone backend
 - Docker, for the demo stack and the acceptance test images
 - GNU make
 
-## Installation
+Clone the repository, and install the backend and the frontend.
 
-This package is a Volto add-on. To install it in your Volto project:
-
-1. Add `workflow-manager` to your project's `package.json`:
-
-    ```json
-    {
-      "addons": ["workflow-manager"]
-    }
-    ```
-
-2. Install dependencies:
-
-    ```bash
-    pnpm install
-    ```
-
-3. Start the Volto development server:
-
-    ```bash
-    pnpm start
-    ```
-
----
-
-## How to Use
-
-1. Open the **Control Panel** and select **Workflow Manager**.
-2. Create a new workflow if one does not exist.
-3. Add states and transitions using the graph interface.
-4. Edit state and transition details from the sidebar.
-5. Assign permissions and roles as needed.
-6. Save changes using the Volto toolbar.
-
----
-
-## Development Setup
-
-If you want to contribute or customize the add-on locally:
-
-## Requirements
-
-- [Node.js 22](https://6.docs.plone.org/install/create-project.html#node-js) 
-- [pnpm](https://pnpm.io/)
-- [UV](https://6.docs.plone.org/install/create-project-cookieplone.html#uv)
-
-### Installation 
-
-1. Clone the repository:
-
-```sh
+```shell
 git clone https://github.com/collective/workflow-manager.git
 cd workflow-manager
-```
-
-2. Install dependencies for both Backend and Frontend:
-
-```sh
 make install
 ```
 
-### Start the Servers
+`make install` also creates a Plone site with example content.
+Start the backend at http://localhost:8080.
 
-1. Start the **Backend** (Plone) at [http://localhost:8080/](http://localhost:8080/):
-
-```sh
+```shell
 make backend-start
 ```
 
-2. In a new terminal, start the **Frontend** (Volto) at [http://localhost:3000/](http://localhost:3000/):
+In a second terminal, start Volto at http://localhost:3000, and log in as `admin` with the password `admin`.
 
-```sh
-make frontend-start
+```shell
+make volto-start
 ```
 
- Your Plone development environment is now live!
+Run the tests and the linters before you open a pull request.
 
+```shell
+make test
+make lint
+```
 
-# License
+Each change needs a news fragment in the `news/` folder of the package it changes.
+The contributing guide in [`docs/`](docs) lists the folders, the `make` targets, and the acceptance tests.
 
-This project is licensed under the MIT License.
+## Credits
+
+[Manas Kenge](https://github.com/Manas-Kenge) created Workflow Manager.
+
+Thanks to everyone who contributed changes:
+[kamleshyadav9929](https://github.com/kamleshyadav9929),
+[MailariChatrgudi](https://github.com/MailariChatrgudi),
+[Bhanuprakash2580](https://github.com/Bhanuprakash2580),
+[GreevanHari](https://github.com/GreevanHari),
+[Rampujitha-123](https://github.com/Rampujitha-123),
+and [praneegagajendran-hub](https://github.com/praneegagajendran-hub).
+
+Workflow Manager is maintained by the [Plone Foundation](https://plone.org) community in the [collective](https://github.com/collective) organization.
+
+## License
+
+The backend package, `collective.workflowmanager`, is licensed under the GNU General Public License, version 2.
+The Volto package, `@plone-collective/volto-workflow-manager`, is licensed under the MIT License.

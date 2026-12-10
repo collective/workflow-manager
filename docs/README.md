@@ -1,7 +1,6 @@
-# workflow-manager
+# Workflow Manager documentation
 
-Documentation for workflow-manager.
-A new project using Plone 6.
+Documentation for Workflow Manager, a visual workflow editor for Plone.
 
 This project provides a Sphinx-based documentation environment for your Plone project, powered by the [Plone Sphinx Theme](https://github.com/plone/plone-sphinx-theme).
 It's generated using the `documentation_starter` template from [Cookieplone](https://github.com/plone/cookieplone).
@@ -59,7 +58,7 @@ make help
 ```
 
 
-## Customize the workflow-manager documentation
+## Customize the documentation
 
 This section provides how-to guidance to customize your documentation.
 

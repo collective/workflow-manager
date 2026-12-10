@@ -1,25 +1,36 @@
 ---
 myst:
   html_meta:
-    "description": "A new project using Plone 6."
-    "property=og:description": "A new project using Plone 6."
-    "property=og:title": "workflow-manager"
-    "keywords": "workflow-manager, documentation, A new project using Plone 6."
+    "description": "Workflow Manager is a visual workflow editor for Plone, built for Volto."
+    "property=og:description": "Workflow Manager is a visual workflow editor for Plone, built for Volto."
+    "property=og:title": "Workflow Manager"
+    "keywords": "Plone, Volto, workflow, collective.workflowmanager, volto-workflow-manager"
 ---
 
-# workflow-manager
+# Workflow Manager
 
-Welcome to the documentation for workflow-manager!
-A new project using Plone 6.
+Workflow Manager is a visual workflow editor for {term}`Plone`, built for {term}`Volto`.
+It shows a {term}`workflow` as a graph of {term}`states <state>` and {term}`transitions <transition>`.
 
-This scaffold provides a ready-to-use environment for creating comprehensive documentation for {term}`Plone` projects, based on {term}`Plone Sphinx Theme`.
+Site administrators can use it to do the following:
 
-Built with Markedly Structured Text ({term}`MyST`), this environment supports rich formatting, directives, and extensions tailored for technical documentation.
+-   Create a workflow by copying an existing one.
+-   Add, edit, and delete its states and transitions.
+-   Set the permissions of each state and the guard of each transition.
+-   Assign the workflow to a content type.
+-   Check the workflow for problems, such as states that no transition reaches.
 
-It's structured following the [Diátaxis](https://diataxis.fr/) documentation framework.
+Workflow Manager has two {term}`add-ons <add-on>`, released together:
+
+| Package | What it is | License |
+|---|---|---|
+| `collective.workflowmanager` | The backend add-on, with the REST API services | GPL-2.0 |
+| `@plone-collective/volto-workflow-manager` | The Volto add-on, with the control panel | MIT |
+
+It supports Plone 6.1 and 6.2 on Python 3.11 to 3.14, and Volto 19.
 
 ```{toctree}
-:caption: How to guides
+:caption: How-to guides
 :maxdepth: 2
 :hidden: true
 
@@ -35,26 +46,11 @@ reference/index
 ```
 
 ```{toctree}
-:caption: Tutorials
-:maxdepth: 2
-:hidden: true
-
-tutorials/index
-```
-
-```{toctree}
-:caption: Concepts
-:maxdepth: 2
-:hidden: true
-
-concepts/index
-```
-
-```{toctree}
 :caption: Appendices
 :maxdepth: 2
 :hidden: true
 
+contributing
 glossary
 genindex
 ```

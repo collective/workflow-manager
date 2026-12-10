@@ -1,30 +1,19 @@
 ---
 myst:
   html_meta:
-    "description": "workflow-manager how-to guides"
-    "property=og:description": "workflow-manager how-to guides"
-    "property=og:title": "workflow-manager how-to guides"
-    "keywords": "Plone, workflow-manager, how-to, guides"
+    "description": "How-to guides to install and use Workflow Manager."
+    "property=og:description": "How-to guides to install and use Workflow Manager."
+    "property=og:title": "How-to guides"
+    "keywords": "Plone, Volto, Workflow Manager, how-to, guides"
 ---
 
 # How-to guides
 
-This part of the documentation contains how-to guides, including installation and usage.
+These guides show you how to install Workflow Manager and edit a workflow with it.
 
-> How-to guides are directions that guide the reader through a problem or towards a result.
-> How-to guides are goal-oriented.
+```{toctree}
+:maxdepth: 1
 
-```{seealso}
-https://diataxis.fr/how-to-guides/
+install
+edit-a-workflow
 ```
-
-
-## Authors
-
--   {doc}`plone:contributing/documentation/myst-reference`
--   {doc}`plone:contributing/documentation/authors`
-
-
-## Designers
-
--   [Contribute to Plone Sphinx Theme](https://plone-sphinx-theme.readthedocs.io/guides/contribute.html)
