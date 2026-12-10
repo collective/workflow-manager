@@ -87,7 +87,10 @@ class GetTransition(Service):
         if len(self.params) < 2:
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid URL format. Expected: /@transitions/{workflow_id}/{transition_id}"
+                "error": (
+                    "Invalid URL format. Expected: "
+                    "/@transitions/{workflow_id}/{transition_id}"
+                )
             }
 
         workflow_id = self.params[0]
@@ -107,7 +110,10 @@ class GetTransition(Service):
         if not base.selected_transition:
             self.request.response.setStatus(404)
             return {
-                "error": f"Transition '{transition_id}' in workflow '{workflow_id}' not found."
+                "error": (
+                    f"Transition '{transition_id}' in "
+                    f"workflow '{workflow_id}' not found."
+                )
             }
 
         transition = base.selected_transition
@@ -145,13 +151,16 @@ class AddTransition(Service):
         self.params.append(name)
         return self
 
-    def reply(self):
+    def reply(self):  # noqa: C901
         alsoProvides(self.request, IDisableCSRFProtection)
 
         if len(self.params) < 2:
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid URL format. Expected: /@transitions/{workflow_id}/{transition_id}"
+                "error": (
+                    "Invalid URL format. Expected: "
+                    "/@transitions/{workflow_id}/{transition_id}"
+                )
             }
 
         workflow_id = self.params[0]
@@ -173,18 +182,33 @@ class AddTransition(Service):
         if not title:
             self.request.response.setStatus(400)
             return {
-                "error": "A 'title' for the new transition is required in the request body."
+                "error": (
+                    "A 'title' for the new transition "
+                    "is required in the request body."
+                )
             }
 
         if not re.match(r"^[a-zA-Z_][a-zA-Z0-9_]*$", transition_id):
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid transition ID format. Use only letters, numbers, and underscores."
+                "error": (
+                    "Invalid transition ID format. Use only "
+                    "letters, numbers, and underscores."
+                )
             }
 
         if transition_id in base.selected_workflow.transitions.objectIds():
             self.request.response.setStatus(409)
             return {"error": f"Transition with id '{transition_id}' already exists."}
+
+        new_state_id = body.get("new_state_id")
+        if new_state_id is not None and (
+            new_state_id not in base.selected_workflow.states.objectIds()
+        ):
+            # Check before creating anything: a 400 does not abort the
+            # transaction, so a half-made transition would be kept.
+            self.request.response.setStatus(400)
+            return {"error": f"State '{new_state_id}' does not exist in workflow."}
 
         try:
             workflow = base.selected_workflow
@@ -196,15 +220,8 @@ class AddTransition(Service):
             if "description" in body:
                 new_transition.description = body["description"]
 
-            if "new_state_id" in body:
-                new_state_id = body["new_state_id"]
-                if new_state_id in workflow.states.objectIds():
-                    new_transition.new_state_id = new_state_id
-                else:
-                    self.request.response.setStatus(400)
-                    return {
-                        "error": f"State '{new_state_id}' does not exist in workflow."
-                    }
+            if new_state_id is not None:
+                new_transition.new_state_id = new_state_id
 
             clone_from_id = body.get("clone_from_id")
             if clone_from_id and clone_from_id in workflow.transitions.objectIds():
@@ -244,13 +261,32 @@ class UpdateTransition(Service):
         self.params.append(name)
         return self
 
-    def reply(self):
+    @staticmethod
+    def _validate(workflow, body: dict) -> str | None:
+        """Return why the update is refused, or None."""
+        new_state_id = body.get("new_state_id")
+        if "new_state_id" in body and new_state_id not in workflow.states.objectIds():
+            return f"State '{new_state_id}' does not exist in workflow."
+        if "trigger_type" in body and body["trigger_type"] not in (
+            TRIGGER_AUTOMATIC,
+            TRIGGER_USER_ACTION,
+        ):
+            return (
+                "Invalid trigger_type. Must be "
+                f"{TRIGGER_AUTOMATIC} or {TRIGGER_USER_ACTION}."
+            )
+        return None
+
+    def reply(self):  # noqa: C901
         alsoProvides(self.request, IDisableCSRFProtection)
 
         if len(self.params) < 2:
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid URL format. Expected: /@transitions/{workflow_id}/{transition_id}"
+                "error": (
+                    "Invalid URL format. Expected: "
+                    "/@transitions/{workflow_id}/{transition_id}"
+                )
             }
 
         workflow_id = self.params[0]
@@ -276,8 +312,18 @@ class UpdateTransition(Service):
         if not base.selected_transition:
             self.request.response.setStatus(404)
             return {
-                "error": f"Transition '{transition_id}' in workflow '{workflow_id}' not found."
+                "error": (
+                    f"Transition '{transition_id}' in "
+                    f"workflow '{workflow_id}' not found."
+                )
             }
+
+        # Validate the whole request before changing anything: a 400 does not
+        # abort the transaction, so earlier changes would be kept.
+        error = self._validate(base.selected_workflow, body)
+        if error:
+            self.request.response.setStatus(400)
+            return {"error": error}
 
         try:
             transition = base.selected_transition
@@ -288,23 +334,9 @@ class UpdateTransition(Service):
             if "description" in body:
                 transition.description = body["description"]
             if "new_state_id" in body:
-                new_state_id = body["new_state_id"]
-                if new_state_id in workflow.states.objectIds():
-                    transition.new_state_id = new_state_id
-                else:
-                    self.request.response.setStatus(400)
-                    return {
-                        "error": f"State '{new_state_id}' does not exist in workflow."
-                    }
+                transition.new_state_id = body["new_state_id"]
             if "trigger_type" in body:
-                trigger_type = body["trigger_type"]
-                if trigger_type in [TRIGGER_AUTOMATIC, TRIGGER_USER_ACTION]:
-                    transition.trigger_type = trigger_type
-                else:
-                    self.request.response.setStatus(400)
-                    return {
-                        "error": f"Invalid trigger_type. Must be {TRIGGER_AUTOMATIC} or {TRIGGER_USER_ACTION}."
-                    }
+                transition.trigger_type = body["trigger_type"]
 
             if "guard" in body:
                 guard = transition.getGuard()
@@ -363,7 +395,10 @@ class DeleteTransition(Service):
         if len(self.params) < 2:
             self.request.response.setStatus(400)
             return {
-                "error": "Invalid URL format. Expected: /@transitions/{workflow_id}/{transition_id}"
+                "error": (
+                    "Invalid URL format. Expected: "
+                    "/@transitions/{workflow_id}/{transition_id}"
+                )
             }
 
         workflow_id = self.params[0]
@@ -383,7 +418,10 @@ class DeleteTransition(Service):
         if not base.selected_transition:
             self.request.response.setStatus(404)
             return {
-                "error": f"Transition '{transition_id}' in workflow '{workflow_id}' not found."
+                "error": (
+                    f"Transition '{transition_id}' in "
+                    f"workflow '{workflow_id}' not found."
+                )
             }
 
         try:
