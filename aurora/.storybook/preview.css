@@ -11,10 +11,12 @@
 
 @import '@plone/theming/styles/tailwind.css';
 @import '@plone/theming/styles/publicui.css';
+@import '@plone/layout/styles/content.css' layer(plone-content);
+@import '../../packages/aurora-workflow-manager/styles/cmsui.css';
 
 @source '../../packages/aurora-workflow-manager/node_modules/@plone/quanta/dist';
-
-@import '@plone/layout/styles/content.css' layer(plone-content);
+/* The add-on's own utility classes, as the registry adds them in the app. */
+@source '../../packages/aurora-workflow-manager';
 
 /*
  * The stories render in `.app-slot`, the page, as in a site. In a story's
