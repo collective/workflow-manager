@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2025-09-01T07:05:58.822Z\n"
+"POT-Creation-Date: 2026-12-10T16:20:00.357Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -48,9 +48,9 @@ msgstr ""
 msgid "Document"
 msgstr ""
 
-#. Default: "Errors were found. Click "View Results" for details."
+#. Default: "Errors were found. Click \"View Results\" for details."
 #: components/Workflow/ActionsToolbar
-msgid "Errors were found. Click "View Results" for details."
+msgid "Errors were found. Click \"View Results\" for details."
 msgstr ""
 
 #. Default: "Expand sidebar"

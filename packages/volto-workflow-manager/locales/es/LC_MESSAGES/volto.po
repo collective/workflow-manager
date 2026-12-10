@@ -53,9 +53,9 @@ msgstr ""
 msgid "Document"
 msgstr ""
 
-#. Default: "Errors were found. Click "View Results" for details."
+#. Default: "Errors were found. Click \"View Results\" for details."
 #: components/Workflow/ActionsToolbar
-msgid "Errors were found. Click "View Results" for details."
+msgid "Errors were found. Click \"View Results\" for details."
 msgstr ""
 
 #. Default: "Expand sidebar"
