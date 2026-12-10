@@ -183,8 +183,7 @@ class AddTransition(Service):
             self.request.response.setStatus(400)
             return {
                 "error": (
-                    "A 'title' for the new transition "
-                    "is required in the request body."
+                    "A 'title' for the new transition is required in the request body."
                 )
             }
 

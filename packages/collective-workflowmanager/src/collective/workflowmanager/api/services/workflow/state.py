@@ -68,8 +68,7 @@ class EditState(Service):
             self.request.response.setStatus(400)
             return {
                 "error": (
-                    "Invalid URL format. Expected: "
-                    "/@states/{workflow_id}/{state_id}"
+                    "Invalid URL format. Expected: /@states/{workflow_id}/{state_id}"
                 )
             }
 
@@ -223,8 +222,7 @@ class DeleteState(Service):
             self.request.response.setStatus(400)
             return {
                 "error": (
-                    "Invalid URL format. Expected: "
-                    "/@states/{workflow_id}/{state_id}"
+                    "Invalid URL format. Expected: /@states/{workflow_id}/{state_id}"
                 )
             }
 

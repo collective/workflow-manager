@@ -156,6 +156,7 @@ lint: ## Check code base according to Plone standards
 		echo "$(GREEN)==> Lint $${folder}$(RESET)"; \
 		(cd $${folder} && \
 			uvx ruff@latest check --no-fix . && \
+			uvx ruff@latest format --check . && \
 			uvx pyroma@latest -d . && \
 			uvx check-python-versions@latest . && \
 			uvx --python '>=3.11' --from 'zpretty>=5.0.0' zpretty --check src) || exit 1; \
