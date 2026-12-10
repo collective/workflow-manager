@@ -9,3 +9,13 @@
   border: 1px solid #d1d5db;
   border-radius: 12px;
 }
+
+@media screen and (max-width: 768px) {
+  .sidebar-picker,
+  .full-size-sidenav-btn {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    margin-bottom: 10px;
+  }
+}

@@ -26,3 +26,17 @@ body.section-controlpanel.section-workflowmanager.is-authenticated.cms-ui.has-to
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .sidebar-container {
+    .trigger {
+      padding: 10px;
+      margin-left: 0 !important;
+    }
+
+    .full-size-sidenav-btn {
+      position: relative;
+      z-index: 100;
+    }
+  }
+}
