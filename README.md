@@ -63,7 +63,7 @@ By default, Plone grants it to the Manager role.
 5.  Save the workflow with the button in the toolbar.
 6.  Assign the workflow to a content type.
 
-The documentation in [`docs/`](docs) describes each step and the REST API.
+The [documentation](https://collective.github.io/workflow-manager/) describes each step and the REST API.
 
 ## Develop
 
@@ -103,7 +103,7 @@ make lint
 ```
 
 Each change needs a news fragment in the `news/` folder of the package it changes.
-The contributing guide in [`docs/`](docs) lists the folders, the `make` targets, and the acceptance tests.
+The [contributing guide](https://collective.github.io/workflow-manager/contributing.html) lists the folders, the `make` targets, and the acceptance tests.
 
 ## Credits
 

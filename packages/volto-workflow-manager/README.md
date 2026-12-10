@@ -3,6 +3,7 @@
 A visual workflow editor for Plone, as a Volto control panel.
 
 [![npm](https://img.shields.io/npm/v/@plone-collective/volto-workflow-manager)](https://www.npmjs.com/package/@plone-collective/volto-workflow-manager)
+[![Storybook](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://collective.github.io/workflow-manager/storybook/)
 [![CI](https://github.com/collective/workflow-manager/actions/workflows/main.yml/badge.svg)](https://github.com/collective/workflow-manager/actions/workflows/main.yml)
 
 `@plone-collective/volto-workflow-manager` is the frontend of Workflow Manager.
@@ -40,6 +41,7 @@ Only users with the `Manage portal` permission can use it.
 
 ## Contribute
 
+- [Documentation](https://collective.github.io/workflow-manager/)
 - [Issue tracker](https://github.com/collective/workflow-manager/issues)
 - [Source code](https://github.com/collective/workflow-manager/)
 

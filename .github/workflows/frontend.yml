@@ -27,9 +27,10 @@ on:
         required: true
         type: string
       storybook-deploy:
+        # The Pages workflow publishes the Storybook with the documentation.
         required: false
         type: boolean
-        default: true
+        default: false
       working-directory:
         required: true
         type: string

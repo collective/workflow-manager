@@ -12,7 +12,6 @@ on:
       - "*.toml"
       - "docker-compose*"
       - "docs/**"
-      - .readthedocs.yml
 
   workflow_dispatch:
 

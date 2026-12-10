@@ -3,11 +3,11 @@ myst:
   html_meta:
     "description": "The REST API services of collective.workflowmanager, with their methods, paths, and request bodies."
     "property=og:description": "The REST API services of collective.workflowmanager, with their methods, paths, and request bodies."
-    "property=og:title": "REST API"
+    "property=og:title": "Services"
     "keywords": "Plone, Workflow Manager, REST API, plone.restapi, workflow, state, transition"
 ---
 
-# REST API
+# Services
 
 `collective.workflowmanager` registers these services on the Plone site root.
 Every path below is relative to the site's API root, such as `http://localhost:8080/Plone/++api++`.

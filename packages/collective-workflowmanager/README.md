@@ -31,6 +31,7 @@ Then install the add-on in your site, in **Site Setup › Add-ons**.
 
 ## Contribute
 
+- [Documentation](https://collective.github.io/workflow-manager/)
 - [Issue tracker](https://github.com/collective/workflow-manager/issues)
 - [Source code](https://github.com/collective/workflow-manager/)
 

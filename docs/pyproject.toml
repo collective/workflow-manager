@@ -54,7 +54,7 @@ dev = [
 
 [project.urls]
 Repository = "https://github.com/collective/workflow_manager"
-Documentation = "https://MY_READTHEDOCS_PROJECT_SLUG.readthedocs.io/"
+Documentation = "https://collective.github.io/workflow-manager/"
 
 [build-system]
 requires = ["setuptools"]
