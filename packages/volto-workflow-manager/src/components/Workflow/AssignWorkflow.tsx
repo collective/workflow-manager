@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Button,
   ButtonGroup,
+  Checkbox,
   Content,
   Dialog,
   DialogContainer,
@@ -13,7 +14,11 @@ import {
 import { toast } from 'react-toastify';
 import Toast from '@plone/volto/components/manage/Toast/Toast';
 import { useIntl, defineMessages } from 'react-intl';
-import { assignWorkflow, getWorkflow } from '../../actions';
+import {
+  assignWorkflow,
+  getWorkflow,
+  updateWorkflowSecurity,
+} from '../../actions';
 import { useAppDispatch } from '../../types';
 import type { AssignWorkflowProps } from '../../types/workflow';
 
@@ -27,6 +32,10 @@ const messages = defineMessages({
   placeholder: {
     id: 'Select a content type...',
     defaultMessage: 'Select a content type...',
+  },
+  updateSecurity: {
+    id: 'Also update the security of the existing content',
+    defaultMessage: 'Also update the security of the existing content',
   },
   assign: {
     id: 'Assign',
@@ -59,11 +68,13 @@ const AssignWorkflow: React.FC<AssignWorkflowProps> = ({
   const dispatch = useAppDispatch();
   const intl = useIntl();
   const [selectedTypeId, setSelectedTypeId] = useState<string | null>(null);
+  const [updateSecurity, setUpdateSecurity] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (!isOpen) {
       setSelectedTypeId(null);
+      setUpdateSecurity(false);
       setIsSubmitting(false);
     }
   }, [isOpen]);
@@ -74,6 +85,10 @@ const AssignWorkflow: React.FC<AssignWorkflowProps> = ({
     setIsSubmitting(true);
     try {
       await dispatch(assignWorkflow(workflow.id, selectedTypeId));
+      if (updateSecurity) {
+        // Role mappings of the content that already exists follow the workflow.
+        await dispatch(updateWorkflowSecurity(workflow.id));
+      }
       toast.success(
         <Toast
           success
@@ -119,6 +134,14 @@ const AssignWorkflow: React.FC<AssignWorkflowProps> = ({
           >
             {(item) => <Item key={item.id}>{item.title}</Item>}
           </Picker>
+          <Checkbox
+            isSelected={updateSecurity}
+            onChange={setUpdateSecurity}
+            isDisabled={isSubmitting}
+            marginTop="size-200"
+          >
+            {intl.formatMessage(messages.updateSecurity)}
+          </Checkbox>
         </Content>
         <ButtonGroup>
           <Button

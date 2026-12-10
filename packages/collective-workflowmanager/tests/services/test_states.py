@@ -137,16 +137,14 @@ class TestDeleteState:
         submit = next(t for t in transitions["transitions"] if t["id"] == "submit")
         assert submit["new_state_id"] == "private"
 
-    @pytest.mark.xfail(
-        reason="#37: deleting the initial state leaves the workflow without one",
-        strict=True,
-    )
     def test_initial_state_refused(self, manager_request, workflow_id):
+        """#37: deleting the initial state would leave the workflow without one."""
         response = manager_request.delete(
             f"/@states/{workflow_id}/private",
             json={"replacement_state_id": "pending"},
         )
         assert response.status_code == 400
+        assert "private" in states(manager_request, workflow_id)
 
     def test_unknown(self, manager_request, workflow_id):
         response = manager_request.delete(f"/@states/{workflow_id}/no_such_state")

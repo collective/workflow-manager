@@ -6,3 +6,23 @@ packages:
   # Add-ons checked out in packages/ by mrs-developer, if any
   - 'packages/*'
   - 'packages/**/packages/*'
+
+# pnpm 10 reads these settings here, not from the pnpm field of package.json.
+overrides:
+  '@pmmmwh/react-refresh-webpack-plugin': '^0.5.15'
+  'react-refresh': '^0.14.2'
+  # Follows the webpack version of the Volto catalog, see core/catalog.json
+  'webpack': 'catalog:'
+
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - 'cypress'
+
+onlyBuiltDependencies:
+  - 'core-js'
+  - 'core-js-pure'
+  - 'es5-ext'
+  - 'esbuild'
+  - 'full-icu'
+  - 'lightningcss-cli'
+  - 'unrs-resolver'

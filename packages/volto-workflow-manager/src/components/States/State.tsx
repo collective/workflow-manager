@@ -14,6 +14,7 @@ import {
 } from '@adobe/react-spectrum';
 import { listStates, deleteState } from '../../actions/state';
 import { listTransitions } from '../../actions/transition';
+import { isDestinationOf, replacementChoices } from '../../helpers/state';
 import PropertiesTab from './Tabs/PropertiesTab';
 import TransitionsTab from './Tabs/TransitionsTab';
 import PermissionRolesTab from './Tabs/PermissionRolesTab';
@@ -141,8 +142,16 @@ const State: React.FC<StateProps> = ({
   }, []);
 
   const handleDeleteState = useCallback(
-    (stateId: string) => {
-      dispatch(deleteState(workflowId, stateId));
+    (stateId: string, replacementStateId?: string) => {
+      dispatch(
+        deleteState(
+          workflowId,
+          stateId,
+          replacementStateId
+            ? { replacement_state_id: replacementStateId }
+            : {},
+        ),
+      );
       setSelectedStateId(null);
       setLocalStateData(null);
       setInitialStateData(null);
@@ -192,6 +201,14 @@ const State: React.FC<StateProps> = ({
                   data={localStateData?.properties}
                   handleDeleteState={handleDeleteState}
                   selectedStateId={selectedStateId}
+                  needsReplacement={isDestinationOf(
+                    transitionsInfo.data?.transitions || [],
+                    selectedStateId,
+                  )}
+                  replacementStates={replacementChoices(
+                    statesInfo.data?.states || [],
+                    selectedStateId,
+                  )}
                   schema={propertiesSchema}
                   onChange={(properties) => handleStateChange({ properties })}
                   isDisabled={areTabsDisabled}

@@ -31,6 +31,17 @@ const projects = (voltoVitestConfig.test?.projects ?? []).map((project) => ({
       ...addonAlias,
     },
   },
+  test: {
+    ...project.test,
+    // React Spectrum imports its stylesheets, which Node cannot load: let Vite
+    // transform the packages, as the component tests need them.
+    server: {
+      deps: {
+        inline: [/@react-spectrum/, /@adobe\/react-spectrum/],
+      },
+    },
+    css: true,
+  },
 }));
 
 export default defineConfig({

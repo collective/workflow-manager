@@ -16,6 +16,11 @@ msgstr ""
 "Preferred-Encodings: utf-8\n"
 "Domain: volto\n"
 
+#. Default: "Also update the security of the existing content"
+#: components/Workflow/AssignWorkflow
+msgid "Also update the security of the existing content"
+msgstr ""
+
 #. Default: "Assign"
 #: components/Workflow/AssignWorkflow
 msgid "Assign"
