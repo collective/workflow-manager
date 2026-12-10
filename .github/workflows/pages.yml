@@ -87,6 +87,9 @@ jobs:
         with:
           name: storybook
           path: volto/.storybook-build/
+          # The build directory starts with a dot, and upload-artifact skips
+          # hidden files and directories unless told otherwise.
+          include-hidden-files: true
           if-no-files-found: error
 
   deploy:
