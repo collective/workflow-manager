@@ -52,6 +52,7 @@
     "redux": "^4.2.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@plone/registry": "workspace:*",
     "@plone/scripts": "workspace:*",
     "@plone/types": "workspace:*",

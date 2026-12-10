@@ -1,0 +1,93 @@
+name: Acceptance Workflow
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: true
+        type: string
+      python-version:
+        required: true
+        type: string
+
+defaults:
+  run:
+    working-directory: ./volto
+
+jobs:
+  acceptance:
+    name: "Run acceptance tests"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout codebase
+        uses: actions/checkout@v7
+
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: ${{ inputs.python-version }}
+          enable-cache: true
+
+      - name: Install the backend
+        working-directory: ./backend
+        run: make install
+
+      - name: Use Node.js ${{ inputs.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Enable corepack
+        run: |
+          npm i -g corepack@latest
+          corepack enable
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v6
+        name: Setup pnpm cache
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install the frontend
+        run: make install
+
+      - name: Install Playwright browsers
+        run: make install-acceptance
+
+      # The backend runs the demo project's own acceptance layer, and the
+      # frontend runs in seamless mode, as in production. Probe the frontend
+      # at the host the tests browse: its proxy keeps the host of the first
+      # request.
+      - uses: JarvusInnovations/background-action@v2
+        name: Start Servers
+        with:
+          run: |
+            make -C volto ci-acceptance-backend-start &
+            make -C volto acceptance-frontend-prod-start &
+          wait-on: |
+            http-get://localhost:55001/plone/++api++/@site
+            http://localhost:3000/login
+          tail: true
+          log-output-resume: stderr
+          wait-for: 10m
+          log-output: stderr,stdout
+          log-output-if: failure
+
+      - name: Run acceptance tests
+        run: make ci-acceptance-test
+
+      - name: Upload Playwright report and traces
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-acceptance-report
+          path: |
+            volto/playwright-report
+            volto/acceptance/results
