@@ -155,3 +155,37 @@ Its type is one of `breaking`, `feature`, `bugfix`, `internal`, or `documentatio
 End the fragment with your GitHub handle, as `@ericof`.
 
 A pull request without a news fragment fails the changelog check, unless it has the `skip changelog` label.
+
+(contributing-releases-label)=
+
+## Releases
+
+Both packages are released together, with one version.
+`repoplone release` bumps the versions, builds the changelogs, tags the release, and creates it on GitHub.
+It uploads nothing itself.
+Publishing the GitHub release starts the `Release` workflow, `.github/workflows/release.yml`.
+
+That workflow publishes `collective.workflowmanager` to PyPI and `@plone-collective/volto-workflow-manager` to npm.
+A pre-release goes to the npm dist-tag named after it, as `alpha` for `1.0.0-alpha.1`, and a final release to `latest`.
+
+Both registries use trusted publishing.
+The repository stores no token.
+Each package needs a trusted publisher on its registry with these values:
+
+| Setting | Value |
+|---|---|
+| Repository | `collective/workflow-manager` |
+| Workflow | `release.yml` |
+| Environment | `release` |
+
+npm checks the publisher against `release.yml`, even though `release-npm.yml` runs the publish.
+
+If publishing fails, run the `Release` workflow by hand from `main`, with the tag of the release.
+It skips the versions already on a registry.
+
+(contributing-pages-label)=
+
+## Documentation site
+
+The `GitHub Pages` workflow, `.github/workflows/pages.yml`, publishes this documentation on every push to `main` that changes it.
+It publishes the Storybook of the Volto add-on with it, under `/storybook/`.

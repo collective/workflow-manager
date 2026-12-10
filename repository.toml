@@ -34,7 +34,8 @@ towncrier.settings = "packages/collective-workflowmanager/pyproject.toml"
 components = ["backend"]
 
 [package.publishing]
-mode = "none"
+# Use trusted publishing for this package
+mode = "trusted"
 
 [[package]]
 type = "node-volto"
@@ -46,7 +47,8 @@ towncrier.settings = "packages/volto-workflow-manager/towncrier.toml"
 components = ["volto"]
 
 [package.publishing]
-mode = "none"
+# Use trusted publishing for this package
+mode = "trusted"
 
 [cookieplone]
 template = "project"
