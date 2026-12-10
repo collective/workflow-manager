@@ -80,7 +80,7 @@ export function updateWorkflowSecurity(workflowId: string) {
     type: UPDATE_WORKFLOW_SECURITY,
     request: {
       op: 'post',
-      path: `/@workflows/${workflowId}/@update-security`,
+      path: `/@update-security/${workflowId}`,
       data: {},
     },
   };

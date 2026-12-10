@@ -57,7 +57,7 @@ export function getTransitionDetails(workflowId: string, transitionId: string) {
     type: GET_TRANSITION,
     request: {
       op: 'get',
-      path: `/@transitions/${workflowId}/${transitionId}`,
+      path: `/@transition/${workflowId}/${transitionId}`,
     },
     meta: {
       workflowId,

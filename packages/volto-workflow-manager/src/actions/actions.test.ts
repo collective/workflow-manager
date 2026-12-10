@@ -65,7 +65,7 @@ describe('requests to the REST API', () => {
       updateWorkflowSecurity(WF),
       'UPDATE_WORKFLOW_SECURITY',
       'post',
-      `/@workflows/${WF}/@update-security`,
+      `/@update-security/${WF}`,
     ],
     [
       'assignWorkflow',
@@ -115,7 +115,7 @@ describe('requests to the REST API', () => {
       getTransitionDetails(WF, 'publish'),
       'GET_TRANSITION',
       'get',
-      `/@transitions/${WF}/publish`,
+      `/@transition/${WF}/publish`,
     ],
     [
       'addTransition',
