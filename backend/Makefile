@@ -150,12 +150,12 @@ update-example-content: $(VENV_FOLDER) ## Export the example content of each sit
 # Each tool runs inside the folder it checks: ruff resolves the globs of
 # `per-file-ignores` against the current directory, not the config file.
 .PHONY: lint
-lint: ## Check and fix code base according to Plone standards
+lint: ## Check code base according to Plone standards
 	@echo "$(GREEN)==> Lint codebase$(RESET)"
 	@for folder in $(BACKEND_FOLDER) $(ADDON_FOLDER); do \
 		echo "$(GREEN)==> Lint $${folder}$(RESET)"; \
 		(cd $${folder} && \
-			uvx ruff@latest check --fix . && \
+			uvx ruff@latest check --no-fix . && \
 			uvx pyroma@latest -d . && \
 			uvx check-python-versions@latest . && \
 			uvx --python '>=3.11' --from 'zpretty>=5.0.0' zpretty --check src) || exit 1; \
