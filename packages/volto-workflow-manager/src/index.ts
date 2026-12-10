@@ -1,5 +1,6 @@
 import type { ConfigType } from '@plone/registry';
 import WorkflowControlPanel from './components/Controlpanel/WorkflowPanel';
+import workflowSVG from './icons/workflow.svg';
 import { workflow, state, transition } from './reducers';
 import './theme/main.scss';
 
@@ -12,6 +13,11 @@ const applyConfig = (config: ConfigType) => {
       title: 'Workflow Manager',
     },
   ];
+
+  config.settings.controlPanelsIcons = {
+    ...config.settings.controlPanelsIcons,
+    workflowmanager: workflowSVG,
+  };
 
   config.addonRoutes = [
     ...config.addonRoutes,
