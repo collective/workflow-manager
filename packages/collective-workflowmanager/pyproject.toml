@@ -1,7 +1,7 @@
 [project]
 name = "collective.workflowmanager"
 dynamic = ["version"]
-description = "Visual workflow editor for Plone, for the Volto frontend"
+description = "Visual workflow editor for Plone: the REST API services behind the Volto and Aurora control panels"
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
@@ -13,6 +13,10 @@ keywords = [
     "CMS",
     "Plone",
     "Python",
+    "Workflow",
+    "State Machine",
+    "Volto",
+    "Aurora",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -24,10 +28,12 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v2 (GPLv2)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 dependencies = [
     "Products.CMFPlone>=6.1",
@@ -47,6 +53,8 @@ test = [
 
 [project.urls]
 Homepage = "https://github.com/collective/workflow-manager"
+Documentation = "https://collective.github.io/workflow-manager/"
+Changelog = "https://github.com/collective/workflow-manager/blob/main/packages/collective-workflowmanager/CHANGELOG.md"
 PyPI = "https://pypi.org/project/collective.workflowmanager"
 Source = "https://github.com/collective/workflow-manager"
 Tracker = "https://github.com/collective/workflow-manager/issues"
@@ -69,8 +77,16 @@ build-backend = "hatchling.build"
 strict-naming = true
 
 [tool.hatch.build.targets.sdist]
-exclude = [
-  "/.github",
+# An explicit list: hatchling reads this folder's .gitignore, not the global
+# one, so anything else in the folder would end up in the sdist.
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/CHANGELOG.md",
+  "/CONTRIBUTORS.md",
+  "/LICENSE.md",
+  "/LICENSE.GPL",
 ]
 
 [tool.hatch.build.targets.wheel]

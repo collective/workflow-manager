@@ -1,22 +1,30 @@
 {
   "name": "@plone-collective/workflow-manager-core",
   "version": "1.0.0-alpha.0",
-  "description": "Host-neutral types, constants, graph helpers and reducers of the Workflow Manager, shared by the Volto and Aurora frontends",
-  "license": "MIT",
+  "description": "Types, constants, graph helpers and reducers shared by the Volto and Aurora add-ons of Workflow Manager",
   "keywords": [
     "plone",
     "workflow",
     "volto",
     "aurora",
-    "react"
+    "react",
+    "typescript"
   ],
-  "author": "Plone Foundation <collective@plone.org>",
-  "homepage": "https://github.com/collective/workflow-manager#readme",
+  "homepage": "https://collective.github.io/workflow-manager/",
+  "bugs": {
+    "url": "https://github.com/collective/workflow-manager/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/collective/workflow-manager.git",
     "directory": "packages/workflow-manager-core"
   },
+  "license": "MIT",
+  "author": "Plone Foundation <collective@plone.org>",
+  "contributors": [
+    "Manas Kenge",
+    "Érico Andrei <ericof@plone.org>"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -67,16 +75,13 @@
       "types": "./dist/types/workflow.d.ts",
       "default": "./dist/types/workflow.js"
     },
-    "./package.json": "./package.json",
-    "./helpers/state": {
-      "types": "./dist/helpers/state.d.ts",
-      "default": "./dist/helpers/state.js"
-    }
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",

@@ -1,26 +1,30 @@
 {
   "name": "@plone-collective/volto-workflow-manager",
   "version": "1.0.0-alpha.0",
-  "description": "Visual workflow editor for Plone, for the Volto frontend",
-  "main": "src/index.ts",
-  "license": "MIT",
+  "description": "Visual workflow editor for Plone: a control panel for the Volto frontend",
   "keywords": [
     "volto-addon",
     "volto",
     "plone",
-    "react"
+    "react",
+    "workflow"
   ],
-  "author": "Plone Foundation <collective@plone.org>",
-  "contributors": [
-    "Manas Kenge",
-    "Érico Andrei <ericof@plone.org>"
-  ],
-  "homepage": "https://github.com/collective/workflow-manager#readme",
+  "homepage": "https://collective.github.io/workflow-manager/",
+  "bugs": {
+    "url": "https://github.com/collective/workflow-manager/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/collective/workflow-manager.git",
     "directory": "packages/volto-workflow-manager"
   },
+  "license": "MIT",
+  "author": "Plone Foundation <collective@plone.org>",
+  "contributors": [
+    "Manas Kenge",
+    "Érico Andrei <ericof@plone.org>"
+  ],
+  "main": "src/index.ts",
   "publishConfig": {
     "access": "public"
   },
@@ -66,5 +70,15 @@
     "release-it": "^19.0.5",
     "typescript": "^5.7.3",
     "vitest": "^3.1.2"
-  }
+  },
+  "files": [
+    "src",
+    "locales",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
 }

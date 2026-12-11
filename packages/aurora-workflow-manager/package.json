@@ -1,27 +1,31 @@
 {
   "name": "@plone-collective/aurora-workflow-manager",
   "version": "1.0.0-alpha.0",
-  "description": "Visual workflow editor for Plone, for the Plone Aurora frontend",
-  "license": "MIT",
-  "type": "module",
-  "main": "index.ts",
+  "description": "Visual workflow editor for Plone: a control panel for the Plone Aurora frontend",
   "keywords": [
     "aurora",
+    "aurora-addon",
     "plone",
-    "workflow",
-    "react"
+    "react",
+    "workflow"
   ],
-  "author": "Plone Foundation <collective@plone.org>",
-  "contributors": [
-    "Manas Kenge",
-    "Érico Andrei <ericof@plone.org>"
-  ],
-  "homepage": "https://github.com/collective/workflow-manager#readme",
+  "homepage": "https://collective.github.io/workflow-manager/",
+  "bugs": {
+    "url": "https://github.com/collective/workflow-manager/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/collective/workflow-manager.git",
     "directory": "packages/aurora-workflow-manager"
   },
+  "license": "MIT",
+  "author": "Plone Foundation <collective@plone.org>",
+  "contributors": [
+    "Manas Kenge",
+    "Érico Andrei <ericof@plone.org>"
+  ],
+  "type": "module",
+  "main": "index.ts",
   "publishConfig": {
     "access": "public"
   },
@@ -31,15 +35,21 @@
     "client",
     "components",
     "config",
+    "helpers",
     "icons",
     "locales",
     "routes",
     "styles",
+    "types",
     "!**/*.test.ts",
     "!**/*.test.tsx",
     "!**/*.stories.tsx",
+    "!**/storyStub.ts",
+    "!**/storyFetch.ts",
+    "!components/fixtures.ts",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "scripts": {
     "test": "vitest",
@@ -65,7 +75,7 @@
     "tailwindcss": "^4.0.0",
     "@plone/layout": ">=1.0.0-alpha.27",
     "@plone/react-router": ">=2.0.0-alpha.11",
-    "jotai": "^2.12.3"
+    "jotai": "^2.12.5"
   },
   "peerDependenciesMeta": {
     "tailwindcss": {
@@ -98,6 +108,6 @@
     "vitest": "4.1.0",
     "@plone/layout": "catalog:",
     "@plone/react-router": "catalog:",
-    "jotai": "catalog:"
+    "jotai": "^2.12.5"
   }
 }

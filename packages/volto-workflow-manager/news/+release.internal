@@ -1,0 +1,1 @@
+Publish only the source, the translations, the README, the changelog and the license, which the package now ships: the published package carried the build's message files and the development configuration. Add the workflow keyword, and link the documentation and the issue tracker. @ericof

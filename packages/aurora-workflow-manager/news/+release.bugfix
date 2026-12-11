@@ -1,0 +1,1 @@
+Publish the `helpers` and `types` folders: the published package left them out, so its components could not import `helpers/notify`. Pin `jotai` to a version range: `catalog:` has no entry for it, so the package could not be packed. @ericof
