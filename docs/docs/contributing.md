@@ -4,25 +4,30 @@ myst:
     "description": "Set up the Workflow Manager repository, run its tests, and build this documentation."
     "property=og:description": "Set up the Workflow Manager repository, run its tests, and build this documentation."
     "property=og:title": "Contributing"
-    "keywords": "Plone, Volto, collective.workflowmanager, volto-workflow-manager, contributing, development, tests"
+    "keywords": "Plone, Volto, Aurora, collective.workflowmanager, volto-workflow-manager, aurora-workflow-manager, contributing, development, tests"
 ---
 
 (contributing)=
 
 # Contributing
 
-The repository holds both packages, the projects that develop them, and this documentation.
+The repository holds the four packages, the projects that develop them, and this documentation.
 
 | Path | Holds |
 |---|---|
 | `packages/collective-workflowmanager/` | `collective.workflowmanager`, published to PyPI |
 | `packages/volto-workflow-manager/` | `@plone-collective/volto-workflow-manager`, published to npm |
+| `packages/aurora-workflow-manager/` | `@plone-collective/aurora-workflow-manager`, published to npm |
+| `packages/workflow-manager-core/` | `@plone-collective/workflow-manager-core`, published to npm |
 | `backend/` | `demo`, the Plone project to develop and try `collective.workflowmanager` |
 | `volto/` | The Volto project to develop and try `@plone-collective/volto-workflow-manager` |
+| `aurora/` | The Plone Aurora app to develop and try `@plone-collective/aurora-workflow-manager` |
 | `docs/` | This documentation |
 
 `repository.toml` describes this layout for [repoplone](https://pypi.org/project/RepoPlone/).
-`backend` and `volto` are its components, and each package names the component it belongs to.
+`backend`, `volto`, and `aurora` are its components.
+Each package names the components it belongs to.
+The core package belongs to both `volto` and `aurora`.
 
 Report problems and propose changes on [GitHub](https://github.com/collective/workflow-manager).
 
@@ -32,13 +37,15 @@ Report problems and propose changes on [GitHub](https://github.com/collective/wo
 
 You need [uv](https://docs.astral.sh/uv/), Node.js 22 or 24, and [pnpm](https://pnpm.io/).
 
-Install both packages from the repository root.
+Install everything from the repository root.
 
 ```shell
 make install
 ```
 
-The installation of the backend also creates the Plone site `volto`, with the example content of the demo project.
+The installation of the backend also creates two Plone sites with the example content of the demo project.
+The site `volto` serves the Volto frontend.
+The site `aurora` serves Plone Aurora, with the `demo:aurora` profile.
 The virtual environment is in `.venv`, at the repository root.
 
 (contributing-run-label)=
@@ -55,6 +62,12 @@ In a second terminal, start the Volto frontend at `http://localhost:3000`.
 
 ```shell
 make volto-start
+```
+
+Or start the Plone Aurora frontend at `http://localhost:3100`.
+
+```shell
+make aurora-start
 ```
 
 Log in as `admin`, with the password `admin`.
@@ -74,10 +87,11 @@ Or run one of them.
 ```shell
 make backend-test
 make volto-test
+make aurora-test
 ```
 
 `make backend-test` runs the tests of `collective.workflowmanager` and those of the demo project.
-`make volto-test` runs the unit tests of the Volto add-on with Vitest.
+`make volto-test` and `make aurora-test` run the unit tests of each frontend add-on with Vitest.
 
 The acceptance tests use [Playwright](https://playwright.dev/).
 They live in `volto/acceptance/tests`.
@@ -106,6 +120,18 @@ make acceptance-volto-test
 
 To run the tests headless, as continuous integration does, run `make -C volto ci-acceptance-test`.
 
+The acceptance tests of the Plone Aurora add-on live in `aurora/acceptance/tests`.
+Run them with the targets of the `aurora` folder, against the same acceptance backend.
+
+```shell
+make -C aurora install-acceptance
+make -C aurora acceptance-frontend-dev-start
+make -C aurora acceptance-test
+```
+
+Run the last two commands in separate terminals.
+`make -C aurora ci-acceptance-test` runs them headless.
+
 (contributing-lint-label)=
 
 ## Format and lint
@@ -115,7 +141,7 @@ make format
 make lint
 ```
 
-`make lint` also checks the types of the Volto add-on with TypeScript.
+`make lint` also checks the types of both frontend add-ons with TypeScript.
 
 (contributing-docs-label)=
 
@@ -149,6 +175,8 @@ Every change carries a news fragment, in the folder of the part it changes.
 | The repository | `news/` |
 | `collective.workflowmanager` | `packages/collective-workflowmanager/news/` |
 | `@plone-collective/volto-workflow-manager` | `packages/volto-workflow-manager/news/` |
+| `@plone-collective/aurora-workflow-manager` | `packages/aurora-workflow-manager/news/` |
+| `@plone-collective/workflow-manager-core` | `packages/workflow-manager-core/news/` |
 
 Name a fragment after its issue, as `42.bugfix`, or with a short slug, as `+layout.feature`.
 Its type is one of `breaking`, `feature`, `bugfix`, `internal`, or `documentation`.
@@ -161,12 +189,13 @@ A pull request without a news fragment fails the changelog check, unless it has 
 
 ## Releases
 
-Both packages are released together, with one version.
+All four packages are released together, with one version.
 `repoplone release` bumps the versions, builds the changelogs, tags the release, and creates it on GitHub.
 It uploads nothing itself.
 Publishing the GitHub release starts the `Release` workflow, `.github/workflows/release.yml`.
 
-That workflow publishes `collective.workflowmanager` to PyPI and `@plone-collective/volto-workflow-manager` to npm.
+That workflow publishes `collective.workflowmanager` to PyPI and the three Node packages to npm.
+It publishes `@plone-collective/workflow-manager-core` first, because both frontend add-ons depend on it.
 A pre-release goes to the npm dist-tag named after it, as `alpha` for `1.0.0-alpha.1`, and a final release to `latest`.
 
 Both registries use trusted publishing.
@@ -189,4 +218,5 @@ It skips the versions already on a registry.
 ## Documentation site
 
 The `GitHub Pages` workflow, `.github/workflows/pages.yml`, publishes this documentation on every push to `main` that changes it.
-It publishes the Storybook of the Volto add-on with it, under `/storybook/`.
+It publishes the Storybook of each frontend add-on with it.
+The Volto add-on's is under `/storybook/`, and the Plone Aurora add-on's under `/storybook-aurora/`.

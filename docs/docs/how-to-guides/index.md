@@ -4,7 +4,7 @@ myst:
     "description": "How-to guides to install and use Workflow Manager."
     "property=og:description": "How-to guides to install and use Workflow Manager."
     "property=og:title": "How-to guides"
-    "keywords": "Plone, Volto, Workflow Manager, how-to, guides"
+    "keywords": "Plone, Volto, Aurora, Workflow Manager, how-to, guides"
 ---
 
 # How-to guides

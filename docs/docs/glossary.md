@@ -20,9 +20,19 @@ Plone
 Volto
     [Volto](https://github.com/plone/volto) is the React frontend of Plone.
 
+Plone Aurora
+Aurora
+    [Plone Aurora](https://github.com/plone/aurora) is the next React frontend of Plone, built on React Router.
+    Its administration interface is the {term}`CMSUI`.
+
+CMSUI
+    The CMSUI is the administration interface of Plone Aurora.
+    It holds the toolbar, the sidebar, and the control panels.
+
 add-on
     An add-on extends Plone.
-    A backend add-on is a Python package, and a Volto add-on is a JavaScript package.
+    A backend add-on is a Python package.
+    A Volto or Plone Aurora add-on is a JavaScript package.
 
 workflow
     A workflow is the set of states that a content item can be in, and the transitions between them.
