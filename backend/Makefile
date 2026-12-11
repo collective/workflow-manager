@@ -212,7 +212,3 @@ acceptance-backend-start: ## Start backend acceptance server
 .PHONY: acceptance-image-build
 acceptance-image-build:  ## Build Docker Images
 	@docker build $(REPOSITORY_FOLDER) -t $(IMAGE_NAME_PREFIX)-acceptance:$(IMAGE_TAG) -f Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
-
-## Add bobtemplates features (check bobtemplates.plone's documentation to get the list of available features)
-add: $(VENV_FOLDER)
-	@uvx plonecli add $(filter-out $@,$(MAKECMDGOALS))

@@ -156,7 +156,6 @@ preview = true
 [tool.check-manifest]
 ignore = [
     ".editorconfig",
-    ".flake8",
     "mx.ini",
 ]
 
