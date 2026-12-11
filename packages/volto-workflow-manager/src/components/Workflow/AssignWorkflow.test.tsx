@@ -66,7 +66,9 @@ async function assignPage() {
   fireEvent.click(screen.getByRole('button', { name: 'Assign' }));
 }
 
-describe('AssignWorkflow and the security update', () => {
+// Each test opens a React Spectrum dialog and picker, which takes about five
+// seconds on CI, the default timeout of Vitest.
+describe('AssignWorkflow and the security update', { timeout: 15000 }, () => {
   beforeEach(() => {
     dispatch.mockReset();
     dispatch.mockResolvedValue(undefined);
