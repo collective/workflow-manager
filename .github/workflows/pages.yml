@@ -130,19 +130,20 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
-  deploy:
-    name: Deploy to GitHub Pages
+  # The upload and the deployment are separate jobs, as in GitHub's own Pages
+  # workflows. actions/deploy-pages looks the `github-pages` artifact up among
+  # all the artifacts of the run, and fails when it finds none or more than
+  # one. In the same job, a lookup right after the upload can miss the new
+  # artifact, and re-running the failed job would upload a second one. With
+  # two jobs, "Re-run failed jobs" runs the deployment alone, against the one
+  # artifact the upload job made.
+  upload:
+    name: Assemble the site
     runs-on: ubuntu-latest
     needs:
       - docs
       - storybook
       - storybook-aurora
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -163,5 +164,17 @@ jobs:
         with:
           path: site/
 
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs:
+      - upload
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
