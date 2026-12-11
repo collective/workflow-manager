@@ -152,7 +152,7 @@ This documentation is written in {term}`MyST`, and structured following [Diátax
 Preview it while you edit.
 
 ```shell
-make docs-live
+make docs-livehtml
 ```
 
 Before proposing a change, build it and run the checks.
@@ -163,6 +163,15 @@ make html
 make linkcheckbroken
 make vale
 ```
+
+The screenshots in {file}`docs/docs/_static/screenshots` come from a script.
+To capture them again, start the backend and both frontends, then run the following command from the repository root.
+
+```shell
+make docs-screenshots
+```
+
+It logs in as `admin`, opens the control panel in Volto and in Plone Aurora, and saves each image 740 pixels wide.
 
 (contributing-changelog-label)=
 
