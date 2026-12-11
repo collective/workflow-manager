@@ -7,6 +7,7 @@ on:
       - "devops/**"
       - "packages/**"
       - "volto/**"
+      - "aurora/**"
       - ".github/workflows/*.yml"
       - "*.md"
       - "*.toml"
@@ -59,6 +60,24 @@ jobs:
       contents: write
       packages: write
 
+  aurora:
+    uses: ./.github/workflows/frontend.yml
+    needs:
+        - config
+    with:
+        name: Aurora
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: aurora
+        node-version: ${{ needs.config.outputs.node-version }}
+        build-args: |
+          AURORA_VERSION=${{ needs.config.outputs.aurora-version }}
+        working-directory: aurora
+    if: ${{ needs.config.outputs.aurora == 'true' }}
+    permissions:
+      contents: write
+      packages: write
+
   acceptance:
     name: "Acceptance"
     uses: ./.github/workflows/acceptance.yml
@@ -69,6 +88,16 @@ jobs:
         python-version: ${{ needs.config.outputs.python-version }}
     if: ${{ needs.config.outputs.backend == 'true' || needs.config.outputs.volto == 'true' }}
 
+  aurora-acceptance:
+    name: "Aurora acceptance"
+    uses: ./.github/workflows/acceptance-aurora.yml
+    needs:
+        - config
+    with:
+        node-version: ${{ needs.config.outputs.node-version }}
+        python-version: ${{ needs.config.outputs.python-version }}
+    if: ${{ needs.config.outputs.backend == 'true' || needs.config.outputs.aurora == 'true' }}
+
   report:
     name: "Final report"
     if: ${{ always() }}
@@ -77,7 +106,9 @@ jobs:
       - config
       - backend
       - volto
+      - aurora
       - acceptance
+      - aurora-acceptance
       - docs
     steps:
       - name: Write report
@@ -88,5 +119,7 @@ jobs:
           echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora-acceptance | ${{ needs.aurora-acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY

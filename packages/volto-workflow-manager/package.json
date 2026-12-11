@@ -36,6 +36,7 @@
   },
   "addons": [],
   "dependencies": {
+    "@plone-collective/workflow-manager-core": "workspace:*",
     "@adobe/react-spectrum": "^3.42.0",
     "@xyflow/react": "^12.6.4"
   },

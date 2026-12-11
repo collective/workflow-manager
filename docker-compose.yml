@@ -1,5 +1,6 @@
 ---
-# The local stack: the backend, with the site `volto`, and the Volto frontend.
+# The local stack: the backend, with the sites `volto` and `aurora`, and the Volto frontend,
+# and the Aurora frontend behind its profile (`--profile aurora`).
 # Hostname: STACK_VOLTO_HOSTNAME (workflow-manager.localhost).
 #
 # Log in as admin, password admin, and open the control panel "Workflow
@@ -60,6 +61,27 @@ services:
       - traefik.http.routers.rt-volto.entrypoints=http
       - traefik.http.routers.rt-volto.service=svc-volto
       - traefik.http.routers.rt-volto.middlewares=gzip
+
+  aurora:
+    profiles: ["aurora"]
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/workflow-manager}-aurora:${STACK_VERSION:-latest}
+    build:
+      context: .
+      dockerfile: aurora/Dockerfile
+      args:
+        - AURORA_VERSION=${AURORA_VERSION}
+    environment:
+      PLONE_API_PATH: http://backend:8080/aurora
+    depends_on:
+      - backend
+    labels:
+      - traefik.enable=true
+      - traefik.constraint-label=public
+      - traefik.http.services.svc-aurora.loadbalancer.server.port=3000
+      - traefik.http.routers.rt-aurora.rule=Host(`${STACK_AURORA_HOSTNAME:-aurora.workflow-manager.localhost}`)
+      - traefik.http.routers.rt-aurora.entrypoints=http
+      - traefik.http.routers.rt-aurora.service=svc-aurora
+      - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
     image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/workflow-manager}-backend:${STACK_VERSION:-latest}

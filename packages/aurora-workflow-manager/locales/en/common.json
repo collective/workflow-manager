@@ -1,0 +1,236 @@
+{
+  "workflowManager": {
+    "controlpanel": {
+      "addWorkflow": "Add workflow",
+      "back": "Back",
+      "create": {
+        "add": "Add",
+        "cancel": "Cancel",
+        "cloneFrom": "Clone from",
+        "cloneFromHelp": "Select the workflow you'd like to use as the basis for the new workflow you're creating.",
+        "name": "Workflow Name",
+        "nameHelp": "An id will be generated from this title.",
+        "title": "Create new workflow"
+      },
+      "createError": "Error creating workflow.",
+      "creatingWorkflow": "Creating Workflow...",
+      "loadError": "Error loading workflows: {{error}}",
+      "loadingWorkflows": "Loading Workflows...",
+      "selectWorkflow": "Please select your workflow",
+      "table": {
+        "actions": "Actions",
+        "actionsFor": "Actions for {{title}}",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "deleteError": "Failed to delete workflow.",
+        "deleteSuccess": "Workflow deleted successfully.",
+        "deleteText": "Are you sure you want to delete the workflow \"{{title}}\"? This action cannot be undone.",
+        "deleteTitle": "Confirm Deletion",
+        "description": "Description",
+        "edit": "Edit",
+        "label": "Workflow table",
+        "newName": "New workflow name",
+        "noDescription": "No description available",
+        "rename": "Rename",
+        "renameError": "Failed to rename workflow.",
+        "renameSuccess": "Workflow renamed successfully.",
+        "renameText": "Enter a new name for workflow \"{{title}}\"",
+        "renameTitle": "Rename Workflow",
+        "title": "Title"
+      },
+      "title": "Workflow Manager",
+      "unauthorized": "You need the Manage portal permission to use the Workflow Manager."
+    },
+    "workflow": {
+      "assign": {
+        "assign": "Assign",
+        "assigning": "Assigning...",
+        "cancel": "Cancel",
+        "failed": "Assignment failed: {{message}}",
+        "label": "Select the content type you would like to assign this workflow to.",
+        "placeholder": "Select a content type...",
+        "success": "Workflow Assigned. The workflow has been assigned successfully.",
+        "title": "Assign Workflow",
+        "updateSecurity": "Also update the security of the existing content"
+      },
+      "header": {
+        "current": "You are currently working on the \"<strong>{{title}}</strong>\" workflow.",
+        "title": "Workflow Manager",
+        "unknown": "Unknown"
+      },
+      "sidebar": {
+        "label": "Workflow Manager Sidebar",
+        "states": "States",
+        "toggle": "Show or hide the sidebar",
+        "transitions": "Transitions",
+        "workflow": "Workflow"
+      },
+      "tab": {
+        "description": "Description",
+        "title": "Title"
+      },
+      "toolbar": {
+        "addState": "Add State",
+        "addTransition": "Add Transition",
+        "assign": "Assign",
+        "checking": "Checking...",
+        "running": "Running sanity check...",
+        "sanityCheck": "Sanity Check",
+        "validationErrors": "Errors were found. Click \"View Results\" for details.",
+        "validationFailed": "Validation failed: {{message}}",
+        "validationOk": "No errors found in the workflow."
+      },
+      "validation": {
+        "close": "Close",
+        "initialState": "Initial State Error:",
+        "initialStateText": "The workflow must have a valid initial state.",
+        "none": "No validation errors found.",
+        "stateErrors": "State Errors",
+        "title": "Validation Results",
+        "transitionErrors": "Transition Errors",
+        "viewErrors": "View Validation Errors",
+        "viewResults": "View Validation Results"
+      },
+      "view": {
+        "back": "Back",
+        "loadError": "Error loading workflow: {{error}}",
+        "loading": "Loading workflow...",
+        "save": "Save changes",
+        "saveError": "Failed to save changes.",
+        "saved": "Changes saved."
+      }
+    },
+    "states": {
+      "state": {
+        "chooseLabel": "Choose state",
+        "choose": "Choose a state...",
+        "deleteError": "The state could not be deleted: {{message}}",
+        "deleted": "State deleted.",
+        "heading": "Configure a State",
+        "loadError": "The states could not be loaded: {{message}}",
+        "loading": "Loading states...",
+        "tabs": {
+          "groupRoles": "Group Roles",
+          "permissionRoles": "Permission Roles",
+          "properties": "Properties",
+          "transitions": "Transitions"
+        }
+      },
+      "create": {
+        "cancel": "Cancel",
+        "clonePlaceholder": "Select a state to clone from...",
+        "cloneHelp": "Cloning will copy permissions, roles, and transitions from the selected state.",
+        "cloneLabel": "Clone from existing state (optional)",
+        "created": "State Created. The new state has been added successfully.",
+        "createError": "State Creation Failed: {{message}}",
+        "description": "This will add a new state to the workflow \"{{workflow}}\".",
+        "descriptionHelp": "Enter a brief description of this state...",
+        "descriptionLabel": "Description (optional)",
+        "nameHelp": "Enter state name...",
+        "nameLabel": "State Name",
+        "submit": "Add State",
+        "submitting": "Creating...",
+        "title": "Create new state",
+        "titleExists": "A state with this title already exists",
+        "titleRequired": "State title is required",
+        "titleTooShort": "State title must be at least 2 characters",
+        "unexpectedError": "An unexpected error occurred"
+      },
+      "properties": {
+        "cancel": "Cancel",
+        "delete": "Delete state",
+        "deleteConfirm": "Delete",
+        "deleteMessage": "Are you sure you want to delete '{{title}}' state? This action cannot be undone.",
+        "deleteTitle": "Delete State",
+        "description": "Description",
+        "initialState": "Initial State",
+        "initialStateHelp": "Should this state be the initial state of the workflow?",
+        "replacement": "Replacement state",
+        "replacementHelp": "Transitions that lead to this state are moved to the replacement.",
+        "replacementPlaceholder": "Choose a replacement state...",
+        "select": "Select a state to edit its properties.",
+        "title": "Title"
+      },
+      "transitions": {
+        "help": "Select the transitions that can be triggered from this state.",
+        "select": "Select a state to configure its transitions."
+      },
+      "permissionRoles": {
+        "cell": "{{role}} has permission {{permission}}",
+        "help": "Select the permissions that each role has in this state.",
+        "matrix": "Permission Roles Matrix",
+        "role": "Role",
+        "select": "Select a state to configure permission roles."
+      },
+      "groupRoles": {
+        "cell": "{{group}} has role {{role}}",
+        "help": "Select the local roles that are assigned to each group in this state.",
+        "matrix": "Group Roles Matrix",
+        "role": "Role",
+        "select": "Select a state to configure group roles."
+      }
+    },
+    "transitions": {
+      "choose": "Choose transition",
+      "choosePlaceholder": "Choose a transition...",
+      "configuration": "Transition Configuration",
+      "create": {
+        "cancel": "Cancel",
+        "clonePlaceholder": "Select a transition to clone from...",
+        "cloneHelp": "Cloning will copy the destination, guards, and other properties from the selected transition.",
+        "clone": "Clone from existing transition (optional)",
+        "created": "Transition Created",
+        "description": "This will add a new transition to the workflow \"{{workflow}}\".",
+        "descriptionHelp": "Enter a brief description of this transition...",
+        "descriptionLabel": "Description (optional)",
+        "destination": "Destination State",
+        "destinationPlaceholder": "Select a destination state...",
+        "name": "Transition Name",
+        "nameHelp": "Enter transition name...",
+        "submit": "Add Transition",
+        "submitting": "Creating...",
+        "title": "Create new transition",
+        "titleExists": "A transition with this title already exists",
+        "titleRequired": "Transition title is required",
+        "titleTooShort": "Transition title must be at least 2 characters",
+        "unexpected": "An unexpected error occurred."
+      },
+      "deleted": "Transition deleted.",
+      "fields": {
+        "autoTrigger": "Auto Trigger",
+        "cancel": "Cancel",
+        "delete": "Delete transition",
+        "deleteAction": "Delete",
+        "deleteConfirm": "Are you sure you want to delete '{{title}}' transition? This action cannot be undone.",
+        "deleteTitle": "Delete transition",
+        "description": "Description",
+        "destination": "Destination State",
+        "empty": "Select a transition to edit its properties.",
+        "title": "Title"
+      },
+      "guards": {
+        "empty": "Select a transition to configure its guards.",
+        "groups": "Groups",
+        "intro": "Guards restrict this transition to being run by only certain people or under certain conditions.",
+        "permissions": "Permissions",
+        "roles": "Roles"
+      },
+      "heading": "Configure a Transition",
+      "loadError": "The transitions could not be loaded.",
+      "loading": "Loading transitions...",
+      "sourceStates": {
+        "empty": "Select a transition to configure its source states.",
+        "intro": "Select the states from which this transition can be triggered."
+      },
+      "tabs": {
+        "guards": "Guard Configuration",
+        "properties": "Properties",
+        "sourceStates": "Source States"
+      }
+    },
+    "graph": {
+      "loading": "Loading workflow..."
+    },
+    "common": {}
+  }
+}

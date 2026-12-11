@@ -24,6 +24,12 @@ type = "node-volto"
 path = "volto"
 changelog_package = "@plone-collective/volto-workflow-manager"
 
+[[component]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plone-collective/aurora-workflow-manager"
+
 [[package]]
 type = "python-plone"
 name = "collective.workflowmanager"
@@ -45,6 +51,32 @@ code_path = "src"
 changelog = "packages/volto-workflow-manager/CHANGELOG.md"
 towncrier.settings = "packages/volto-workflow-manager/towncrier.toml"
 components = ["volto"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plone-collective/aurora-workflow-manager"
+path = "packages/aurora-workflow-manager"
+code_path = "."
+changelog = "packages/aurora-workflow-manager/CHANGELOG.md"
+towncrier.settings = "packages/aurora-workflow-manager/towncrier.toml"
+components = ["aurora"]
+
+[package.publishing]
+# Use trusted publishing for this package
+mode = "trusted"
+
+[[package]]
+type = "node"
+name = "@plone-collective/workflow-manager-core"
+path = "packages/workflow-manager-core"
+code_path = "src"
+changelog = "packages/workflow-manager-core/CHANGELOG.md"
+towncrier.settings = "packages/workflow-manager-core/towncrier.toml"
+components = ["volto", "aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package

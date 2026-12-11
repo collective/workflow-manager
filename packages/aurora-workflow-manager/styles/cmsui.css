@@ -1,0 +1,9 @@
+/*
+ * Styles of the Workflow Manager control panel in the CMSUI of Plone Aurora.
+ *
+ * The components lay out with Tailwind utility classes. Plone Aurora's
+ * registry tells Tailwind to scan an add-on's code only when the add-on ships
+ * this stylesheet (and depends on tailwindcss): without it, none of the
+ * add-on's utilities are generated, and the graph editor renders with no
+ * height.
+ */

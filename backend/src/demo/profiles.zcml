@@ -21,4 +21,15 @@
       post_handler=".setuphandlers.initial.create_volto_content"
       />
 
+  <!-- plone.volto:aurora points the personal tools, such as Site Setup, to
+       the URLs of Plone Aurora. -->
+  <genericsetup:registerProfile
+      name="aurora"
+      title="Workflow Manager Demo: Aurora example content"
+      description="Configure the site for Plone Aurora and import the example content and users."
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/aurora"
+      post_handler=".setuphandlers.initial.create_aurora_content"
+      />
+
 </configure>

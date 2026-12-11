@@ -56,6 +56,21 @@ sites = (
             "portal_timezone": "UTC",
         },
     ),
+    (
+        # The Plone Aurora frontend, in packages/aurora-workflow-manager
+        "aurora",
+        {
+            "title": "Workflow Manager (Aurora)",
+            "distribution_name": "volto",
+            "extension_ids": (
+                "profile-demo:default",
+                "profile-demo:aurora",
+            ),
+            "setup_content": False,
+            "default_language": "en",
+            "portal_timezone": "UTC",
+        },
+    ),
 )
 
 if DELETE_EXISTING:

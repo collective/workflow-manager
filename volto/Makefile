@@ -79,8 +79,13 @@ core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 core/packages/components/dist: $(shell find core/packages/components/src -type f)
 	pnpm --filter @plone/components build
 
+# The shared core of the Workflow Manager frontends is built, so that Volto's
+# webpack and Storybook don't have to compile its TypeScript.
+../packages/workflow-manager-core/dist: $(shell find ../packages/workflow-manager-core/src -type f)
+	pnpm --filter @plone-collective/workflow-manager-core build
+
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+build-deps: core/packages/registry/dist core/packages/components/dist ../packages/workflow-manager-core/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Sync i18n
@@ -120,6 +125,7 @@ ci-test: ## Run unit tests in CI
 	# Unit Tests need the i18n to be built
 	VOLTOCONFIG=$(CURDIR)/volto.config.js pnpm --filter @plone/volto i18n
 	CI=1 pnpm run test
+	CI=1 pnpm run test:core
 
 .PHONY: backend-docker-start
 backend-docker-start:	## Starts a Docker-based backend for development
