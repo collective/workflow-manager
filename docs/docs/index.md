@@ -20,7 +20,46 @@ Site administrators can use it to do the following:
 -   Assign the workflow to a content type.
 -   Check the workflow for problems, such as states that no transition reaches.
 
-Workflow Manager has four packages, released together:
+(index-frontend-label)=
+
+## Choose your frontend
+
+A Plone site runs one frontend: Volto or Plone Aurora.
+Workflow Manager has a control panel for each.
+Install the backend add-on, then the add-on of the frontend your site runs.
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} Volto
+:link: install-volto-label
+:link-type: ref
+:img-top: /_static/screenshots/volto-editor.png
+:img-alt: The workflow editor in Volto, with the graph of a workflow and its tabs in the sidebar.
+
+For sites on {term}`Volto` 19.
+```
+
+```{grid-item-card} Plone Aurora
+:link: install-aurora-label
+:link-type: ref
+:img-top: /_static/screenshots/aurora-editor.png
+:img-alt: The workflow editor in Plone Aurora, with the graph of a workflow and its tabs in the sidebar of the CMSUI.
+
+For sites on {term}`Plone Aurora` 1.0, in alpha.
+```
+````
+
+The Storybook of each frontend add-on shows its components:
+
+-   [Volto add-on Storybook](https://collective.github.io/workflow-manager/storybook/)
+-   [Plone Aurora add-on Storybook](https://collective.github.io/workflow-manager/storybook-aurora/)
+
+(index-packages-label)=
+
+## Packages
+
+Workflow Manager has four packages, released together.
 
 | Package | What it is | License |
 |---|---|---|
@@ -29,33 +68,48 @@ Workflow Manager has four packages, released together:
 | `@plone-collective/aurora-workflow-manager` | The Plone Aurora add-on, with the control panel | MIT |
 | `@plone-collective/workflow-manager-core` | The code both frontend add-ons share | MIT |
 
-A site needs the backend add-on and one of the two frontend add-ons.
 The core package comes with either frontend add-on.
 You do not install it yourself.
 
-It supports Plone 6.1 and 6.2 on Python 3.11 to 3.14, Volto 19, and Plone Aurora 1.0, in alpha.
+The backend add-on supports Plone 6.1 and 6.2 on Python 3.11 to 3.14.
 
-The Storybook of each frontend add-on shows its components:
+(index-docs-label)=
 
--   [Volto add-on Storybook](https://collective.github.io/workflow-manager/storybook/)
--   [Plone Aurora add-on Storybook](https://collective.github.io/workflow-manager/storybook-aurora/)
+## Documentation
+
+````{grid} 1 1 3 3
+:gutter: 3
+
+```{grid-item-card} How-to guides
+:link: how-to-guides/index
+:link-type: doc
+
+Install Workflow Manager, then create and edit a workflow.
+```
+
+```{grid-item-card} Reference
+:link: reference/index
+:link-type: doc
+
+The REST API services of the backend add-on.
+```
+
+```{grid-item-card} Contributing
+:link: contributing
+:link-type: doc
+
+Set up the repository, run the tests, and build this documentation.
+```
+````
 
 Workflow Manager was created by [Manas Kenge](https://github.com/Manas-Kenge).
 It is maintained by the Plone Community, in the [collective](https://github.com/collective) organization.
 
 ```{toctree}
-:caption: How-to guides
 :maxdepth: 2
 :hidden: true
 
 how-to-guides/index
-```
-
-```{toctree}
-:caption: Reference
-:maxdepth: 2
-:hidden: true
-
 reference/index
 ```
 

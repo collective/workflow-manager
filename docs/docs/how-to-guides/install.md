@@ -10,8 +10,29 @@ myst:
 # Install Workflow Manager
 
 This guide shows you how to install Workflow Manager in a Plone project.
-Install the backend add-on, then the add-on of your frontend: Volto or Plone Aurora.
+Install the backend add-on, then the add-on of your frontend.
 The frontend add-on calls the REST API services of the backend add-on.
+
+A site runs either Volto or Plone Aurora.
+Install only the add-on of the frontend your site runs.
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} My site runs Volto
+:link: install-volto-label
+:link-type: ref
+
+Install `@plone-collective/volto-workflow-manager`.
+```
+
+```{grid-item-card} My site runs Plone Aurora
+:link: install-aurora-label
+:link-type: ref
+
+Install `@plone-collective/aurora-workflow-manager`.
+```
+````
 
 (install-backend-label)=
 
@@ -48,7 +69,7 @@ To activate it with your site policy instead, add its profile to the dependencie
 </dependencies>
 ```
 
-(install-frontend-label)=
+(install-volto-label)=
 
 ## Install the Volto add-on
 
@@ -74,6 +95,10 @@ make install
 
 Restart Volto.
 {menuselection}`Site Setup --> Workflow Manager` now opens the control panel.
+
+```{image} /_static/screenshots/volto-control-panel.png
+:alt: The Workflow Manager control panel in Volto, with the list of the workflows of the site.
+```
 
 (install-aurora-label)=
 
@@ -118,3 +143,7 @@ make install
 
 Restart Plone Aurora.
 {menuselection}`Site Setup --> Workflow Manager` now opens the control panel, at {file}`/@@controlpanel/workflowmanager`.
+
+```{image} /_static/screenshots/aurora-control-panel.png
+:alt: The Workflow Manager control panel in Plone Aurora, with the list of the workflows of the site.
+```

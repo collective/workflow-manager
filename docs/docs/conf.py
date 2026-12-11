@@ -4,21 +4,10 @@
 
 # -- Path setup --------------------------------------------------------------
 
+from collective.workflowmanager import __version__
 from datetime import datetime
-from pathlib import Path
-
 from packaging.version import Version
 
-import re
-
-
-# The version comes from the Python package, read from its source rather than
-# imported, so building the documentation does not install Plone.
-_init = (
-    Path(__file__).parents[2]
-    / "packages/collective-workflowmanager/src/collective/workflowmanager/__init__.py"
-)
-__version__ = re.search(r'__version__ = "([^"]+)"', _init.read_text()).group(1)
 
 # If extensions (or modules to document with autodoc) are in another directory,
 # add these directories to sys.path here. If the directory is relative to the
@@ -35,7 +24,7 @@ author = "Plone Foundation"
 trademark_name = "collective"
 now = datetime.now()
 year = str(now.year)
-copyright = year
+copyright = year  # noQA:A001
 
 
 # The version info for the project you're documenting, acts as replacement for
@@ -106,7 +95,7 @@ linkcheck_ignore = [
     # Ignore file downloads
     r"^/_static/",
     # Ignore pages that require authentication
-    r"https://github.com/collective/workflow_manager/issues/new",  # requires auth
+    r"https://github.com/collective/workflow-manager/issues/new",  # requires auth
     # Ignore github.com pages with anchors
     r"https://github.com/.*#.*",
     # Ignore other specific anchors
@@ -166,7 +155,7 @@ html_theme_options = {
     "icon_links": [
         {
             "name": "GitHub",
-            "url": "https://github.com/collective/workflow_manager",
+            "url": "https://github.com/collective/workflow-manager",
             "icon": "fa-brands fa-square-github",
             "type": "fontawesome",
             "attributes": {
@@ -193,7 +182,7 @@ html_theme_options = {
     "navigation_with_keys": True,
     "path_to_docs": "docs/docs",
     "repository_branch": "main",
-    "repository_url": "https://github.com/collective/workflow_manager",
+    "repository_url": "https://github.com/collective/workflow-manager",
     "search_bar_text": "Search",
     "show_toc_level": 2,
     "use_edit_page_button": True,
@@ -203,7 +192,7 @@ html_theme_options = {
 # suggest edit link
 # remark:  is mandatory in "edit_page_url_template"
 # html_context = {
-#     "edit_page_url_template": "https://github.com/collective/workflow_manager/edit/main/docs/",
+#     "edit_page_url_template": "https://github.com/collective/workflow-manager/edit/main/docs/",
 # }
 
 # Announce that we have an opensearch plugin

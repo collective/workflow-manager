@@ -1,10 +1,29 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
-  "flake8.cwd": "${workspaceFolder}/backend",
-  "flake8.args": ["--config=pyproject.toml"],
+  "eslint.workingDirectories": [
+    "./packages/aurora-workflow-manager",
+    "./packages/workflow-manager-core",
+    "./packages/volto-workflow-manager"
+  ],
+  "stylelint.enable": true,
+  "css.validate": false,
+  "less.validate": false,
+  "scss.validate": false,
+  "[css][less][scss]": {
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.stylelint": "explicit"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
   "ruff.organizeImports": true,
+  "ruff.configuration": "${workspaceFolder}/backend/pyproject.toml",
   "python.terminal.activateEnvironment": true,
+  "python-envs.workspaceSearchPaths": [
+    ".venv"
+  ],
   "python.testing.pytestArgs": [
+    "packages/collective-workflowmanager/tests",
     "backend/tests"
   ],
   "python.testing.unittestEnabled": false,

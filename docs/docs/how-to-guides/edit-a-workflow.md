@@ -12,7 +12,7 @@ myst:
 This guide shows you how to create a workflow and assign it to a content type.
 You need the `Manage portal` permission.
 The steps are the same in Volto and in Plone Aurora.
-This guide notes where the two differ.
+Where the two differ, select the tab of your frontend.
 
 (edit-create-label)=
 
@@ -21,7 +21,9 @@ This guide notes where the two differ.
 Every new workflow starts as a copy of an existing one.
 
 1.  Open {menuselection}`Site Setup --> Workflow Manager`.
-2.  Select the {guilabel}`Add workflow` icon in the toolbar.
+2.  Select {guilabel}`Add workflow`.
+    In Volto, it is the plus icon in the toolbar.
+    In Plone Aurora, it is a button above the list.
 3.  Enter a name, and select the workflow to clone from.
 4.  Select {guilabel}`Add`.
 
@@ -33,6 +35,26 @@ Its id is the name in lowercase, with underscores in place of spaces.
 ## Add states and transitions
 
 The graph shows each {term}`state` as a node and each {term}`transition` as an arrow.
+
+`````{tab-set}
+:sync-group: frontend
+
+````{tab-item} Volto
+:sync: volto
+
+```{image} /_static/screenshots/volto-editor.png
+:alt: The workflow editor in Volto: the graph of the Simple Publication Workflow, with the Workflow, States, and Transitions tabs in the sidebar on the right.
+```
+````
+
+````{tab-item} Plone Aurora
+:sync: aurora
+
+```{image} /_static/screenshots/aurora-editor.png
+:alt: The workflow editor in Plone Aurora: the graph of the Simple Publication Workflow, with the Workflow, States, and Transitions tabs in the sidebar of the CMSUI.
+```
+````
+`````
 
 To add a state, select {guilabel}`Add State`, enter its name and description, and select {guilabel}`Add State` in the dialog.
 
@@ -48,12 +70,26 @@ Workflow Manager stores a new state or transition at once.
 1.  Select a state or a transition to open it in the sidebar.
 2.  Change its title and description, its permissions and roles, or, for a transition, its {term}`guard`.
 3.  Select {guilabel}`Save changes`.
-    In Volto, it is an icon in the toolbar.
-    In Plone Aurora, it is a button above the graph.
 
-In Plone Aurora, the tabs open in the sidebar of the {term}`CMSUI`, to the right of the graph.
+````{tab-set}
+:sync-group: frontend
+
+```{tab-item} Volto
+:sync: volto
+
+{guilabel}`Save changes` is an icon in the toolbar on the left.
+The tabs open in a sidebar to the right of the graph.
+```
+
+```{tab-item} Plone Aurora
+:sync: aurora
+
+{guilabel}`Save changes` is a button above the graph.
+The tabs open in the sidebar of the {term}`CMSUI`, to the right of the graph.
 To show or hide that sidebar, select the {guilabel}`Show or hide the sidebar` icon in the toolbar of the CMSUI.
 Your changes stay in the tabs while the sidebar is hidden.
+```
+````
 
 (edit-check-label)=
 

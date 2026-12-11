@@ -195,13 +195,17 @@ docs-install:  ## Install documentation dependencies
 docs-build:  ## Build documentation
 	$(MAKE) -C "./docs/" html
 
-.PHONY: docs-live
-docs-live:  ## Rebuild documentation on changes, with live-reload in the browser
+.PHONY: docs-livehtml
+docs-livehtml:  ## Rebuild documentation on changes, with live-reload in the browser
 	$(MAKE) -C "./docs/" livehtml
 
 .PHONY: docs-vale
 docs-vale:  ## Check documentation with Vale
 	$(MAKE) -C "./docs/" vale
+
+.PHONY: docs-screenshots
+docs-screenshots:  ## Capture the documentation screenshots; needs the backend, Volto and Aurora running
+	uv run --script docs/scripts/capture_screenshots.py
 
 .PHONY: storybook-start
 storybook-start:  ## Start Storybook

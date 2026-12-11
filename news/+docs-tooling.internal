@@ -1,0 +1,1 @@
+Rename the docs-live make target to docs-livehtml, add docs-screenshots to capture the documentation screenshots, and update the editor settings for the monorepo layout. @ericof
