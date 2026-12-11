@@ -1,1 +1,0 @@
-Add the Workflow Manager control panel for Plone Aurora, at `/@@controlpanel/workflowmanager`: the same editor as the Volto one, in Quanta components, with its tabs in the sidebar of the CMSUI. @ericof

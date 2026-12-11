@@ -1,1 +1,0 @@
-Give the AssignWorkflow tests a longer timeout, as they took about five seconds on CI and timed out at random. @ericof

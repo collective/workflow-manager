@@ -1,1 +1,0 @@
-Run the acceptance tests with Playwright: creating, renaming, deleting and assigning workflows, adding states and transitions, and the sanity check. Ported from the Cypress tests of @Manas-Kenge. @ericof

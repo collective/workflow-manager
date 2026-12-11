@@ -1,1 +1,0 @@
-Build the workflow graph with the framework-free helper `workflowToGraph`, and add unit tests for it, the action creators and the workflow reducer. `tsc` runs with the linters. @ericof

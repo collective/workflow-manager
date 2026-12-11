@@ -1,1 +1,0 @@
-Refuse to delete the initial state of a workflow, answering 400 with a message that asks for another initial state first. @ericof

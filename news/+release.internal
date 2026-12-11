@@ -1,1 +1,0 @@
-Publish the Storybook of the Aurora add-on to GitHub Pages, under `/storybook-aurora/`. Fix the changelog template of `collective.workflowmanager`, rename the news fragments numbered `<issue>.<n>.<type>` to `<issue>.<type>.<n>` so they link to their issue, and add the changelogs that a release copies to the `backend`, `volto` and `aurora` folders. @ericof

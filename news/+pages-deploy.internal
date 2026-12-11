@@ -1,1 +1,0 @@
-Deploy GitHub Pages in its own job, after the job that uploads the site, so the deployment finds its artifact and a failed deployment can be re-run. @ericof

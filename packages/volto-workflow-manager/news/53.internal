@@ -1,1 +1,0 @@
-Import the types, constants, graph helpers and reducers from `@plone-collective/workflow-manager-core`, which the Aurora add-on shares. @ericof

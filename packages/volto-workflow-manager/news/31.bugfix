@@ -1,1 +1,0 @@
-Stop overriding the site's language settings (`isMultilingual`, `supportedLanguages`, `defaultLanguage`), which broke multilingual sites. @kamleshyadav9929

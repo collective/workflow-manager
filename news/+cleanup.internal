@@ -1,1 +1,0 @@
-Remove the leftover files of the plonecli template: bobtemplate.cfg, .mrbob.ini, and .flake8, with the make add target that used them. @ericof

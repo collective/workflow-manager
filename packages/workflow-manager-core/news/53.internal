@@ -1,1 +1,0 @@
-Move the types, constants, graph helpers and reducers shared by the Volto and Aurora add-ons into `@plone-collective/workflow-manager-core`. @ericof

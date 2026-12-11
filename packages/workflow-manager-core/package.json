@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/workflow-manager-core",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "description": "Types, constants, graph helpers and reducers shared by the Volto and Aurora add-ons of Workflow Manager",
   "keywords": [
     "plone",
@@ -23,7 +23,7 @@
   "author": "Plone Foundation <collective@plone.org>",
   "contributors": [
     "Manas Kenge",
-    "Érico Andrei <ericof@plone.org>"
+    "\u00c9rico Andrei <ericof@plone.org>"
   ],
   "publishConfig": {
     "access": "public"

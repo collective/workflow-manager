@@ -1,1 +1,0 @@
-Redirect anonymous visitors of the Workflow Manager control panel to the login form, and show Unauthorized to users without the `Manage portal` permission. @ericof

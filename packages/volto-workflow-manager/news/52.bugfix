@@ -1,1 +1,0 @@
-Show the validation button in red when the workflow has errors: the `variant` was set on an `ActionButton`, which has none. @ericof

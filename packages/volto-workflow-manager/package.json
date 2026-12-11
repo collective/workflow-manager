@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/volto-workflow-manager",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-alpha.1",
   "description": "Visual workflow editor for Plone: a control panel for the Volto frontend",
   "keywords": [
     "volto-addon",
@@ -22,7 +22,7 @@
   "author": "Plone Foundation <collective@plone.org>",
   "contributors": [
     "Manas Kenge",
-    "Érico Andrei <ericof@plone.org>"
+    "\u00c9rico Andrei <ericof@plone.org>"
   ],
   "main": "src/index.ts",
   "publishConfig": {
