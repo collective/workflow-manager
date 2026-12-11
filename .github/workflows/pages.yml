@@ -1,9 +1,10 @@
 name: GitHub Pages
 
-# Publishes the documentation and the Storybook of the Volto add-on to
-# GitHub Pages: the documentation at the site root, the Storybook under
-# /storybook/. Both are built on every run, because a deployment replaces the
-# whole site. Pull requests check both builds in the CI workflow.
+# Publishes the documentation and the Storybooks of the two frontend add-ons
+# to GitHub Pages: the documentation at the site root, the Volto Storybook
+# under /storybook/, and the Aurora Storybook under /storybook-aurora/. All
+# are built on every run, because a deployment replaces the whole site. Pull
+# requests check the builds in the CI workflow.
 on:
   push:
     branches:
@@ -13,8 +14,11 @@ on:
       - "backend/pyproject.toml"
       - "backend/mx.ini"
       - "packages/volto-workflow-manager/**"
+      - "packages/aurora-workflow-manager/**"
+      - "packages/workflow-manager-core/**"
       - "packages/collective-workflowmanager/src/collective/workflowmanager/__init__.py"
       - "volto/**"
+      - "aurora/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -59,7 +63,7 @@ jobs:
           if-no-files-found: error
 
   storybook:
-    name: Build the Storybook
+    name: Build the Volto Storybook
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -92,12 +96,47 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  storybook-aurora:
+    name: Build the Aurora Storybook
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aurora
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: plone/meta/.github/actions/setup_uv@2.x
+        with:
+          working-directory: aurora
+
+      - name: Setup codebase
+        uses: plone/meta/.github/actions/setup_frontend@2.x
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          working-directory: aurora
+
+      # `make install` also builds the core package, which the add-on imports
+      # from its `dist`.
+      - name: Build Storybook
+        run: make storybook-build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-aurora
+          path: aurora/.storybook-build/
+          include-hidden-files: true
+          if-no-files-found: error
+
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
     needs:
       - docs
       - storybook
+      - storybook-aurora
     permissions:
       pages: write
       id-token: write
@@ -114,6 +153,11 @@ jobs:
         with:
           name: storybook
           path: site/storybook/
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: storybook-aurora
+          path: site/storybook-aurora/
 
       - uses: actions/upload-pages-artifact@v5
         with:
