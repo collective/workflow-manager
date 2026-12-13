@@ -7,24 +7,27 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/collective/workflow-manager"
 compose = ["docker-compose.yml"]
+description = "Visual, graph-based workflow editor for Plone, usable from the Volto and Aurora control panels."
+documentation_url = "https://collective.github.io/workflow-manager/"
+keywords = ["plone", "volto", "aurora", "aurora-addon", "workflow", "state-machine"]
 
 [repository.towncrier]
 section = "Project"
 settings = "towncrier.toml"
 
-[[component]]
+[[app]]
 name = "backend"
 type = "python-plone"
 path = "backend"
 changelog_package = "collective.workflowmanager"
 
-[[component]]
+[[app]]
 name = "volto"
 type = "node-volto"
 path = "volto"
 changelog_package = "@plone-collective/volto-workflow-manager"
 
-[[component]]
+[[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
@@ -37,7 +40,7 @@ path = "packages/collective-workflowmanager"
 code_path = "src/collective/workflowmanager"
 changelog = "packages/collective-workflowmanager/CHANGELOG.md"
 towncrier.settings = "packages/collective-workflowmanager/pyproject.toml"
-components = ["backend"]
+apps = ["backend"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -50,11 +53,19 @@ path = "packages/volto-workflow-manager"
 code_path = "src"
 changelog = "packages/volto-workflow-manager/CHANGELOG.md"
 towncrier.settings = "packages/volto-workflow-manager/towncrier.toml"
-components = ["volto"]
+apps = ["volto"]
 
 [package.publishing]
 # Use trusted publishing for this package
 mode = "trusted"
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/workflow-manager/main/docs/docs/_static/screenshots/volto-editor.png"
+caption = "Editing a workflow as a graph in the Volto control panel"
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/workflow-manager/main/docs/docs/_static/screenshots/volto-control-panel.png"
+caption = "Choosing the workflow to edit in the Volto control panel"
 
 [[package]]
 type = "node-aurora"
@@ -63,11 +74,19 @@ path = "packages/aurora-workflow-manager"
 code_path = "."
 changelog = "packages/aurora-workflow-manager/CHANGELOG.md"
 towncrier.settings = "packages/aurora-workflow-manager/towncrier.toml"
-components = ["aurora"]
+apps = ["aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
 mode = "trusted"
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/workflow-manager/main/docs/docs/_static/screenshots/aurora-editor.png"
+caption = "Editing a workflow as a graph in the Aurora control panel"
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/workflow-manager/main/docs/docs/_static/screenshots/aurora-control-panel.png"
+caption = "Choosing the workflow to edit in the Aurora control panel"
 
 [[package]]
 type = "node"
@@ -76,7 +95,7 @@ path = "packages/workflow-manager-core"
 code_path = "src"
 changelog = "packages/workflow-manager-core/CHANGELOG.md"
 towncrier.settings = "packages/workflow-manager-core/towncrier.toml"
-components = ["volto", "aurora"]
+apps = ["volto", "aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
