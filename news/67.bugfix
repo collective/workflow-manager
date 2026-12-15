@@ -1,0 +1,1 @@
+Remove `corepack use` from the frontend `Dockerfile`: it ran `pnpm install` again in the final image and nearly doubled its size. The frontend project now depends on `@babel/runtime`, which the server bundle loads at runtime for `@adobe/react-spectrum` and which the production install no longer brought in through Volto's development dependencies. @ericof
