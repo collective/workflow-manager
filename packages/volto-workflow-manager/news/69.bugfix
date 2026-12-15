@@ -1,0 +1,1 @@
+Bundle `@babel/runtime` in the server build through a `razzle.extend.js`, so projects that install the add-on start without declaring it, also when their production image installs only production dependencies. @ericof
