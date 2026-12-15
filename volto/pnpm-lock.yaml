@@ -114,6 +114,9 @@ importers:
 
   .:
     dependencies:
+      '@babel/runtime':
+        specifier: ^7.28.4
+        version: 7.29.17
       '@plone-collective/volto-workflow-manager':
         specifier: workspace:*
         version: link:../packages/volto-workflow-manager
