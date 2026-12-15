@@ -79,6 +79,7 @@
     "!**/*.stories.tsx",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "razzle.extend.js"
   ]
 }

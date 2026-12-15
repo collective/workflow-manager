@@ -1,0 +1,1 @@
+Drop the `@babel/runtime` dependency of the frontend project: the add-on now bundles it in the server build. @ericof

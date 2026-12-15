@@ -42,8 +42,7 @@
   "dependencies": {
     "@plone/volto": "workspace:*",
     "@plone/registry": "workspace:*",
-    "@plone-collective/volto-workflow-manager": "workspace:*",
-    "@babel/runtime": "^7.28.4"
+    "@plone-collective/volto-workflow-manager": "workspace:*"
   },
   "devDependencies": {
     "mrs-developer": "^2.2.0"
