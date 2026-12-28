@@ -203,7 +203,7 @@ All four packages are released together, with one version.
 It uploads nothing itself.
 Publishing the GitHub release starts the `Release` workflow, `.github/workflows/release.yml`.
 
-That workflow publishes `collective.workflowmanager` to PyPI and the three Node packages to npm.
+That workflow builds all the packages first, then publishes `collective.workflowmanager` to PyPI and the three Node packages to npm.
 It publishes `@plone-collective/workflow-manager-core` first, because both frontend add-ons depend on it.
 A pre-release goes to the npm dist-tag named after it, as `alpha` for `1.0.0-alpha.1`, and a final release to `latest`.
 
@@ -217,7 +217,8 @@ Each package needs a trusted publisher on its registry with these values:
 | Workflow | `release.yml` |
 | Environment | `release` |
 
-npm checks the publisher against `release.yml`, even though `release-npm.yml` runs the publish.
+A maintainer approves the release once, in that environment, after all the packages are built.
+That one approval covers every package.
 
 If publishing fails, run the `Release` workflow by hand from `main`, with the tag of the release.
 It skips the versions already on a registry.
