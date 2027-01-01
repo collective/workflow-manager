@@ -46,6 +46,7 @@
     "@playwright/test": "catalog:",
     "@plone/agave": "catalog:",
     "@plone/layout": "catalog:",
+    "@plone/react-router": "catalog:",
     "@plone/theming": "catalog:",
     "@react-router/dev": "catalog:",
     "@storybook/addon-a11y": "catalog:",
