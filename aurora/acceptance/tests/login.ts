@@ -1,5 +1,5 @@
-import { createHmac } from 'node:crypto';
 import type { Page } from '@playwright/test';
+import { setAuthOnResponse } from '@plone/react-router';
 
 export type LoginOptions = {
   apiURL?: string;
@@ -28,28 +28,25 @@ function getDefaults(options: LoginOptions) {
   return { apiURL, username, password, frontendURL };
 }
 
-/**
- * The value of the signed `auth_seven` cookie that Aurora reads, as
- * `@plone/react-router` writes it: the token, JSON-encoded and base64'd, then
- * signed with HMAC-SHA256 under `COOKIE_SECRET` (or `default`, as the app
- * does when the variable is unset). Both sides must use the same secret.
- *
- * `@plone/react-router` is not a dependency of `aurora/`, so the signing is
- * repeated here instead of imported.
- */
-function signAuthCookie(token: string): string {
-  const secret = process.env.COOKIE_SECRET || 'default';
-  const encoded = Buffer.from(JSON.stringify(token), 'utf8').toString('base64');
-  const hash = createHmac('sha256', secret)
-    .update(encoded)
-    .digest('base64')
-    .replace(/=+$/, '');
-  return encodeURIComponent(`${encoded}.${hash}`);
+function normalizeSameSite(value: string): 'Lax' | 'Strict' | 'None' {
+  switch (value.toLowerCase()) {
+    case 'none':
+      return 'None';
+    case 'strict':
+      return 'Strict';
+    default:
+      return 'Lax';
+  }
 }
 
 /**
- * Logs in by POSTing to `${apiURL}/@login` and setting the signed
- * `auth_seven` cookie of Aurora in the current browser context.
+ * Logs in by POSTing to `${apiURL}/@login` and setting the signed cookies of
+ * Plone Aurora in the current browser context.
+ *
+ * `setAuthOnResponse()` gives the cookies that the app sets after a login,
+ * whatever their names and number are in the installed version. It signs them
+ * with `process.env.COOKIE_SECRET`, as the app does: both must use the same
+ * secret.
  */
 export async function login(page: Page, options: LoginOptions = {}) {
   const { apiURL, username, password, frontendURL } = getDefaults(options);
@@ -70,15 +67,22 @@ export async function login(page: Page, options: LoginOptions = {}) {
     throw new Error('Login failed: response did not include body.token');
   }
 
-  await page.context().addCookies([
-    {
-      name: 'auth_seven',
-      value: signAuthCookie(body.token),
-      url: frontendURL,
-      httpOnly: true,
-      sameSite: 'Lax',
-    },
-  ]);
+  const { headers } = await setAuthOnResponse(new Response(), body.token);
+  await page.context().addCookies(
+    headers.getSetCookie().map((header) => {
+      const [, name, value] = header.match(/^([^=]+)=([^;]*)/)!;
+      return {
+        name,
+        value,
+        url: frontendURL,
+        httpOnly: /; ?HttpOnly/i.test(header),
+        secure: /; ?Secure/i.test(header),
+        sameSite: normalizeSameSite(
+          /; ?SameSite=([^;]+)/i.exec(header)?.[1] || 'lax',
+        ),
+      };
+    }),
+  );
 
   return { token: body.token };
 }

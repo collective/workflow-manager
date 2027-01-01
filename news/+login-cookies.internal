@@ -1,0 +1,1 @@
+The acceptance tests log in with the cookies that the installed Plone Aurora sets, whatever their names are. The script for the screenshots of the documentation sets the renamed login cookies too. @sneridagh
