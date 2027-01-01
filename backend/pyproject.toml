@@ -49,8 +49,7 @@ test = [
 # `make install` installs this extra with the test one (see mx.ini).
 docs = [
     "graphviz",
-    "linkify-it-py",
-    "myst-parser",
+    "myst-parser[linkify]",
     "plone-sphinx-theme>=1.4.1",
     # Required by sphinxcontrib.httpexample until it moves to importlib.
     "setuptools",
